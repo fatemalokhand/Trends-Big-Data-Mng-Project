@@ -84,13 +84,17 @@ def main():
             w.writerow([c, m, s])
 
     rows = []
+    holdout = {"World Cup 2022": "test_holdout", "Euro 2020": "train_holdout"}
     for s in seqs:
         if s["eligible"] != "1":
             continue
         rows.append({**corners[s["corner_id"]],
                      **{k: s[k] for k in ["outcome", "terminal_reason", "shot", "goal",
                                           "sequence_action_count", "elapsed_seconds"]},
-                     "split": assign[(s["competition"], s["match_id"])]})
+                     "first_contact": s["first_contact"],
+                     "split": assign[(s["competition"], s["match_id"])],
+                     # Second scheme: train on Euro 2020 (2021), test on World Cup 2022 (later, other competition)
+                     "split_competition": holdout[s["competition"]]})
     with open(OUT / "model_dataset.csv", "w", newline="", encoding="utf-8") as f:
         w = csv.DictWriter(f, fieldnames=rows[0].keys())
         w.writeheader()
@@ -103,6 +107,13 @@ def main():
     majority = int(train_rate >= 0.5)
 
     results = []
+    euro = [int(r["shot"]) for r in rows if r["split_competition"] == "train_holdout"]
+    wc = [int(r["shot"]) for r in rows if r["split_competition"] == "test_holdout"]
+    euro_rate = sum(euro) / len(euro)
+    for split, y in [("holdout_train_euro2020", euro), ("holdout_test_worldcup2022", wc)]:
+        for name, p in [("majority_class", [float(euro_rate >= 0.5)] * len(y)),
+                        ("training_shot_rate", [euro_rate] * len(y))]:
+            results.append({"split": split, "baseline": name, **metrics(y, p)})
     for split in ["train", "validation", "test"]:
         y = data[split]
         for name, p in [("majority_class", [float(majority)] * len(y)),
@@ -123,17 +134,23 @@ def main():
              "| Split | Matches | Corners | Shot rate |", "|---|---:|---:|---:|"]
     for s in ["train", "validation", "test"]:
         lines.append(f"| {s} | {n_matches[s]} | {len(data[s])} | {sum(data[s]) / len(data[s]):.1%} |")
+    lines += ["", "Direct corner shots (`eligible = 0`) are excluded.", "",
+              "Second scheme (held-out competition, also later in time): train on Euro 2020 "
+              f"({len(euro)} corners, shot rate {euro_rate:.1%}), test on World Cup 2022 ({len(wc)} corners, "
+              f"shot rate {sum(wc) / len(wc):.1%})."]
     lines += ["", f"Training shot rate: **{train_rate:.4f}**. Majority class: "
               f"**{'shot' if majority else 'no shot'}**.", "",
               "## Metrics", "",
               "| Split | Baseline | Accuracy | Balanced acc. | Log loss | Brier | ROC AUC |",
               "|---|---|---:|---:|---:|---:|---:|"]
-    for r in results:
+    for r in sorted(results, key=lambda r: ["holdout_train_euro2020", "holdout_test_worldcup2022", "train",
+                                             "validation", "test"].index(r["split"])):
         lines.append(f"| {r['split']} | {r['baseline']} | {r['accuracy']:.3f} | {r['balanced_accuracy']:.3f} | "
                      f"{r['log_loss']:.3f} | {r['brier']:.3f} | {r['roc_auc']:.2f} |")
     lines += ["", "## Bar for Phase 2", "",
-              "A Phase 2 model is useful only if, on the **test** split, it beats `training_shot_rate` on "
-              "log loss and Brier score (and has ROC AUC above 0.5). The majority-class baseline sets the "
+              "A Phase 2 model is useful only if, on the **test** split and on the **World Cup 2022 holdout**, it "
+              "beats `training_shot_rate` on log loss and Brier score (and has ROC AUC above 0.5). Also report a "
+              "calibration plot. Accuracy is not informative: always predicting no shot already scores 65-69%. The majority-class baseline sets the "
               "accuracy floor; its log loss is very large because it assigns probability 0 to every shot.",
               "", "The test split must not be used for model selection; use validation for that."]
     (OUT / "baseline_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
