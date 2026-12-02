@@ -1,1185 +1,187 @@
-# Corner audit sheet
+# Corner audit sheet (manual review)
 
-One block per sampled corner. Reviewer: tick `reviewer_ok` in `audit_results.csv` after reading the raw events below.
+For each block, open the raw match JSON (or read the rows below, which come from it) and check: (1) the listed events are exactly the raw events after the corner, in order; (2) the sequence stops at the right event; (3) the outcome and `shot` label are right; (4) first contact is right. Record your marks in `outputs/manual_audit.csv`.
 
-## Euro 2020_3788741_562f3054-a387-4273-b045-b6bd2d90e8eb
+## 1. World Cup 2022_3857258_e51adb42-5138-49bc-a974-06f3acd44e75
 
-Team: Italy | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 1.5 s, 1 actions | audit: PASS
+Case: **direct_corner_shot** | team: Brazil | delivery: direct_shot -> goal | outcome: `shot_no_goal` | reason: `direct_corner_shot` | shot: 1 | first contact: attack | 0.0 s, 0 actions
 
 | # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 937 | Corner | Italy | 00:22:03.441 | 49 | outswinging -> penalty_spot_area |
-| 1 | 938 | Ball Receipt* | Italy | 00:22:04.907 | 49 |  |
-| 2 | 939 | Shot | Italy | 00:22:04.933 | 49 | Wayward |
-| next (not included) | 940 | Offside | Italy | 00:22:05.402 | 49 |  |
-
-## Euro 2020_3788741_d794feb5-2f42-42ce-adde-494a6d1e80d9
-
-Team: Turkey | outcome: `foul_by_attack` | reason: `foul` | shot: 0 | 0.7 s, 1 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2845 | Corner | Turkey | 00:23:15.576 | 149 | outswinging -> near_box_wide |
-| 1 | 2846 | Pressure | Turkey | 00:23:16.207 | 149 |  |
-| 2 | 2847 | Foul Committed | Turkey | 00:23:16.251 | 149 |  |
-| next (not included) | 2848 | Foul Won | Italy | 00:23:16.251 | 149 |  |
-
-## Euro 2020_3788742_40d1900f-7ac7-482d-a84a-fec597414e93
-
-Team: Denmark | outcome: `no_shot` | reason: `time_cutoff` | shot: 0 | 14.5 s, 7 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 1783 | Corner | Denmark | 00:04:10.772 | 102 | inswinging -> penalty_spot_area |
-| 1 | 1784 | Clearance | Finland | 00:04:12.067 | 102 |  |
-| 2 | 1785 | Pressure | Finland | 00:04:14.624 | 102 |  |
-| 3 | 1786 | Pass | Denmark | 00:04:15.866 | 102 | Recovery |
-| 4 | 1787 | Ball Receipt* | Denmark | 00:04:19.151 | 102 |  |
-| 5 | 1788 | Carry | Denmark | 00:04:19.151 | 102 |  |
-| 6 | 1789 | Pass | Denmark | 00:04:20.733 | 102 |  |
-| 7 | 1790 | Ball Receipt* | Denmark | 00:04:22.243 | 102 |  |
-| 8 | 1791 | Carry | Denmark | 00:04:22.243 | 102 |  |
-| 9 | 1792 | Pass | Denmark | 00:04:23.187 | 102 |  |
-| 10 | 1793 | Ball Receipt* | Denmark | 00:04:25.224 | 102 |  |
-| 11 | 1794 | Carry | Denmark | 00:04:25.224 | 102 |  |
-| next (not included) | 1795 | Pressure | Finland | 00:04:28.906 | 102 |  |
-
-## Euro 2020_3788742_86c02f3b-f024-4162-9193-68d85588ceea
-
-Team: Denmark | outcome: `no_shot` | reason: `time_cutoff` | shot: 0 | 13.8 s, 7 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 1734 | Corner | Denmark | 00:02:31.407 | 100 | outswinging -> penalty_spot_area |
-| 1 | 1735 | Duel | Denmark | 00:02:32.905 | 100 |  |
-| 2 | 1736 | Clearance | Finland | 00:02:32.905 | 100 |  |
-| 3 | 1737 | Pass | Denmark | 00:02:34.921 | 100 | Recovery |
-| 4 | 1738 | Pressure | Finland | 00:02:35.742 | 100 |  |
-| 5 | 1739 | Ball Receipt* | Denmark | 00:02:36.099 | 100 |  |
-| 6 | 1740 | Miscontrol | Denmark | 00:02:36.099 | 100 |  |
-| 7 | 1741 | Pressure | Denmark | 00:02:37.579 | 100 |  |
-| 8 | 1742 | Clearance | Finland | 00:02:38.554 | 100 |  |
-| 9 | 1743 | Ball Recovery | Denmark | 00:02:45.189 | 100 |  |
-| 10 | 1744 | Carry | Denmark | 00:02:45.189 | 100 |  |
-| next (not included) | 1745 | Pass | Denmark | 00:02:46.526 | 100 |  |
-
-## Euro 2020_3788743_ffbef25e-78ce-4ea0-8e14-fe91c1a559b0
-
-Team: Russia | outcome: `restart` | reason: `restart_throw-in` | shot: 0 | 1.2 s, 1 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2634 | Corner | Russia | 00:13:54.187 | 114 | inswinging -> near_post |
-| 1 | 2635 | Clearance | Belgium | 00:13:55.433 | 114 |  |
-| next (not included) | 2636 | Pass | Russia | 00:14:04.141 | 115 | Throw-in |
-
-## Euro 2020_3788744_d4398ee3-0e81-47c5-9006-472b3a47bf9c
-
-Team: Switzerland | outcome: `no_shot` | reason: `time_cutoff` | shot: 0 | 14.0 s, 7 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2879 | Corner | Switzerland | 00:45:31.318 | 145 | outswinging -> outside_box |
-| 1 | 2880 | Ball Receipt* | Switzerland | 00:45:37.682 | 145 |  |
-| 2 | 2881 | Carry | Switzerland | 00:45:37.682 | 145 |  |
-| 3 | 2882 | Pass | Switzerland | 00:45:38.873 | 145 |  |
-| 4 | 2883 | Ball Receipt* | Switzerland | 00:45:40.311 | 145 |  |
-| 5 | 2884 | Carry | Switzerland | 00:45:40.311 | 145 |  |
-| 6 | 2885 | Pass | Switzerland | 00:45:41.260 | 145 |  |
-| 7 | 2886 | Ball Receipt* | Switzerland | 00:45:42.662 | 145 |  |
-| 8 | 2887 | Carry | Switzerland | 00:45:42.662 | 145 |  |
-| 9 | 2888 | Pass | Switzerland | 00:45:44.072 | 145 |  |
-| 10 | 2889 | Ball Receipt* | Switzerland | 00:45:45.364 | 145 |  |
-| 11 | 2890 | Carry | Switzerland | 00:45:45.364 | 145 |  |
-| next (not included) | 2891 | Pass | Switzerland | 00:45:46.717 | 145 |  |
-
-## Euro 2020_3788746_ee9667f9-4f49-4c61-890a-91685aef779b
-
-Team: Netherlands | outcome: `no_shot` | reason: `time_cutoff` | shot: 0 | 12.7 s, 6 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2796 | Corner | Netherlands | 00:19:11.012 | 114 | inswinging -> central_six_yard |
-| 1 | 2797 | Ball Receipt* | Netherlands | 00:19:12.582 | 114 |  |
-| 2 | 2798 | Clearance | Ukraine | 00:19:12.582 | 114 |  |
-| 3 | 2799 | Pressure | Netherlands | 00:19:13.558 | 114 |  |
-| 4 | 2800 | Clearance | Ukraine | 00:19:14.175 | 114 |  |
-| 5 | 2801 | Ball Recovery | Netherlands | 00:19:20.388 | 114 |  |
-| 6 | 2802 | Carry | Netherlands | 00:19:20.388 | 114 |  |
-| 7 | 2803 | Pass | Netherlands | 00:19:21.800 | 114 |  |
-| 8 | 2804 | Ball Receipt* | Netherlands | 00:19:23.705 | 114 |  |
-| 9 | 2805 | Carry | Netherlands | 00:19:23.705 | 114 |  |
-| next (not included) | 2806 | Pass | Netherlands | 00:19:26.173 | 114 |  |
-
-## Euro 2020_3788747_24db7659-93f3-4ea6-a52a-491393bbfd24
-
-Team: Austria | outcome: `foul_by_attack` | reason: `foul` | shot: 0 | 5.5 s, 3 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 1362 | Corner | Austria | 00:34:02.660 | 75 | inswinging -> penalty_spot_area |
-| 1 | 1363 | Goal Keeper | North Macedonia | 00:34:04.053 | 75 |  |
-| 2 | 1364 | Pass | Austria | 00:34:06.470 | 75 | Recovery |
-| 3 | 1365 | Foul Committed | Austria | 00:34:08.120 | 75 |  |
-| next (not included) | 1366 | Foul Won | North Macedonia | 00:34:08.120 | 75 |  |
-
-## Euro 2020_3788748_26e4b754-458b-49dc-8425-207c9096ed25
-
-Team: Czech Republic | outcome: `possession_loss` | reason: `possession_change` | shot: 0 | 10.2 s, 4 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 1825 | Corner | Czech Republic | 00:01:36.123 | 100 | outswinging -> penalty_spot_area |
-| 1 | 1826 | Ball Receipt* | Czech Republic | 00:01:38.574 | 100 |  |
-| 2 | 1827 | Miscontrol | Czech Republic | 00:01:38.574 | 100 |  |
-| 3 | 1828 | Pressure | Czech Republic | 00:01:41.201 | 100 |  |
-| 4 | 1829 | Pass | Scotland | 00:01:41.982 | 100 | Recovery |
-| 5 | 1830 | Pressure | Scotland | 00:01:43.558 | 100 |  |
-| 6 | 1831 | Ball Receipt* | Scotland | 00:01:43.871 | 100 |  |
-| 7 | 1832 | Interception | Czech Republic | 00:01:43.871 | 100 |  |
-| 8 | 1833 | Ball Recovery | Scotland | 00:01:46.324 | 101 |  |
-| next (not included) | 1834 | Carry | Scotland | 00:01:46.324 | 101 |  |
-
-## Euro 2020_3788748_eb55ad08-b945-47a9-b9e9-06820e906450
-
-Team: Scotland | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 1.6 s, 2 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2397 | Corner | Scotland | 00:19:34.826 | 136 | outswinging -> penalty_spot_area |
-| 1 | 2398 | Ball Receipt* | Scotland | 00:19:36.379 | 136 |  |
-| 2 | 2399 | Duel | Czech Republic | 00:19:36.423 | 136 |  |
-| 3 | 2400 | Shot | Scotland | 00:19:36.423 | 136 | Wayward |
-| next (not included) | 2401 | Pressure | Scotland | 00:19:37.997 | 136 |  |
-
-## Euro 2020_3788749_22e8617b-c948-444b-b234-23b1e3aa5795
-
-Team: Poland | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 7.4 s, 6 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2245 | Corner | Poland | 00:07:06.590 | 92 | outswinging -> near_box_wide |
-| 1 | 2246 | Clearance | Slovakia | 00:07:07.719 | 92 |  |
-| 2 | 2247 | Ball Recovery | Poland | 00:07:10.376 | 92 |  |
-| 3 | 2248 | Carry | Poland | 00:07:10.376 | 92 |  |
-| 4 | 2249 | Pressure | Slovakia | 00:07:10.932 | 92 |  |
-| 5 | 2250 | Pass | Poland | 00:07:12.875 | 92 |  |
-| 6 | 2251 | Ball Receipt* | Poland | 00:07:13.974 | 92 |  |
-| 7 | 2252 | Duel | Slovakia | 00:07:13.974 | 92 |  |
-| 8 | 2253 | Shot | Poland | 00:07:13.974 | 92 | Off T |
-| next (not included) | 2254 | Goal Keeper | Slovakia | 00:07:14.574 | 92 |  |
-
-## Euro 2020_3788749_e69594e7-40cd-4caf-9d41-47f845f1d9be
-
-Team: Poland | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 1.3 s, 2 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 3424 | Corner | Poland | 00:42:32.867 | 149 | inswinging -> central_six_yard |
-| 1 | 3425 | Ball Receipt* | Poland | 00:42:34.115 | 149 |  |
-| 2 | 3426 | Duel | Slovakia | 00:42:34.129 | 149 |  |
-| 3 | 3427 | Shot | Poland | 00:42:34.129 | 149 | Off T |
-| next (not included) | 3428 | Goal Keeper | Slovakia | 00:42:35.272 | 149 |  |
-
-## Euro 2020_3788749_f0a03d67-ed12-4d64-8b19-7807804e086b
-
-Team: Slovakia | outcome: `goal` | reason: `shot` | shot: 1 | 2.9 s, 4 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2801 | Corner | Slovakia | 00:23:03.176 | 117 | outswinging -> near_post |
-| 1 | 2802 | Ball Receipt* | Slovakia | 00:23:04.162 | 117 |  |
-| 2 | 2803 | Duel | Poland | 00:23:04.162 | 117 |  |
-| 3 | 2804 | Pass | Slovakia | 00:23:04.162 | 117 |  |
-| 4 | 2805 | Ball Receipt* | Slovakia | 00:23:05.150 | 117 |  |
-| 5 | 2806 | Carry | Slovakia | 00:23:05.150 | 117 |  |
-| 6 | 2807 | Shot | Slovakia | 00:23:06.075 | 117 | Goal |
-| next (not included) | 2808 | Goal Keeper | Poland | 00:23:06.908 | 117 |  |
-
-## Euro 2020_3788750_7309b88b-f2a1-40b9-948c-54cf0ab7f167
-
-Team: Spain | outcome: `no_shot` | reason: `time_cutoff` | shot: 0 | 14.7 s, 9 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 153 | Corner | Spain | 00:03:09.744 | 6 | inswinging -> near_post |
-| 1 | 154 | Ball Receipt* | Spain | 00:03:10.822 | 6 |  |
-| 2 | 155 | Miscontrol | Spain | 00:03:10.822 | 6 |  |
-| 3 | 156 | Clearance | Sweden | 00:03:13.259 | 6 |  |
-| 4 | 157 | Pass | Spain | 00:03:15.187 | 6 | Recovery |
-| 5 | 158 | Ball Receipt* | Spain | 00:03:16.781 | 6 |  |
-| 6 | 159 | Carry | Spain | 00:03:16.781 | 6 |  |
-| 7 | 160 | Pass | Spain | 00:03:17.863 | 6 |  |
-| 8 | 161 | Ball Receipt* | Spain | 00:03:19.033 | 6 |  |
-| 9 | 162 | Carry | Spain | 00:03:19.033 | 6 |  |
-| 10 | 163 | Pass | Spain | 00:03:21.842 | 6 |  |
-| 11 | 164 | Ball Receipt* | Spain | 00:03:23.278 | 6 |  |
-| 12 | 165 | Carry | Spain | 00:03:23.278 | 6 |  |
-| 13 | 166 | Pass | Spain | 00:03:24.396 | 6 |  |
-| next (not included) | 167 | Ball Receipt* | Spain | 00:03:26.065 | 6 |  |
-
-## Euro 2020_3788754_669397be-1e73-4d3f-b95b-92c917bc90a2
-
-Team: Italy | outcome: `no_shot` | reason: `time_cutoff` | shot: 0 | 14.5 s, 7 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 1723 | Corner | Italy | 00:40:31.270 | 68 | inswinging -> central_six_yard |
-| 1 | 1724 | Ball Receipt* | Italy | 00:40:32.709 | 68 |  |
-| 2 | 1725 | Duel | Italy | 00:40:32.709 | 68 |  |
-| 3 | 1726 | Clearance | Switzerland | 00:40:32.709 | 68 |  |
-| 4 | 1727 | Clearance | Switzerland | 00:40:34.792 | 68 |  |
-| 5 | 1728 | Pass | Italy | 00:40:37.114 | 68 | Recovery |
-| 6 | 1729 | Ball Receipt* | Italy | 00:40:38.432 | 68 |  |
-| 7 | 1730 | Carry | Italy | 00:40:38.432 | 68 |  |
-| 8 | 1731 | Pass | Italy | 00:40:44.625 | 68 |  |
-| 9 | 1732 | Ball Receipt* | Italy | 00:40:45.745 | 68 |  |
-| 10 | 1733 | Pass | Italy | 00:40:45.745 | 68 |  |
-| next (not included) | 1734 | Ball Receipt* | Italy | 00:40:47.093 | 68 |  |
-
-## Euro 2020_3788755_36bcb92f-3f7d-4742-a486-c19358c7864b
-
-Team: Turkey | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 4.7 s, 4 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2094 | Corner | Turkey | 00:08:47.685 | 104 | outswinging -> far_box_wide |
-| 1 | 2095 | Ball Receipt* | Turkey | 00:08:50.211 | 104 |  |
-| 2 | 2096 | Pass | Turkey | 00:08:50.211 | 104 |  |
-| 3 | 2097 | Ball Receipt* | Turkey | 00:08:51.599 | 104 |  |
-| 4 | 2098 | Duel | Wales | 00:08:51.599 | 104 |  |
-| 5 | 2099 | Pass | Turkey | 00:08:51.599 | 104 |  |
-| 6 | 2100 | Ball Receipt* | Turkey | 00:08:52.429 | 104 |  |
-| 7 | 2101 | Shot | Turkey | 00:08:52.429 | 104 | Off T |
-| next (not included) | 2102 | Goal Keeper | Wales | 00:08:53.014 | 104 |  |
-
-## Euro 2020_3788755_d2d90979-1550-4d4b-a16c-d227493e5c19
-
-Team: Wales | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 1.8 s, 2 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 1828 | Corner | Wales | 00:02:58.080 | 91 | outswinging -> penalty_spot_area |
-| 1 | 1829 | Ball Receipt* | Wales | 00:02:59.887 | 91 |  |
-| 2 | 1830 | Duel | Turkey | 00:02:59.922 | 91 |  |
-| 3 | 1831 | Shot | Wales | 00:02:59.922 | 91 | Blocked |
-| next (not included) | 1832 | Block | Turkey | 00:02:59.946 | 91 |  |
-
-## Euro 2020_3788756_87b7ec8e-da6e-42bb-ac5e-febae29f74ed
-
-Team: Austria | outcome: `possession_loss` | reason: `possession_change` | shot: 0 | 1.8 s, 1 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2186 | Corner | Austria | 00:07:09.855 | 97 | inswinging -> far_post |
-| 1 | 2187 | Ball Receipt* | Austria | 00:07:11.643 | 97 |  |
-| 2 | 2188 | Goal Keeper | Netherlands | 00:07:11.643 | 98 |  |
-| next (not included) | 2189 | Carry | Netherlands | 00:07:11.643 | 98 |  |
-
-## Euro 2020_3788758_0c661332-202e-477d-82cc-9379ddf5ba33
-
-Team: North Macedonia | outcome: `possession_loss` | reason: `possession_change` | shot: 0 | 1.7 s, 1 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2664 | Corner | North Macedonia | 00:22:59.717 | 122 | inswinging -> penalty_spot_area |
-| 1 | 2665 | Goal Keeper | Ukraine | 00:23:01.401 | 123 |  |
-| next (not included) | 2666 | Carry | Ukraine | 00:23:01.401 | 123 |  |
-
-## Euro 2020_3788759_642c623b-5454-4e5f-bac3-3f0500dcba8d
-
-Team: Scotland | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 1.9 s, 2 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2305 | Corner | Scotland | 00:16:45.227 | 93 | inswinging -> penalty_spot_area |
-| 1 | 2306 | Ball Receipt* | Scotland | 00:16:47.105 | 93 |  |
-| 2 | 2307 | Duel | England | 00:16:47.145 | 93 |  |
-| 3 | 2308 | Shot | Scotland | 00:16:47.145 | 93 | Blocked |
-| next (not included) | 2309 | Block | England | 00:16:47.185 | 93 |  |
-
-## Euro 2020_3788761_5516b737-f820-43a6-81da-b2e04182984b
-
-Team: Slovakia | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 1.4 s, 2 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 3853 | Corner | Slovakia | 00:48:52.161 | 135 | outswinging -> penalty_spot_area |
-| 1 | 3854 | Ball Receipt* | Slovakia | 00:48:53.564 | 135 |  |
-| 2 | 3855 | Duel | Sweden | 00:48:53.594 | 135 |  |
-| 3 | 3856 | Shot | Slovakia | 00:48:53.594 | 135 | Wayward |
-| next (not included) | 3857 | Goal Keeper | Sweden | 00:48:55.824 | 135 |  |
-
-## Euro 2020_3788764_6157b04e-2ccf-4496-9709-55e29663e2ca
-
-Team: Portugal | outcome: `no_shot` | reason: `period_end` | shot: 0 | 7.1 s, 5 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 3571 | Corner | Portugal | 00:48:45.709 | 164 | outswinging -> penalty_spot_area |
-| 1 | 3572 | Ball Receipt* | Portugal | 00:48:47.851 | 164 |  |
-| 2 | 3573 | Pass | Portugal | 00:48:47.936 | 164 | Incomplete |
-| 3 | 3574 | Ball Receipt* | Portugal | 00:48:49.142 | 164 |  |
-| 4 | 3575 | Duel | Portugal | 00:48:49.142 | 164 |  |
-| 5 | 3576 | Clearance | Germany | 00:48:49.142 | 164 |  |
-| 6 | 3577 | Pressure | Portugal | 00:48:50.400 | 164 |  |
-| 7 | 3578 | Clearance | Germany | 00:48:51.566 | 164 |  |
-| 8 | 3579 | Pressure | Portugal | 00:48:52.174 | 164 |  |
-| 9 | 3580 | Clearance | Germany | 00:48:52.833 | 164 |  |
-| next (not included) | 3581 | Half End | Portugal | 00:49:02.771 | 164 |  |
-
-## Euro 2020_3788765_155a0ede-a935-48f0-a4e5-4b7b7ad2c1c2
-
-Team: Switzerland | outcome: `restart` | reason: `restart_throw-in` | shot: 0 | 12.4 s, 8 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 1233 | Corner | Switzerland | 00:28:37.972 | 59 | outswinging -> penalty_spot_area |
-| 1 | 1234 | Ball Receipt* | Switzerland | 00:28:39.580 | 59 |  |
-| 2 | 1235 | Duel | Switzerland | 00:28:39.580 | 59 |  |
-| 3 | 1236 | Clearance | Turkey | 00:28:39.580 | 59 |  |
-| 4 | 1237 | Clearance | Turkey | 00:28:40.746 | 59 |  |
-| 5 | 1238 | Pressure | Turkey | 00:28:43.876 | 59 |  |
-| 6 | 1239 | Ball Recovery | Switzerland | 00:28:44.867 | 59 |  |
-| 7 | 1240 | Carry | Switzerland | 00:28:44.867 | 59 |  |
-| 8 | 1241 | Pass | Switzerland | 00:28:45.831 | 59 |  |
-| 9 | 1242 | Ball Receipt* | Switzerland | 00:28:48.401 | 59 |  |
-| 10 | 1243 | Carry | Switzerland | 00:28:48.401 | 59 |  |
-| 11 | 1244 | Pressure | Turkey | 00:28:48.820 | 59 |  |
-| 12 | 1245 | Pass | Switzerland | 00:28:50.386 | 59 | Out |
-| next (not included) | 1246 | Pass | Turkey | 00:29:07.850 | 60 | Throw-in |
-
-## Euro 2020_3788765_644de03a-51eb-4a6c-952a-01bf9fbb7228
-
-Team: Switzerland | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 3.3 s, 3 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 1956 | Corner | Switzerland | 00:44:40.762 | 88 | outswinging -> penalty_spot_area |
-| 1 | 1957 | Clearance | Turkey | 00:44:42.497 | 88 |  |
-| 2 | 1958 | Ball Recovery | Switzerland | 00:44:43.993 | 88 |  |
-| 3 | 1959 | Shot | Switzerland | 00:44:44.069 | 88 | Blocked |
-| next (not included) | 1960 | Block | Turkey | 00:44:45.110 | 88 |  |
-
-## Euro 2020_3788765_794a946e-bc48-4860-b9c4-98fd8394ee25
-
-Team: Switzerland | outcome: `foul_by_defence` | reason: `foul` | shot: 0 | 6.1 s, 7 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2349 | Corner | Switzerland | 00:07:07.668 | 108 | inswinging -> penalty_spot_area |
-| 1 | 2350 | Clearance | Turkey | 00:07:08.755 | 108 |  |
-| 2 | 2351 | Ball Recovery | Turkey | 00:07:09.937 | 108 |  |
-| 3 | 2352 | Carry | Turkey | 00:07:09.937 | 108 |  |
-| 4 | 2353 | Miscontrol | Turkey | 00:07:11.182 | 108 |  |
-| 5 | 2354 | Ball Recovery | Switzerland | 00:07:11.565 | 108 |  |
-| 6 | 2355 | Carry | Switzerland | 00:07:11.565 | 108 |  |
-| 7 | 2356 | Pressure | Turkey | 00:07:12.262 | 108 |  |
-| 8 | 2357 | Foul Committed | Turkey | 00:07:13.809 | 108 |  |
-| next (not included) | 2358 | Foul Won | Switzerland | 00:07:13.809 | 108 |  |
-
-## Euro 2020_3788766_0fc1eb5d-4494-4c65-88cb-c84bfecec68d
-
-Team: Italy | outcome: `restart` | reason: `restart_throw-in` | shot: 0 | 5.9 s, 6 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2383 | Corner | Italy | 00:22:33.129 | 128 | inswinging -> central_six_yard |
-| 1 | 2384 | Goal Keeper | Wales | 00:22:34.770 | 128 |  |
-| 2 | 2385 | Goal Keeper | Wales | 00:22:35.432 | 128 |  |
-| 3 | 2386 | Ball Recovery | Italy | 00:22:35.639 | 128 |  |
-| 4 | 2387 | Ball Recovery | Wales | 00:22:37.150 | 128 |  |
-| 5 | 2388 | Carry | Wales | 00:22:37.150 | 128 |  |
-| 6 | 2389 | Pressure | Italy | 00:22:38.490 | 128 |  |
-| 7 | 2390 | Pass | Wales | 00:22:39.019 | 128 | Out |
-| next (not included) | 2391 | Pass | Italy | 00:22:45.061 | 129 | Throw-in |
-
-## Euro 2020_3788769_185f42a4-4cfb-4d1d-a1c0-35c2c26145d9
-
-Team: Denmark | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 11.6 s, 8 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 3011 | Corner | Denmark | 00:46:59.411 | 178 | straight -> far_box_wide |
-| 1 | 3012 | Ball Receipt* | Denmark | 00:47:01.695 | 178 |  |
-| 2 | 3013 | Duel | Denmark | 00:47:01.695 | 178 |  |
-| 3 | 3014 | Clearance | Russia | 00:47:01.695 | 178 |  |
-| 4 | 3015 | Ball Recovery | Denmark | 00:47:04.961 | 178 |  |
-| 5 | 3016 | Carry | Denmark | 00:47:04.961 | 178 |  |
-| 6 | 3017 | Pressure | Russia | 00:47:06.015 | 178 |  |
-| 7 | 3018 | Dribbled Past | Russia | 00:47:08.558 | 178 |  |
-| 8 | 3019 | Dribble | Denmark | 00:47:08.558 | 178 |  |
-| 9 | 3020 | Carry | Denmark | 00:47:08.558 | 178 |  |
-| 10 | 3021 | Shot | Denmark | 00:47:10.981 | 178 | Blocked |
-| next (not included) | 3022 | Block | Russia | 00:47:11.414 | 178 |  |
-
-## Euro 2020_3788769_24b2d4ea-f1df-4e1d-85e5-a744b922ad6c
-
-Team: Denmark | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 1.8 s, 2 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2687 | Corner | Denmark | 00:33:21.677 | 156 | outswinging -> penalty_spot_area |
-| 1 | 2688 | Ball Receipt* | Denmark | 00:33:23.439 | 156 |  |
-| 2 | 2689 | Duel | Russia | 00:33:23.479 | 156 |  |
-| 3 | 2690 | Shot | Denmark | 00:33:23.479 | 156 | Saved |
-| next (not included) | 2691 | Goal Keeper | Russia | 00:33:24.230 | 156 |  |
-
-## Euro 2020_3788769_9f6df46e-8994-4269-8b14-96cec01596a5
-
-Team: Denmark | outcome: `no_shot` | reason: `period_end` | shot: 0 | 1.9 s, 2 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 3024 | Corner | Denmark | 00:47:48.542 | 179 | inswinging -> far_post |
-| 1 | 3025 | Ball Receipt* | Denmark | 00:47:50.462 | 179 |  |
-| 2 | 3026 | Duel | Denmark | 00:47:50.462 | 179 |  |
-| 3 | 3027 | Clearance | Russia | 00:47:50.462 | 179 |  |
-| next (not included) | 3028 | Half End | Russia | 00:47:53.829 | 179 |  |
-
-## Euro 2020_3788770_279d6713-610c-411e-85e6-0ad890605237
-
-Team: Netherlands | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 1.7 s, 2 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2185 | Corner | Netherlands | 00:04:05.594 | 94 | inswinging -> penalty_spot_area |
-| 1 | 2186 | Ball Receipt* | Netherlands | 00:04:07.240 | 94 |  |
-| 2 | 2187 | Duel | North Macedonia | 00:04:07.249 | 94 |  |
-| 3 | 2188 | Shot | Netherlands | 00:04:07.249 | 94 | Blocked |
-| next (not included) | 2189 | Block | North Macedonia | 00:04:07.711 | 94 |  |
-
-## Euro 2020_3788770_ef41cb81-a466-4056-aabe-29e5ffd97008
-
-Team: Netherlands | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 1.5 s, 1 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 785 | Corner | Netherlands | 00:17:46.643 | 34 | straight -> penalty_spot_area |
-| 1 | 786 | Ball Receipt* | Netherlands | 00:17:48.100 | 34 |  |
-| 2 | 787 | Shot | Netherlands | 00:17:48.100 | 34 | Off T |
-| next (not included) | 788 | Goal Keeper | North Macedonia | 00:17:49.375 | 34 |  |
-
-## Euro 2020_3788771_0b11c6bb-00ab-498a-b777-dd38cdd4fe11
-
-Team: Croatia | outcome: `no_shot` | reason: `action_cutoff` | shot: 0 | 12.9 s, 10 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 3495 | Corner | Croatia | 00:44:58.100 | 173 | not_recorded -> near_box_wide |
-| 1 | 3496 | Pressure | Scotland | 00:44:59.377 | 173 |  |
-| 2 | 3497 | Ball Receipt* | Croatia | 00:44:59.629 | 173 |  |
-| 3 | 3498 | Carry | Croatia | 00:44:59.629 | 173 |  |
-| 4 | 3499 | Pass | Croatia | 00:45:01.995 | 173 |  |
-| 5 | 3500 | Ball Receipt* | Croatia | 00:45:03.168 | 173 |  |
-| 6 | 3501 | Carry | Croatia | 00:45:03.168 | 173 |  |
-| 7 | 3502 | Pass | Croatia | 00:45:04.154 | 173 |  |
-| 8 | 3503 | Ball Receipt* | Croatia | 00:45:05.781 | 173 |  |
-| 9 | 3504 | Carry | Croatia | 00:45:05.781 | 173 |  |
-| 10 | 3505 | Pressure | Scotland | 00:45:07.156 | 173 |  |
-| 11 | 3506 | Pass | Croatia | 00:45:07.970 | 173 |  |
-| 12 | 3507 | Ball Receipt* | Croatia | 00:45:08.721 | 173 |  |
-| 13 | 3508 | Carry | Croatia | 00:45:08.721 | 173 |  |
-| 14 | 3509 | Pass | Croatia | 00:45:09.499 | 173 |  |
-| 15 | 3510 | Ball Receipt* | Croatia | 00:45:10.276 | 173 |  |
-| 16 | 3511 | Carry | Croatia | 00:45:10.276 | 173 |  |
-| 17 | 3512 | Pass | Croatia | 00:45:10.986 | 173 |  |
-| next (not included) | 3513 | Ball Receipt* | Croatia | 00:45:11.848 | 173 |  |
-
-## Euro 2020_3788772_b07025e9-1dc5-4eb9-898e-4c607bc50780
-
-Team: Czech Republic | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 2.7 s, 5 actions | audit: PASS
+|---|-----------|------|------|------|------------|--------|
+| 0 | 535 | Corner | Brazil | 00:12:53.811 | 30 | direct_shot -> goal |
+| next 1 (excluded) | 536 | Goal Keeper | Serbia | 00:12:55.143 | 30 |  |
+| next 2 (excluded) | 537 | Pass | Brazil | 00:13:24.357 | 31 | Corner |
+| next 3 (excluded) | 538 | Goal Keeper | Serbia | 00:13:26.045 | 32 |  |
 
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 1064 | Corner | Czech Republic | 00:28:27.936 | 46 | outswinging -> penalty_spot_area |
-| 1 | 1065 | Clearance | England | 00:28:29.466 | 46 |  |
-| 2 | 1066 | Block | England | 00:28:29.638 | 46 |  |
-| 3 | 1067 | Block | England | 00:28:30.081 | 46 |  |
-| 4 | 1068 | Ball Recovery | Czech Republic | 00:28:30.569 | 46 |  |
-| 5 | 1069 | Shot | Czech Republic | 00:28:30.646 | 46 | Blocked |
-| next (not included) | 1070 | Pressure | England | 00:28:30.705 | 46 |  |
-
-## Euro 2020_3788776_8910ef35-1e09-4857-97f1-c1753f3cd537
-
-Team: Poland | outcome: `no_shot` | reason: `time_cutoff` | shot: 0 | 14.6 s, 8 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 1357 | Corner | Poland | 00:45:50.895 | 86 | inswinging -> penalty_spot_area |
-| 1 | 1358 | Duel | Poland | 00:45:52.552 | 86 |  |
-| 2 | 1359 | Clearance | Sweden | 00:45:52.552 | 86 |  |
-| 3 | 1360 | Clearance | Sweden | 00:45:54.154 | 86 |  |
-| 4 | 1361 | Pass | Poland | 00:45:58.979 | 86 | Recovery |
-| 5 | 1362 | Ball Receipt* | Poland | 00:46:00.628 | 86 |  |
-| 6 | 1363 | Carry | Poland | 00:46:00.628 | 86 |  |
-| 7 | 1364 | Pass | Poland | 00:46:02.652 | 86 |  |
-| 8 | 1365 | Ball Receipt* | Poland | 00:46:05.533 | 86 |  |
-| 9 | 1366 | Pass | Poland | 00:46:05.533 | 86 | Incomplete |
-| 10 | 1367 | Duel | Sweden | 00:46:05.533 | 86 |  |
-| next (not included) | 1368 | Clearance | Sweden | 00:46:07.101 | 86 |  |
-
-## Euro 2020_3794685_f8f82f82-f762-4a99-a233-b30f79117757
-
-Team: Italy | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 1.6 s, 2 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2527 | Corner | Italy | 00:10:44.266 | 106 | outswinging -> penalty_spot_area |
-| 1 | 2528 | Ball Receipt* | Italy | 00:10:45.905 | 106 |  |
-| 2 | 2529 | Duel | Austria | 00:10:45.905 | 106 |  |
-| 3 | 2530 | Shot | Italy | 00:10:45.905 | 106 | Off T |
-| next (not included) | 2531 | Goal Keeper | Austria | 00:10:46.619 | 106 |  |
-
-## Euro 2020_3794686_4c1ffee0-774d-4aa3-94a2-fef6c779d0f1
-
-Team: Spain | outcome: `foul_by_attack` | reason: `foul` | shot: 0 | 1.4 s, 1 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 1320 | Corner | Spain | 00:31:13.464 | 59 | outswinging -> penalty_spot_area |
-| 1 | 1321 | Ball Receipt* | Spain | 00:31:14.831 | 59 |  |
-| 2 | 1322 | Foul Committed | Spain | 00:31:14.889 | 59 |  |
-| next (not included) | 1323 | Foul Won | Croatia | 00:31:14.889 | 59 |  |
-
-## Euro 2020_3794686_5843d875-8217-42da-b307-923a7f969f32
-
-Team: Spain | outcome: `restart` | reason: `restart_corner` | shot: 0 | 1.5 s, 1 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 1648 | Corner | Spain | 00:41:31.755 | 77 | outswinging -> penalty_spot_area |
-| 1 | 1649 | Clearance | Croatia | 00:41:33.217 | 77 |  |
-| next (not included) | 1650 | Pass | Spain | 00:41:55.724 | 78 | Corner |
-
-## Euro 2020_3794686_e088cf21-e7c2-4e1d-87db-9d13e4c31407
-
-Team: Spain | outcome: `possession_loss` | reason: `possession_change` | shot: 0 | 3.4 s, 3 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 637 | Corner | Spain | 00:16:12.056 | 29 | not_recorded -> near_box_wide |
-| 1 | 638 | Ball Receipt* | Spain | 00:16:13.474 | 29 |  |
-| 2 | 639 | Carry | Spain | 00:16:13.474 | 29 |  |
-| 3 | 640 | Pass | Spain | 00:16:14.007 | 29 | Incomplete |
-| 4 | 641 | Ball Receipt* | Spain | 00:16:15.406 | 29 |  |
-| 5 | 642 | Pass | Croatia | 00:16:15.406 | 30 | Interception |
-| next (not included) | 643 | Ball Receipt* | Croatia | 00:16:16.333 | 30 |  |
-
-## Euro 2020_3794689_52b4178f-a291-4c17-86b8-39abb66c0104
-
-Team: Wales | outcome: `no_shot` | reason: `time_cutoff` | shot: 0 | 13.2 s, 9 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 173 | Corner | Wales | 00:04:39.961 | 9 | short -> outside_box |
-| 1 | 174 | Ball Receipt* | Wales | 00:04:41.453 | 9 |  |
-| 2 | 175 | Carry | Wales | 00:04:41.453 | 9 |  |
-| 3 | 176 | Pass | Wales | 00:04:41.480 | 9 | Incomplete |
-| 4 | 177 | Clearance | Denmark | 00:04:42.965 | 9 |  |
-| 5 | 178 | Pass | Denmark | 00:04:45.400 | 9 | Recovery |
-| 6 | 179 | Duel | Wales | 00:04:45.400 | 9 |  |
-| 7 | 180 | Pass | Wales | 00:04:48.583 | 9 | Recovery |
-| 8 | 181 | Ball Receipt* | Wales | 00:04:49.735 | 9 |  |
-| 9 | 182 | Carry | Wales | 00:04:49.735 | 9 |  |
-| 10 | 183 | Pressure | Denmark | 00:04:50.097 | 9 |  |
-| 11 | 184 | Pressure | Denmark | 00:04:51.292 | 9 |  |
-| 12 | 185 | Pass | Wales | 00:04:51.471 | 9 |  |
-| 13 | 186 | Ball Receipt* | Wales | 00:04:53.149 | 9 |  |
-| 14 | 187 | Carry | Wales | 00:04:53.149 | 9 |  |
-| next (not included) | 188 | Pass | Wales | 00:04:56.252 | 9 |  |
-
-## Euro 2020_3794689_ed236d52-ebbc-43c1-bcdf-7a093b161a14
-
-Team: Denmark | outcome: `restart` | reason: `restart_corner` | shot: 0 | 1.8 s, 2 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 743 | Corner | Denmark | 00:19:19.846 | 33 | inswinging -> central_six_yard |
-| 1 | 744 | Duel | Denmark | 00:19:21.658 | 33 |  |
-| 2 | 745 | Clearance | Wales | 00:19:21.658 | 33 |  |
-| next (not included) | 746 | Pass | Denmark | 00:20:03.776 | 34 | Corner |
-
-## Euro 2020_3794692_acd7ddb5-c24d-4e9c-b2f7-e45dce523cc7
-
-Team: Sweden | outcome: `restart` | reason: `restart_throw-in` | shot: 0 | 5.9 s, 3 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 3781 | Corner | Sweden | 00:44:44.392 | 130 | outswinging -> penalty_spot_area |
-| 1 | 3782 | Clearance | Ukraine | 00:44:45.469 | 130 |  |
-| 2 | 3783 | Pressure | Sweden | 00:44:48.510 | 130 |  |
-| 3 | 3784 | Ball Recovery | Ukraine | 00:44:48.645 | 130 |  |
-| 4 | 3785 | Pressure | Ukraine | 00:44:49.801 | 130 |  |
-| 5 | 3786 | Clearance | Sweden | 00:44:50.257 | 130 |  |
-| next (not included) | 3787 | Pass | Ukraine | 00:44:56.488 | 131 | Throw-in |
-
-## Euro 2020_3794692_d182993e-32af-4b5f-9146-4ac5b5bbc759
-
-Team: Sweden | outcome: `possession_loss` | reason: `possession_change` | shot: 0 | 2.0 s, 1 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 577 | Corner | Sweden | 00:12:46.270 | 18 | inswinging -> central_six_yard |
-| 1 | 578 | Goal Keeper | Ukraine | 00:12:48.232 | 19 |  |
-| next (not included) | 579 | Pass | Ukraine | 00:13:01.938 | 19 |  |
-
-## Euro 2020_3795107_391f6e5b-6ef2-48c4-98bb-af01fac173bf
-
-Team: Italy | outcome: `restart` | reason: `restart_throw-in` | shot: 0 | 1.0 s, 2 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 1262 | Corner | Italy | 00:29:23.647 | 53 | inswinging -> near_post |
-| 1 | 1263 | Ball Receipt* | Italy | 00:29:24.693 | 53 |  |
-| 2 | 1264 | Duel | Italy | 00:29:24.693 | 53 |  |
-| 3 | 1265 | Clearance | Belgium | 00:29:24.693 | 53 |  |
-| next (not included) | 1266 | Pass | Italy | 00:29:43.800 | 54 | Throw-in |
-
-## Euro 2020_3795109_4b417d27-0e78-44fd-aa38-d244ae5dbaa0
-
-Team: Czech Republic | outcome: `restart` | reason: `restart_throw-in` | shot: 0 | 2.8 s, 2 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 1103 | Corner | Czech Republic | 00:32:10.442 | 66 | short -> outside_box |
-| 1 | 1104 | Ball Receipt* | Czech Republic | 00:32:12.162 | 66 |  |
-| 2 | 1105 | Pass | Czech Republic | 00:32:13.005 | 66 | Incomplete |
-| 3 | 1106 | Block | Denmark | 00:32:13.228 | 66 |  |
-| next (not included) | 1107 | Pass | Czech Republic | 00:32:29.556 | 67 | Throw-in |
-
-## Euro 2020_3795187_390a56a9-c922-4da2-8eb6-e337d4a03225
-
-Team: Ukraine | outcome: `no_shot` | reason: `action_cutoff` | shot: 0 | 13.2 s, 10 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 870 | Corner | Ukraine | 00:16:52.207 | 21 | outswinging -> penalty_spot_area |
-| 1 | 871 | Clearance | England | 00:16:53.730 | 21 |  |
-| 2 | 872 | Pass | England | 00:16:56.371 | 21 | Recovery |
-| 3 | 873 | Duel | Ukraine | 00:16:56.371 | 21 |  |
-| 4 | 874 | Pressure | England | 00:16:58.361 | 21 |  |
-| 5 | 875 | Ball Receipt* | England | 00:16:58.548 | 21 |  |
-| 6 | 876 | Pass | Ukraine | 00:16:58.548 | 21 | Recovery |
-| 7 | 877 | Ball Receipt* | Ukraine | 00:16:59.676 | 21 |  |
-| 8 | 878 | Carry | Ukraine | 00:16:59.676 | 21 |  |
-| 9 | 879 | Pass | Ukraine | 00:17:00.674 | 21 |  |
-| 10 | 880 | Ball Receipt* | Ukraine | 00:17:01.807 | 21 |  |
-| 11 | 881 | Carry | Ukraine | 00:17:01.807 | 21 |  |
-| 12 | 882 | Pass | Ukraine | 00:17:02.934 | 21 |  |
-| 13 | 883 | Ball Receipt* | Ukraine | 00:17:03.813 | 21 |  |
-| 14 | 884 | Carry | Ukraine | 00:17:03.813 | 21 |  |
-| 15 | 885 | Pressure | England | 00:17:05.444 | 21 |  |
-| 16 | 886 | Pass | Ukraine | 00:17:05.454 | 21 |  |
-| next (not included) | 887 | Ball Receipt* | Ukraine | 00:17:06.996 | 21 |  |
-
-## World Cup 2022_3857254_b3de20a5-cd2f-4e46-aef5-0aaeb79b00ab
-
-Team: Denmark | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 2.5 s, 2 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2840 | Corner | Denmark | 00:24:12.831 | 137 | straight -> central_six_yard |
-| 1 | 2841 | Ball Receipt* | Denmark | 00:24:15.354 | 137 |  |
-| 2 | 2842 | Duel | Tunisia | 00:24:15.370 | 137 |  |
-| 3 | 2843 | Shot | Denmark | 00:24:15.370 | 137 | Wayward |
-| next (not included) | 2844 | Goal Keeper | Tunisia | 00:24:16.091 | 137 |  |
-
-## World Cup 2022_3857257_676ccaf8-9bc0-4203-b079-22b8456cce08
-
-Team: Denmark | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 2.4 s, 1 actions | audit: PASS
+## 2. World Cup 2022_3857264_530b01f6-fd0d-4c7d-96c6-2d4443005a6d
 
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 3576 | Corner | Denmark | 00:49:56.901 | 177 | inswinging -> far_box_wide |
-| 1 | 3577 | Ball Receipt* | Denmark | 00:49:59.320 | 177 |  |
-| 2 | 3578 | Shot | Denmark | 00:49:59.320 | 177 | Off T |
-| next (not included) | 3579 | Goal Keeper | Australia | 00:50:00.022 | 177 |  |
-
-## World Cup 2022_3857257_8aa2a77c-d40d-4e72-8aaa-16f976f8562c
-
-Team: Denmark | outcome: `foul_by_attack` | reason: `foul` | shot: 0 | 4.5 s, 3 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 754 | Corner | Denmark | 00:20:44.662 | 43 | short -> outside_box |
-| 1 | 755 | Ball Receipt* | Denmark | 00:20:45.925 | 43 |  |
-| 2 | 756 | Carry | Denmark | 00:20:45.925 | 43 |  |
-| 3 | 757 | Pass | Denmark | 00:20:47.319 | 43 | Unknown |
-| 4 | 758 | Foul Committed | Denmark | 00:20:49.112 | 43 |  |
-| next (not included) | 759 | Foul Won | Australia | 00:20:49.112 | 43 |  |
-
-## World Cup 2022_3857260_a7273108-0230-44c5-a2fc-555044a35dc0
-
-Team: Mexico | outcome: `restart` | reason: `restart_corner` | shot: 0 | 1.4 s, 1 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 1908 | Corner | Mexico | 00:13:18.333 | 123 | inswinging -> central_six_yard |
-| 1 | 1909 | Clearance | Saudi Arabia | 00:13:19.725 | 123 |  |
-| next (not included) | 1910 | Pass | Mexico | 00:13:54.912 | 124 | Corner |
-
-## World Cup 2022_3857260_efd85605-9cec-421a-8d2a-9dcbf29a39ad
-
-Team: Mexico | outcome: `no_shot` | reason: `action_cutoff` | shot: 0 | 11.8 s, 10 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2741 | Corner | Mexico | 00:47:10.181 | 186 | inswinging -> near_box_wide |
-| 1 | 2742 | Clearance | Saudi Arabia | 00:47:10.821 | 186 |  |
-| 2 | 2743 | Ball Recovery | Saudi Arabia | 00:47:12.289 | 186 |  |
-| 3 | 2744 | Ball Recovery | Mexico | 00:47:13.803 | 186 |  |
-| 4 | 2745 | Carry | Mexico | 00:47:13.803 | 186 |  |
-| 5 | 2746 | Pass | Mexico | 00:47:15.138 | 186 |  |
-| 6 | 2747 | Ball Receipt* | Mexico | 00:47:16.926 | 186 |  |
-| 7 | 2748 | Carry | Mexico | 00:47:16.926 | 186 |  |
-| 8 | 2749 | Pressure | Saudi Arabia | 00:47:19.523 | 186 |  |
-| 9 | 2750 | Dribble | Mexico | 00:47:20.163 | 186 |  |
-| 10 | 2751 | Duel | Saudi Arabia | 00:47:20.163 | 186 |  |
-| 11 | 2752 | Ball Recovery | Saudi Arabia | 00:47:22.000 | 186 |  |
-| 12 | 2753 | Carry | Saudi Arabia | 00:47:22.000 | 186 |  |
-| next (not included) | 2754 | Pass | Saudi Arabia | 00:47:24.563 | 186 |  |
-
-## World Cup 2022_3857263_51d5ec95-c8c4-4cd9-930d-6aa9b3266cbb
-
-Team: Germany | outcome: `possession_loss` | reason: `possession_change` | shot: 0 | 9.1 s, 6 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2337 | Corner | Germany | 00:11:40.556 | 115 | inswinging -> near_post |
-| 1 | 2338 | Clearance | Spain | 00:11:41.535 | 115 |  |
-| 2 | 2339 | Duel | Spain | 00:11:45.486 | 115 |  |
-| 3 | 2340 | Pass | Germany | 00:11:45.486 | 115 | Recovery |
-| 4 | 2341 | Pressure | Spain | 00:11:47.265 | 115 |  |
-| 5 | 2342 | Ball Receipt* | Germany | 00:11:47.520 | 115 |  |
-| 6 | 2343 | Carry | Germany | 00:11:47.520 | 115 |  |
-| 7 | 2344 | Pressure | Spain | 00:11:49.051 | 115 |  |
-| 8 | 2345 | Dispossessed | Germany | 00:11:49.620 | 115 |  |
-| 9 | 2346 | Duel | Spain | 00:11:49.620 | 116 |  |
-| next (not included) | 2347 | Ball Recovery | Spain | 00:11:50.905 | 116 |  |
-
-## World Cup 2022_3857264_691b08ec-9914-4370-ac58-18a39581ed3b
-
-Team: Argentina | outcome: `no_shot` | reason: `action_cutoff` | shot: 0 | 12.6 s, 10 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 902 | Corner | Argentina | 00:23:11.574 | 44 | short -> outside_box |
-| 1 | 903 | Ball Receipt* | Argentina | 00:23:12.369 | 44 |  |
-| 2 | 904 | Pass | Argentina | 00:23:13.680 | 44 |  |
-| 3 | 905 | Ball Receipt* | Argentina | 00:23:14.989 | 44 |  |
-| 4 | 906 | Carry | Argentina | 00:23:14.989 | 44 |  |
-| 5 | 907 | Pass | Argentina | 00:23:15.911 | 44 |  |
-| 6 | 908 | Ball Receipt* | Argentina | 00:23:16.740 | 44 |  |
-| 7 | 909 | Carry | Argentina | 00:23:16.740 | 44 |  |
-| 8 | 910 | Pass | Argentina | 00:23:18.647 | 44 |  |
-| 9 | 911 | Ball Receipt* | Argentina | 00:23:20.747 | 44 |  |
-| 10 | 912 | Carry | Argentina | 00:23:20.747 | 44 |  |
-| 11 | 913 | Pass | Argentina | 00:23:21.408 | 44 | Incomplete |
-| 12 | 914 | Clearance | Poland | 00:23:22.854 | 44 |  |
-| 13 | 915 | Ball Recovery | Argentina | 00:23:24.175 | 44 |  |
-| 14 | 916 | Carry | Argentina | 00:23:24.175 | 44 |  |
-| next (not included) | 917 | Pass | Argentina | 00:23:25.694 | 44 |  |
-
-## World Cup 2022_3857264_a35137cb-7f0e-43a4-81d5-fbd6c0354540
-
-Team: Argentina | outcome: `no_shot` | reason: `time_cutoff` | shot: 0 | 14.4 s, 9 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2599 | Corner | Argentina | 00:19:00.424 | 105 | short -> outside_box |
-| 1 | 2600 | Ball Receipt* | Argentina | 00:19:01.229 | 105 |  |
-| 2 | 2601 | Carry | Argentina | 00:19:01.229 | 105 |  |
-| 3 | 2602 | Pass | Argentina | 00:19:01.842 | 105 |  |
-| 4 | 2603 | Ball Receipt* | Argentina | 00:19:03.648 | 105 |  |
-| 5 | 2604 | Carry | Argentina | 00:19:03.648 | 105 |  |
-| 6 | 2605 | Pass | Argentina | 00:19:05.326 | 105 |  |
-| 7 | 2606 | Ball Receipt* | Argentina | 00:19:06.970 | 105 |  |
-| 8 | 2607 | Carry | Argentina | 00:19:06.970 | 105 |  |
-| 9 | 2608 | Pass | Argentina | 00:19:08.258 | 105 |  |
-| 10 | 2609 | Ball Receipt* | Argentina | 00:19:09.789 | 105 |  |
-| 11 | 2610 | Carry | Argentina | 00:19:09.789 | 105 |  |
-| 12 | 2611 | Pass | Argentina | 00:19:13.746 | 105 |  |
-| 13 | 2612 | Ball Receipt* | Argentina | 00:19:14.822 | 105 |  |
-| 14 | 2613 | Carry | Argentina | 00:19:14.822 | 105 |  |
-| next (not included) | 2614 | Pass | Argentina | 00:19:17.086 | 105 |  |
-
-## World Cup 2022_3857265_6cfe81a9-64c7-4f7f-aeee-44845ff65d91
-
-Team: Poland | outcome: `restart` | reason: `restart_throw-in` | shot: 0 | 6.0 s, 5 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2431 | Corner | Poland | 00:29:13.682 | 131 | inswinging -> near_post |
-| 1 | 2432 | Ball Receipt* | Poland | 00:29:14.840 | 131 |  |
-| 2 | 2433 | Clearance | Mexico | 00:29:14.840 | 131 |  |
-| 3 | 2434 | Ball Recovery | Poland | 00:29:17.949 | 131 |  |
-| 4 | 2435 | Carry | Poland | 00:29:17.949 | 131 |  |
-| 5 | 2436 | Pressure | Mexico | 00:29:19.076 | 131 |  |
-| 6 | 2437 | Pass | Poland | 00:29:19.589 | 131 | Incomplete |
-| 7 | 2438 | Ball Receipt* | Poland | 00:29:19.713 | 131 |  |
-| 8 | 2439 | Block | Mexico | 00:29:19.713 | 131 |  |
-| next (not included) | 2440 | Pass | Poland | 00:29:30.970 | 132 | Throw-in |
-
-## World Cup 2022_3857265_ea329eda-e44a-4826-8ea3-96a6c90ee2a7
-
-Team: Mexico | outcome: `no_shot` | reason: `action_cutoff` | shot: 0 | 13.0 s, 10 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2742 | Corner | Mexico | 00:38:12.692 | 146 | outswinging -> central_six_yard |
-| 1 | 2743 | Duel | Mexico | 00:38:14.250 | 146 |  |
-| 2 | 2744 | Clearance | Poland | 00:38:14.250 | 146 |  |
-| 3 | 2745 | Ball Recovery | Mexico | 00:38:17.546 | 146 |  |
-| 4 | 2746 | Carry | Mexico | 00:38:17.546 | 146 |  |
-| 5 | 2747 | Pass | Mexico | 00:38:18.384 | 146 |  |
-| 6 | 2748 | Ball Receipt* | Mexico | 00:38:19.662 | 146 |  |
-| 7 | 2749 | Carry | Mexico | 00:38:19.662 | 146 |  |
-| 8 | 2750 | Pass | Mexico | 00:38:23.368 | 146 |  |
-| 9 | 2751 | Ball Receipt* | Mexico | 00:38:24.603 | 146 |  |
-| 10 | 2752 | Carry | Mexico | 00:38:24.603 | 146 |  |
-| 11 | 2753 | Pass | Mexico | 00:38:25.529 | 146 | Incomplete |
-| 12 | 2754 | Block | Poland | 00:38:25.739 | 146 |  |
-| next (not included) | 2755 | Substitution | Mexico | 00:38:48.841 | 146 |  |
-
-## World Cup 2022_3857266_361dc7f2-d444-4d05-9607-6431df50e029
-
-Team: France | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 8.5 s, 7 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 3182 | Corner | France | 00:33:54.524 | 135 | inswinging -> central_six_yard |
-| 1 | 3183 | Ball Receipt* | France | 00:33:56.217 | 135 |  |
-| 2 | 3184 | Goal Keeper | Denmark | 00:33:56.217 | 135 |  |
-| 3 | 3185 | Ball Recovery | France | 00:33:58.201 | 135 |  |
-| 4 | 3186 | Carry | France | 00:33:58.201 | 135 |  |
-| 5 | 3187 | Pressure | Denmark | 00:33:59.000 | 135 |  |
-| 6 | 3188 | Pass | France | 00:33:59.477 | 135 |  |
-| 7 | 3189 | Ball Receipt* | France | 00:34:00.175 | 135 |  |
-| 8 | 3190 | Carry | France | 00:34:00.175 | 135 |  |
-| 9 | 3191 | Pass | France | 00:34:01.297 | 135 |  |
-| 10 | 3192 | Ball Receipt* | France | 00:34:03.010 | 135 |  |
-| 11 | 3193 | Shot | France | 00:34:03.050 | 135 | Off T |
-| next (not included) | 3194 | Goal Keeper | Denmark | 00:34:03.570 | 135 |  |
-
-## World Cup 2022_3857267_bf8f6809-5856-413c-8482-def613e045d6
-
-Team: Ecuador | outcome: `restart` | reason: `restart_throw-in` | shot: 0 | 1.4 s, 1 actions | audit: PASS
+Case: **direct_corner_shot** | team: Argentina | delivery: direct_shot -> goal | outcome: `shot_no_goal` | reason: `direct_corner_shot` | shot: 1 | first contact: attack | 0.0 s, 0 actions
 
 | # | raw index | type | team | time | possession | detail |
 |---|---|---|---|---|---|---|
-| 0 | 2742 | Corner | Ecuador | 00:47:45.695 | 168 | inswinging -> near_post |
-| 1 | 2743 | Clearance | Senegal | 00:47:47.048 | 168 |  |
-| next (not included) | 2744 | Pass | Ecuador | 00:48:01.951 | 169 | Throw-in |
+| 0 | 1298 | Corner | Argentina | 00:32:17.089 | 57 | direct_shot -> goal |
+| next 1 (excluded) | 1299 | Goal Keeper | Poland | 00:32:18.554 | 57 |  |
+| next 2 (excluded) | 1300 | Pass | Argentina | 00:32:54.848 | 58 | Corner |
+| next 3 (excluded) | 1301 | Clearance | Poland | 00:32:55.972 | 58 |  |
 
-## World Cup 2022_3857269_58cdb696-8a95-4525-8c0c-292c3141b642
+## 3. World Cup 2022_3869552_c2c17bfa-57d7-4313-9d18-51d23bb8ae0d
 
-Team: Brazil | outcome: `no_shot` | reason: `action_cutoff` | shot: 0 | 11.0 s, 10 actions | audit: PASS
+Case: **short_corner** | team: Morocco | delivery: short -> outside_box | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: attack | 6.6 s, 6 actions
 
 | # | raw index | type | team | time | possession | detail |
 |---|---|---|---|---|---|---|
-| 0 | 3757 | Corner | Brazil | 00:50:29.187 | 166 | short -> outside_box |
-| 1 | 3758 | Ball Receipt* | Brazil | 00:50:29.819 | 166 |  |
-| 2 | 3759 | Carry | Brazil | 00:50:29.819 | 166 |  |
-| 3 | 3760 | Pressure | Switzerland | 00:50:35.493 | 166 |  |
-| 4 | 3761 | Pass | Brazil | 00:50:35.522 | 166 | Incomplete |
-| 5 | 3762 | Ball Receipt* | Brazil | 00:50:35.591 | 166 |  |
-| 6 | 3763 | Block | Switzerland | 00:50:35.591 | 166 |  |
-| 7 | 3764 | Ball Recovery | Switzerland | 00:50:36.143 | 166 |  |
-| 8 | 3765 | Carry | Switzerland | 00:50:36.143 | 166 |  |
-| 9 | 3766 | Pressure | Brazil | 00:50:36.193 | 166 |  |
-| 10 | 3767 | Dribbled Past | Brazil | 00:50:37.120 | 166 |  |
-| 11 | 3768 | Dribble | Switzerland | 00:50:37.120 | 166 |  |
-| 12 | 3769 | Carry | Switzerland | 00:50:37.120 | 166 |  |
-| 13 | 3770 | Pass | Switzerland | 00:50:39.003 | 166 |  |
-| 14 | 3771 | Ball Receipt* | Switzerland | 00:50:40.166 | 166 |  |
-| 15 | 3772 | Carry | Switzerland | 00:50:40.166 | 166 |  |
-| next (not included) | 3773 | Pass | Switzerland | 00:50:42.317 | 166 |  |
-
-## World Cup 2022_3857272_720871fa-ecfd-4839-a5ef-2a9bb486a72b
-
-Team: England | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 1.5 s, 2 actions | audit: PASS
+| 0 | 3461 | Corner | Morocco | 00:48:00.791 | 147 | short -> outside_box |
+| 1 | 3462 | Ball Receipt* | Morocco | 00:48:02.114 | 147 |  |
+| 2 | 3463 | Carry | Morocco | 00:48:02.114 | 147 |  |
+| 3 | 3464 | Pass | Morocco | 00:48:03.404 | 147 | Incomplete |
+| 4 | 3465 | Clearance | France | 00:48:04.848 | 147 |  |
+| 5 | 3466 | Ball Recovery | Morocco | 00:48:06.285 | 147 |  |
+| 6 | 3467 | Carry | Morocco | 00:48:06.285 | 147 |  |
+| 7 | 3468 | Shot | Morocco | 00:48:07.372 | 147 | Blocked |
+| next 1 (excluded) | 3469 | Block | France | 00:48:07.696 | 147 |  |
+| next 2 (excluded) | 3470 | Goal Keeper | France | 00:48:07.919 | 147 |  |
+| next 3 (excluded) | 3471 | Clearance | France | 00:48:09.329 | 147 |  |
 
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 388 | Corner | England | 00:09:54.624 | 17 | outswinging -> penalty_spot_area |
-| 1 | 389 | Ball Receipt* | England | 00:09:56.134 | 17 |  |
-| 2 | 390 | Duel | United States | 00:09:56.168 | 17 |  |
-| 3 | 391 | Shot | England | 00:09:56.168 | 17 | Wayward |
-| next (not included) | 392 | Goal Keeper | United States | 00:09:58.287 | 17 |  |
+## 4. Euro 2020_3794692_043e3883-c6a6-40eb-bc16-1352a94a56c6
 
-## World Cup 2022_3857272_96d36866-7fa5-4a52-878b-733967cc4db5
+Case: **short_corner** | team: Ukraine | delivery: short -> outside_box | outcome: `no_shot` | reason: `action_cutoff` | shot: 0 | first contact: attack | 14.9 s, 10 actions
 
-Team: United States | outcome: `restart` | reason: `restart_throw-in` | shot: 0 | 1.4 s, 1 actions | audit: PASS
-
 | # | raw index | type | team | time | possession | detail |
 |---|---|---|---|---|---|---|
-| 0 | 1610 | Corner | United States | 00:41:21.122 | 64 | inswinging -> central_six_yard |
-| 1 | 1611 | Clearance | England | 00:41:22.525 | 64 |  |
-| next (not included) | 1612 | Pass | United States | 00:41:38.555 | 65 | Throw-in |
-
-## World Cup 2022_3857273_121cd9e0-c76b-45aa-9be8-97b5e2223cbe
+| 0 | 4298 | Corner | Ukraine | 00:16:29.029 | 142 | short -> outside_box |
+| 1 | 4299 | Ball Receipt* | Ukraine | 00:16:30.446 | 142 |  |
+| 2 | 4300 | Carry | Ukraine | 00:16:30.446 | 142 |  |
+| 3 | 4301 | Pass | Ukraine | 00:16:31.304 | 142 |  |
+| 4 | 4302 | Ball Receipt* | Ukraine | 00:16:33.354 | 142 |  |
+| 5 | 4303 | Carry | Ukraine | 00:16:33.354 | 142 |  |
+| 6 | 4304 | Pass | Ukraine | 00:16:34.783 | 142 |  |
+| 7 | 4305 | Ball Receipt* | Ukraine | 00:16:36.088 | 142 |  |
+| 8 | 4306 | Carry | Ukraine | 00:16:36.088 | 142 |  |
+| 9 | 4307 | Pass | Ukraine | 00:16:37.139 | 142 | Incomplete |
+| 10 | 4308 | Clearance | Sweden | 00:16:38.244 | 142 |  |
+| 11 | 4309 | Pass | Ukraine | 00:16:40.727 | 142 | Recovery |
+| 12 | 4310 | Ball Receipt* | Ukraine | 00:16:42.517 | 142 |  |
+| 13 | 4311 | Carry | Ukraine | 00:16:42.517 | 142 |  |
+| 14 | 4312 | Pass | Ukraine | 00:16:43.886 | 142 |  |
+| next 1 (excluded) | 4313 | Ball Receipt* | Ukraine | 00:16:44.747 | 142 |  |
+| next 2 (excluded) | 4314 | Carry | Ukraine | 00:16:44.747 | 142 |  |
+| next 3 (excluded) | 4315 | Pass | Ukraine | 00:16:46.084 | 142 |  |
 
-Team: Iran | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 4.9 s, 4 actions | audit: PASS
+## 5. Euro 2020_3794688_bc6c9aee-0814-489c-ba19-7599b8f7bb9e
 
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2410 | Corner | Iran | 00:26:37.896 | 129 | short -> outside_box |
-| 1 | 2411 | Ball Receipt* | Iran | 00:26:39.599 | 129 |  |
-| 2 | 2412 | Carry | Iran | 00:26:39.599 | 129 |  |
-| 3 | 2413 | Pass | Iran | 00:26:40.457 | 129 | Incomplete |
-| 4 | 2414 | Pressure | Wales | 00:26:41.293 | 129 |  |
-| 5 | 2415 | Ball Recovery | Iran | 00:26:42.603 | 129 |  |
-| 6 | 2416 | Shot | Iran | 00:26:42.843 | 129 | Blocked |
-| next (not included) | 2417 | Block | Wales | 00:26:43.299 | 129 |  |
-
-## World Cup 2022_3857273_70f76104-40eb-4f9d-ba05-50087127cfba
-
-Team: Wales | outcome: `possession_loss` | reason: `possession_change` | shot: 0 | 14.4 s, 8 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2737 | Corner | Wales | 00:38:23.354 | 148 | outswinging -> penalty_spot_area |
-| 1 | 2738 | Ball Receipt* | Wales | 00:38:25.517 | 148 |  |
-| 2 | 2739 | Duel | Wales | 00:38:25.517 | 148 |  |
-| 3 | 2740 | Clearance | Iran | 00:38:25.517 | 148 |  |
-| 4 | 2741 | Pass | Wales | 00:38:29.423 | 148 | Recovery |
-| 5 | 2742 | Ball Receipt* | Wales | 00:38:30.538 | 148 |  |
-| 6 | 2743 | Carry | Wales | 00:38:30.538 | 148 |  |
-| 7 | 2744 | Pass | Wales | 00:38:31.626 | 148 |  |
-| 8 | 2745 | Ball Receipt* | Wales | 00:38:33.476 | 148 |  |
-| 9 | 2746 | Carry | Wales | 00:38:33.476 | 148 |  |
-| 10 | 2747 | Pass | Wales | 00:38:35.460 | 148 | Incomplete |
-| 11 | 2748 | Ball Receipt* | Wales | 00:38:37.777 | 148 |  |
-| 12 | 2749 | Pass | Iran | 00:38:37.777 | 149 | Recovery |
-| next (not included) | 2750 | Ball Receipt* | Iran | 00:38:39.019 | 149 |  |
-
-## World Cup 2022_3857275_52b7424a-e2d1-4a1b-b1f8-8cc25eeae2a9
-
-Team: France | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 2.1 s, 3 actions | audit: PASS
+Case: **short_corner** | team: Germany | delivery: short -> near_box_wide | outcome: `restart` | reason: `restart_throw-in` | shot: 0 | first contact: attack | 4.6 s, 5 actions
 
 | # | raw index | type | team | time | possession | detail |
 |---|---|---|---|---|---|---|
-| 0 | 2956 | Corner | France | 00:36:06.354 | 152 | inswinging -> near_post |
-| 1 | 2957 | Clearance | Tunisia | 00:36:07.663 | 152 |  |
-| 2 | 2958 | Ball Recovery | France | 00:36:08.412 | 152 |  |
-| 3 | 2959 | Shot | France | 00:36:08.492 | 152 | Wayward |
-| next (not included) | 2960 | Goal Keeper | Tunisia | 00:36:08.679 | 152 |  |
+| 0 | 2305 | Corner | Germany | 00:12:01.644 | 129 | short -> near_box_wide |
+| 1 | 2306 | Pressure | England | 00:12:02.934 | 129 |  |
+| 2 | 2307 | Ball Receipt* | Germany | 00:12:03.254 | 129 |  |
+| 3 | 2308 | Carry | Germany | 00:12:03.254 | 129 |  |
+| 4 | 2309 | Pass | Germany | 00:12:03.294 | 129 |  |
+| 5 | 2310 | Ball Receipt* | Germany | 00:12:04.317 | 129 |  |
+| 6 | 2311 | Carry | Germany | 00:12:04.317 | 129 |  |
+| 7 | 2312 | Pressure | England | 00:12:04.825 | 129 |  |
+| 8 | 2313 | Pass | Germany | 00:12:05.327 | 129 | Incomplete |
+| 9 | 2314 | Clearance | England | 00:12:06.198 | 129 |  |
+| next 1 (excluded) | 2315 | Pass | Germany | 00:12:18.202 | 130 | Throw-in |
+| next 2 (excluded) | 2316 | Pressure | England | 00:12:19.020 | 130 |  |
+| next 3 (excluded) | 2317 | Ball Receipt* | Germany | 00:12:19.259 | 130 |  |
 
-## World Cup 2022_3857275_7e3be755-bad6-48f9-a858-b318789f0c4b
+## 6. Euro 2020_3794686_28c7d7e2-d58f-4d26-b0ac-cef7a7044b9c
 
-Team: France | outcome: `restart` | reason: `restart_throw-in` | shot: 0 | 13.1 s, 5 actions | audit: PASS
+Case: **short_corner** | team: Spain | delivery: short -> edge_of_box | outcome: `restart` | reason: `restart_corner` | shot: 0 | first contact: attack | 5.6 s, 4 actions
 
 | # | raw index | type | team | time | possession | detail |
 |---|---|---|---|---|---|---|
-| 0 | 3272 | Corner | France | 00:44:36.439 | 167 | straight -> outside_box |
-| 1 | 3273 | Ball Receipt* | France | 00:44:42.060 | 167 |  |
-| 2 | 3274 | Carry | France | 00:44:42.060 | 167 |  |
-| 3 | 3275 | Pass | France | 00:44:43.742 | 167 |  |
-| 4 | 3276 | Ball Receipt* | France | 00:44:44.899 | 167 |  |
-| 5 | 3277 | Duel | Tunisia | 00:44:47.275 | 167 |  |
-| 6 | 3278 | Pass | France | 00:44:47.275 | 167 | Incomplete |
-| 7 | 3279 | Clearance | Tunisia | 00:44:49.581 | 167 |  |
-| next (not included) | 3280 | Pass | France | 00:45:07.293 | 168 | Throw-in |
-
-## World Cup 2022_3857276_1091c1d1-80dd-4a8f-adab-ea903c8d94fb
-
-Team: Canada | outcome: `no_shot` | reason: `time_cutoff` | shot: 0 | 13.5 s, 9 actions | audit: PASS
+| 0 | 629 | Corner | Spain | 00:15:46.315 | 28 | short -> edge_of_box |
+| 1 | 630 | Ball Receipt* | Spain | 00:15:48.370 | 28 |  |
+| 2 | 631 | Carry | Spain | 00:15:48.370 | 28 |  |
+| 3 | 632 | Pass | Spain | 00:15:49.126 | 28 |  |
+| 4 | 633 | Ball Receipt* | Spain | 00:15:50.817 | 28 |  |
+| 5 | 634 | Pass | Spain | 00:15:50.817 | 28 | Incomplete |
+| 6 | 635 | Ball Receipt* | Spain | 00:15:51.935 | 28 |  |
+| 7 | 636 | Clearance | Croatia | 00:15:51.935 | 28 |  |
+| next 1 (excluded) | 637 | Pass | Spain | 00:16:12.056 | 29 | Corner |
+| next 2 (excluded) | 638 | Ball Receipt* | Spain | 00:16:13.474 | 29 |  |
+| next 3 (excluded) | 639 | Carry | Spain | 00:16:13.474 | 29 |  |
 
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2825 | Corner | Canada | 00:29:30.937 | 132 | outswinging -> near_post |
-| 1 | 2826 | Duel | Canada | 00:29:32.103 | 132 |  |
-| 2 | 2827 | Clearance | Morocco | 00:29:32.103 | 132 |  |
-| 3 | 2828 | Ball Recovery | Canada | 00:29:35.129 | 132 |  |
-| 4 | 2829 | Carry | Canada | 00:29:35.129 | 132 |  |
-| 5 | 2830 | Pressure | Morocco | 00:29:35.828 | 132 |  |
-| 6 | 2831 | Pass | Canada | 00:29:36.199 | 132 |  |
-| 7 | 2832 | Ball Receipt* | Canada | 00:29:38.835 | 132 |  |
-| 8 | 2833 | Carry | Canada | 00:29:38.835 | 132 |  |
-| 9 | 2834 | Pass | Canada | 00:29:41.160 | 132 |  |
-| 10 | 2835 | Ball Receipt* | Canada | 00:29:42.633 | 132 |  |
-| 11 | 2836 | Carry | Canada | 00:29:42.633 | 132 |  |
-| 12 | 2837 | Pass | Canada | 00:29:44.464 | 132 |  |
-| next (not included) | 2838 | Ball Receipt* | Canada | 00:29:47.266 | 132 |  |
-
-## World Cup 2022_3857279_2e0c70d4-62f6-4cd1-991e-f097e3b8859e
-
-Team: France | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 14.7 s, 7 actions | audit: PASS
+## 7. Euro 2020_3788765_90e5626f-6e27-4c59-80a8-56c7d6609bfb
 
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 1058 | Corner | France | 00:28:44.464 | 44 | outswinging -> outside_box |
-| 1 | 1059 | Ball Receipt* | France | 00:28:49.038 | 44 |  |
-| 2 | 1060 | Carry | France | 00:28:49.038 | 44 |  |
-| 3 | 1061 | Pass | France | 00:28:52.133 | 44 |  |
-| 4 | 1062 | Ball Receipt* | France | 00:28:55.800 | 44 |  |
-| 5 | 1063 | Pass | France | 00:28:55.800 | 44 |  |
-| 6 | 1064 | Ball Receipt* | France | 00:28:56.465 | 44 |  |
-| 7 | 1065 | Carry | France | 00:28:56.465 | 44 |  |
-| 8 | 1066 | Pass | France | 00:28:57.874 | 44 |  |
-| 9 | 1067 | Ball Receipt* | France | 00:28:59.148 | 44 |  |
-| 10 | 1068 | Duel | Australia | 00:28:59.148 | 44 |  |
-| 11 | 1069 | Shot | France | 00:28:59.148 | 44 | Off T |
-| next (not included) | 1070 | Goal Keeper | Australia | 00:28:59.855 | 44 |  |
-
-## World Cup 2022_3857279_b7dec82e-2ec4-41c4-8169-71e98e3f1dcb
-
-Team: France | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 3.3 s, 3 actions | audit: PASS
+Case: **short_corner** | team: Turkey | delivery: short -> outside_box | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: attack | 3.3 s, 2 actions
 
 | # | raw index | type | team | time | possession | detail |
 |---|---|---|---|---|---|---|
-| 0 | 430 | Corner | France | 00:12:23.589 | 17 | inswinging -> near_post |
-| 1 | 431 | Clearance | Australia | 00:12:24.616 | 17 |  |
-| 2 | 432 | Ball Recovery | France | 00:12:26.823 | 17 |  |
-| 3 | 433 | Shot | France | 00:12:26.873 | 17 | Wayward |
-| next (not included) | 434 | Clearance | Australia | 00:12:27.497 | 17 |  |
-
-## World Cup 2022_3857281_266d8312-56f3-4beb-88b7-b0236f7ac350
+| 0 | 3767 | Corner | Turkey | 00:48:00.236 | 185 | short -> outside_box |
+| 1 | 3768 | Ball Receipt* | Turkey | 00:48:01.357 | 185 |  |
+| 2 | 3769 | Pass | Turkey | 00:48:02.325 | 185 |  |
+| 3 | 3770 | Ball Receipt* | Turkey | 00:48:03.518 | 185 |  |
+| 4 | 3771 | Shot | Turkey | 00:48:03.558 | 185 | Blocked |
+| next 1 (excluded) | 3772 | Block | Switzerland | 00:48:03.568 | 185 |  |
+| next 2 (excluded) | 3773 | Goal Keeper | Switzerland | 00:48:03.688 | 185 |  |
+| next 3 (excluded) | 3774 | Pass | Turkey | 00:48:28.375 | 186 | Corner |
 
-Team: Canada | outcome: `no_shot` | reason: `time_cutoff` | shot: 0 | 13.6 s, 8 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 790 | Corner | Canada | 00:19:02.155 | 36 | short -> outside_box |
-| 1 | 791 | Ball Receipt* | Canada | 00:19:03.545 | 36 |  |
-| 2 | 792 | Pass | Canada | 00:19:04.230 | 36 |  |
-| 3 | 793 | Ball Receipt* | Canada | 00:19:05.562 | 36 |  |
-| 4 | 794 | Carry | Canada | 00:19:05.562 | 36 |  |
-| 5 | 795 | Pass | Canada | 00:19:06.711 | 36 | Incomplete |
-| 6 | 796 | Clearance | Croatia | 00:19:07.552 | 36 |  |
-| 7 | 797 | Block | Croatia | 00:19:07.660 | 36 |  |
-| 8 | 798 | Clearance | Croatia | 00:19:08.916 | 36 |  |
-| 9 | 799 | Ball Recovery | Canada | 00:19:15.772 | 36 |  |
-| 10 | 800 | Carry | Canada | 00:19:15.772 | 36 |  |
-| next (not included) | 801 | Pass | Canada | 00:19:18.209 | 36 |  |
-
-## World Cup 2022_3857281_720b873a-d028-48e1-b14e-a61e18749301
-
-Team: Croatia | outcome: `no_shot` | reason: `action_cutoff` | shot: 0 | 13.5 s, 10 actions | audit: PASS
+## 8. World Cup 2022_3869519_bc70b10a-3a5b-4178-ac26-71e4af7b4978
 
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 460 | Corner | Croatia | 00:11:16.776 | 21 | not_recorded -> near_box_wide |
-| 1 | 461 | Ball Receipt* | Croatia | 00:11:18.190 | 21 |  |
-| 2 | 462 | Carry | Croatia | 00:11:18.190 | 21 |  |
-| 3 | 463 | Pass | Croatia | 00:11:18.270 | 21 |  |
-| 4 | 464 | Ball Receipt* | Croatia | 00:11:19.483 | 21 |  |
-| 5 | 465 | Carry | Croatia | 00:11:19.483 | 21 |  |
-| 6 | 466 | Pressure | Canada | 00:11:21.656 | 21 |  |
-| 7 | 467 | Pass | Croatia | 00:11:22.711 | 21 | Incomplete |
-| 8 | 468 | Clearance | Canada | 00:11:23.133 | 21 |  |
-| 9 | 469 | Ball Recovery | Croatia | 00:11:25.601 | 21 |  |
-| 10 | 470 | Carry | Croatia | 00:11:25.601 | 21 |  |
-| 11 | 471 | Pass | Croatia | 00:11:27.103 | 21 | Incomplete |
-| 12 | 472 | Ball Receipt* | Croatia | 00:11:28.248 | 21 |  |
-| 13 | 473 | Clearance | Canada | 00:11:28.248 | 21 |  |
-| 14 | 474 | Ball Recovery | Canada | 00:11:30.273 | 21 |  |
-| next (not included) | 475 | Carry | Canada | 00:11:30.273 | 21 |  |
-
-## World Cup 2022_3857283_4b4a345c-96eb-4431-994c-d4ec63ff04a7
-
-Team: Belgium | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 1.5 s, 1 actions | audit: PASS
+Case: **short_corner** | team: Croatia | delivery: short -> outside_box | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: attack | 7.4 s, 8 actions
 
 | # | raw index | type | team | time | possession | detail |
 |---|---|---|---|---|---|---|
-| 0 | 569 | Corner | Belgium | 00:16:19.803 | 25 | inswinging -> central_six_yard |
-| 1 | 570 | Ball Receipt* | Belgium | 00:16:21.294 | 25 |  |
-| 2 | 571 | Shot | Belgium | 00:16:21.294 | 25 | Off T |
-| next (not included) | 572 | Goal Keeper | Morocco | 00:16:22.632 | 25 |  |
+| 0 | 762 | Corner | Croatia | 00:15:45.001 | 29 | short -> outside_box |
+| 1 | 763 | Pressure | Argentina | 00:15:46.041 | 29 |  |
+| 2 | 764 | Ball Receipt* | Croatia | 00:15:46.163 | 29 |  |
+| 3 | 765 | Carry | Croatia | 00:15:46.163 | 29 |  |
+| 4 | 766 | Pass | Croatia | 00:15:46.243 | 29 |  |
+| 5 | 767 | Ball Receipt* | Croatia | 00:15:47.486 | 29 |  |
+| 6 | 768 | Carry | Croatia | 00:15:47.486 | 29 |  |
+| 7 | 769 | Pass | Croatia | 00:15:48.738 | 29 |  |
+| 8 | 770 | Ball Receipt* | Croatia | 00:15:49.841 | 29 |  |
+| 9 | 771 | Carry | Croatia | 00:15:49.841 | 29 |  |
+| 10 | 772 | Pass | Croatia | 00:15:49.975 | 29 |  |
+| 11 | 773 | Ball Receipt* | Croatia | 00:15:52.360 | 29 |  |
+| 12 | 774 | Duel | Argentina | 00:15:52.400 | 29 |  |
+| 13 | 775 | Shot | Croatia | 00:15:52.400 | 29 | Off T |
+| next 1 (excluded) | 776 | Goal Keeper | Argentina | 00:15:53.335 | 29 |  |
+| next 2 (excluded) | 777 | Pass | Argentina | 00:16:51.680 | 30 | Goal Kick |
+| next 3 (excluded) | 778 | Pressure | Croatia | 00:16:54.859 | 30 |  |
 
-## World Cup 2022_3857284_69d2199a-086c-4106-884a-2db0617892dc
+## 9. Euro 2020_3788760_cfd4f23f-d741-4c06-b08a-bae34d6d117f
 
-Team: Germany | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 2.3 s, 2 actions | audit: PASS
+Case: **short_corner** | team: Croatia | delivery: short -> near_box_wide | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: attack | 3.9 s, 3 actions
 
 | # | raw index | type | team | time | possession | detail |
 |---|---|---|---|---|---|---|
-| 0 | 659 | Corner | Germany | 00:15:57.006 | 29 | straight -> far_box_wide |
-| 1 | 660 | Ball Receipt* | Germany | 00:15:59.348 | 29 |  |
-| 2 | 661 | Duel | Japan | 00:15:59.348 | 29 |  |
-| 3 | 662 | Shot | Germany | 00:15:59.348 | 29 | Off T |
-| next (not included) | 663 | Goal Keeper | Japan | 00:16:00.187 | 29 |  |
-
-## World Cup 2022_3857285_426fabed-79fa-416b-85a6-ccaa77d43564
+| 0 | 784 | Corner | Croatia | 00:22:40.859 | 46 | short -> near_box_wide |
+| 1 | 785 | Pressure | Czech Republic | 00:22:41.761 | 46 |  |
+| 2 | 786 | Ball Receipt* | Croatia | 00:22:42.365 | 46 |  |
+| 3 | 787 | Pass | Croatia | 00:22:42.365 | 46 |  |
+| 4 | 788 | Ball Receipt* | Croatia | 00:22:43.469 | 46 |  |
+| 5 | 789 | Pass | Croatia | 00:22:43.469 | 46 |  |
+| 6 | 790 | Ball Receipt* | Croatia | 00:22:44.742 | 46 |  |
+| 7 | 791 | Shot | Croatia | 00:22:44.742 | 46 | Saved |
+| next 1 (excluded) | 792 | Goal Keeper | Czech Republic | 00:22:45.564 | 46 |  |
+| next 2 (excluded) | 793 | Pass | Czech Republic | 00:23:03.769 | 47 |  |
+| next 3 (excluded) | 794 | Pressure | Croatia | 00:23:07.677 | 47 |  |
 
-Team: Senegal | outcome: `no_shot` | reason: `action_cutoff` | shot: 0 | 13.6 s, 10 actions | audit: PASS
+## 10. World Cup 2022_3869253_6c15be4d-df9e-4c11-ad20-5e9cd88d0175
 
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 852 | Corner | Senegal | 00:25:00.053 | 48 | not_recorded -> near_box_wide |
-| 1 | 853 | Ball Receipt* | Senegal | 00:25:01.700 | 48 |  |
-| 2 | 854 | Pass | Senegal | 00:25:01.700 | 48 |  |
-| 3 | 855 | Ball Receipt* | Senegal | 00:25:03.386 | 48 |  |
-| 4 | 856 | Pass | Senegal | 00:25:03.386 | 48 | Incomplete |
-| 5 | 857 | Clearance | Netherlands | 00:25:06.467 | 48 |  |
-| 6 | 858 | Ball Recovery | Senegal | 00:25:07.991 | 48 |  |
-| 7 | 859 | Carry | Senegal | 00:25:07.991 | 48 |  |
-| 8 | 860 | Pass | Senegal | 00:25:09.119 | 48 |  |
-| 9 | 861 | Ball Receipt* | Senegal | 00:25:10.613 | 48 |  |
-| 10 | 862 | Carry | Senegal | 00:25:10.613 | 48 |  |
-| 11 | 863 | Pass | Senegal | 00:25:11.609 | 48 |  |
-| 12 | 864 | Ball Receipt* | Senegal | 00:25:12.615 | 48 |  |
-| 13 | 865 | Carry | Senegal | 00:25:12.615 | 48 |  |
-| 14 | 866 | Pass | Senegal | 00:25:13.654 | 48 |  |
-| next (not included) | 867 | Pressure | Netherlands | 00:25:14.756 | 48 |  |
-
-## World Cup 2022_3857285_5b1c8cbb-48ff-403f-913c-ce9aba758c5a
-
-Team: Senegal | outcome: `no_shot` | reason: `time_cutoff` | shot: 0 | 13.9 s, 9 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 56 | Corner | Senegal | 00:01:33.467 | 4 | inswinging -> near_post |
-| 1 | 57 | Clearance | Netherlands | 00:01:34.771 | 4 |  |
-| 2 | 58 | Pressure | Senegal | 00:01:35.826 | 4 |  |
-| 3 | 59 | Clearance | Netherlands | 00:01:36.236 | 4 |  |
-| 4 | 60 | Ball Recovery | Senegal | 00:01:37.657 | 4 |  |
-| 5 | 61 | Carry | Senegal | 00:01:37.657 | 4 |  |
-| 6 | 62 | Pass | Senegal | 00:01:40.720 | 4 |  |
-| 7 | 63 | Ball Receipt* | Senegal | 00:01:42.168 | 4 |  |
-| 8 | 64 | Carry | Senegal | 00:01:42.168 | 4 |  |
-| 9 | 65 | Pass | Senegal | 00:01:44.391 | 4 |  |
-| 10 | 66 | Ball Receipt* | Senegal | 00:01:46.489 | 4 |  |
-| 11 | 67 | Carry | Senegal | 00:01:46.489 | 4 |  |
-| 12 | 68 | Pass | Senegal | 00:01:47.337 | 4 |  |
-| next (not included) | 69 | Ball Receipt* | Senegal | 00:01:50.543 | 4 |  |
-
-## World Cup 2022_3857290_042a0b68-467d-4a0c-9723-f0b52ee1d5b4
-
-Team: Switzerland | outcome: `possession_loss` | reason: `possession_change` | shot: 0 | 5.0 s, 4 actions | audit: PASS
+Case: **short_corner** | team: South Korea | delivery: short -> outside_box | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: attack | 6.6 s, 4 actions
 
 | # | raw index | type | team | time | possession | detail |
 |---|---|---|---|---|---|---|
-| 0 | 3070 | Corner | Switzerland | 00:37:35.118 | 146 | outswinging -> near_post |
-| 1 | 3071 | Clearance | Cameroon | 00:37:36.295 | 146 |  |
-| 2 | 3072 | Ball Recovery | Cameroon | 00:37:39.331 | 146 |  |
-| 3 | 3073 | Block | Switzerland | 00:37:39.457 | 146 |  |
-| 4 | 3074 | Ball Recovery | Cameroon | 00:37:40.115 | 147 |  |
-| next (not included) | 3075 | Carry | Cameroon | 00:37:40.115 | 147 |  |
-
-## World Cup 2022_3857290_eda9e3dc-d5fa-4dad-88ea-9cefdb023f2d
+| 0 | 560 | Corner | South Korea | 00:16:34.302 | 24 | short -> outside_box |
+| 1 | 561 | Ball Receipt* | South Korea | 00:16:35.491 | 24 |  |
+| 2 | 562 | Carry | South Korea | 00:16:35.491 | 24 |  |
+| 3 | 563 | Pass | South Korea | 00:16:36.783 | 24 |  |
+| 4 | 564 | Ball Receipt* | South Korea | 00:16:38.481 | 24 |  |
+| 5 | 565 | Carry | South Korea | 00:16:38.481 | 24 |  |
+| 6 | 566 | Shot | South Korea | 00:16:40.878 | 24 | Off T |
+| next 1 (excluded) | 567 | Goal Keeper | Brazil | 00:16:41.764 | 24 |  |
+| next 2 (excluded) | 568 | Pass | Brazil | 00:16:57.560 | 25 | Goal Kick |
+| next 3 (excluded) | 569 | Ball Receipt* | Brazil | 00:16:59.732 | 25 |  |
 
-Team: Cameroon | outcome: `no_shot` | reason: `time_cutoff` | shot: 0 | 14.2 s, 8 actions | audit: PASS
+## 11. World Cup 2022_3857291_3f136e08-487e-4dd4-874a-5bc2f568a97c
 
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2791 | Corner | Cameroon | 00:29:10.557 | 127 | straight -> penalty_spot_area |
-| 1 | 2792 | Duel | Cameroon | 00:29:12.810 | 127 |  |
-| 2 | 2793 | Clearance | Switzerland | 00:29:12.810 | 127 |  |
-| 3 | 2794 | Pass | Cameroon | 00:29:15.918 | 127 | Recovery |
-| 4 | 2795 | Ball Receipt* | Cameroon | 00:29:17.362 | 127 |  |
-| 5 | 2796 | Carry | Cameroon | 00:29:17.362 | 127 |  |
-| 6 | 2797 | Pass | Cameroon | 00:29:18.086 | 127 |  |
-| 7 | 2798 | Ball Receipt* | Cameroon | 00:29:19.150 | 127 |  |
-| 8 | 2799 | Carry | Cameroon | 00:29:19.150 | 127 |  |
-| 9 | 2800 | Pass | Cameroon | 00:29:20.192 | 127 |  |
-| 10 | 2801 | Ball Receipt* | Cameroon | 00:29:24.719 | 127 |  |
-| 11 | 2802 | Carry | Cameroon | 00:29:24.719 | 127 |  |
-| next (not included) | 2803 | Pass | Cameroon | 00:29:29.088 | 127 |  |
-
-## World Cup 2022_3857291_3f136e08-487e-4dd4-874a-5bc2f568a97c
-
-Team: Spain | outcome: `no_shot` | reason: `action_cutoff` | shot: 0 | 11.4 s, 10 actions | audit: PASS
+Case: **short_corner** | team: Spain | delivery: short -> outside_box | outcome: `no_shot` | reason: `action_cutoff` | shot: 0 | first contact: attack | 11.4 s, 10 actions
 
 | # | raw index | type | team | time | possession | detail |
 |---|---|---|---|---|---|---|
@@ -1200,11 +202,263 @@ Team: Spain | outcome: `no_shot` | reason: `action_cutoff` | shot: 0 | 11.4 s, 1
 | 14 | 2576 | Ball Receipt* | Spain | 00:07:14.851 | 80 |  |
 | 15 | 2577 | Carry | Spain | 00:07:14.851 | 80 |  |
 | 16 | 2578 | Pass | Spain | 00:07:15.343 | 80 | Incomplete |
-| next (not included) | 2579 | Clearance | Costa Rica | 00:07:15.963 | 80 |  |
+| next 1 (excluded) | 2579 | Clearance | Costa Rica | 00:07:15.963 | 80 |  |
+| next 2 (excluded) | 2580 | Ball Recovery | Costa Rica | 00:07:16.927 | 80 |  |
+| next 3 (excluded) | 2581 | Carry | Costa Rica | 00:07:16.927 | 80 |  |
 
-## World Cup 2022_3857292_88ac6d03-e86b-4edd-bc30-fe6b8cf0fe00
+## 12. Euro 2020_3788758_b22d64ca-c618-4570-88f2-8164e4ff2f11
 
-Team: Germany | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 12.8 s, 8 actions | audit: PASS
+Case: **short_corner** | team: North Macedonia | delivery: short -> outside_box | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: attack | 13.3 s, 3 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 2172 | Corner | North Macedonia | 00:08:59.730 | 103 | short -> outside_box |
+| 1 | 2173 | Ball Receipt* | North Macedonia | 00:09:03.628 | 103 |  |
+| 2 | 2174 | Pass | North Macedonia | 00:09:10.884 | 103 |  |
+| 3 | 2175 | Ball Receipt* | North Macedonia | 00:09:12.215 | 103 |  |
+| 4 | 2176 | Carry | North Macedonia | 00:09:12.215 | 103 |  |
+| 5 | 2177 | Shot | North Macedonia | 00:09:13.039 | 103 | Saved to Post |
+| next 1 (excluded) | 2178 | Goal Keeper | Ukraine | 00:09:13.956 | 103 |  |
+| next 2 (excluded) | 2179 | Pressure | North Macedonia | 00:09:15.739 | 103 |  |
+| next 3 (excluded) | 2180 | Foul Committed | Ukraine | 00:09:16.847 | 103 |  |
+
+## 13. World Cup 2022_3857299_9ae935a1-f36d-4981-894d-bb6cdd6da52f
+
+Case: **short_corner** | team: South Korea | delivery: short -> outside_box | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: attack | 5.3 s, 6 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 208 | Corner | South Korea | 00:07:09.016 | 18 | short -> outside_box |
+| 1 | 209 | Ball Receipt* | South Korea | 00:07:09.515 | 18 |  |
+| 2 | 210 | Carry | South Korea | 00:07:09.515 | 18 |  |
+| 3 | 211 | Pass | South Korea | 00:07:10.875 | 18 | Incomplete |
+| 4 | 212 | Clearance | Ghana | 00:07:11.982 | 18 |  |
+| 5 | 213 | Ball Recovery | South Korea | 00:07:13.156 | 18 |  |
+| 6 | 214 | Carry | South Korea | 00:07:13.156 | 18 |  |
+| 7 | 215 | Shot | South Korea | 00:07:14.286 | 18 | Blocked |
+| next 1 (excluded) | 216 | Block | Ghana | 00:07:14.310 | 18 |  |
+| next 2 (excluded) | 217 | Goal Keeper | Ghana | 00:07:14.360 | 18 |  |
+| next 3 (excluded) | 218 | Pass | South Korea | 00:07:48.509 | 19 | Corner |
+
+## 14. World Cup 2022_3857269_90de6992-0f7f-4af5-bc6b-85faa2e10c33
+
+Case: **short_corner** | team: Brazil | delivery: short -> outside_box | outcome: `possession_loss` | reason: `possession_change` | shot: 0 | first contact: attack | 11.9 s, 7 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 1713 | Corner | Brazil | 00:37:30.506 | 67 | short -> outside_box |
+| 1 | 1714 | Ball Receipt* | Brazil | 00:37:31.686 | 67 |  |
+| 2 | 1715 | Carry | Brazil | 00:37:31.686 | 67 |  |
+| 3 | 1716 | Pass | Brazil | 00:37:32.185 | 67 |  |
+| 4 | 1717 | Ball Receipt* | Brazil | 00:37:34.042 | 67 |  |
+| 5 | 1718 | Carry | Brazil | 00:37:34.042 | 67 |  |
+| 6 | 1719 | Pass | Brazil | 00:37:35.099 | 67 |  |
+| 7 | 1720 | Ball Receipt* | Brazil | 00:37:36.221 | 67 |  |
+| 8 | 1721 | Carry | Brazil | 00:37:36.221 | 67 |  |
+| 9 | 1722 | Pressure | Switzerland | 00:37:38.684 | 67 |  |
+| 10 | 1723 | Pass | Brazil | 00:37:40.932 | 67 | Incomplete |
+| 11 | 1724 | Ball Receipt* | Brazil | 00:37:42.401 | 67 |  |
+| 12 | 1725 | Goal Keeper | Switzerland | 00:37:42.401 | 68 |  |
+| next 1 (excluded) | 1726 | Carry | Switzerland | 00:37:42.401 | 68 |  |
+| next 2 (excluded) | 1727 | Pass | Switzerland | 00:37:47.096 | 68 |  |
+| next 3 (excluded) | 1728 | Ball Receipt* | Switzerland | 00:37:49.253 | 68 |  |
+
+## 15. Euro 2020_3788750_c78d9842-773c-4b6c-afaa-602885db39bc
+
+Case: **short_corner** | team: Spain | delivery: short -> outside_box | outcome: `possession_loss` | reason: `possession_change` | shot: 0 | first contact: attack | 6.2 s, 5 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 965 | Corner | Spain | 00:24:57.164 | 39 | short -> outside_box |
+| 1 | 966 | Ball Receipt* | Spain | 00:24:58.497 | 39 |  |
+| 2 | 967 | Carry | Spain | 00:24:58.497 | 39 |  |
+| 3 | 968 | Pass | Spain | 00:24:59.597 | 39 | Incomplete |
+| 4 | 969 | Ball Receipt* | Spain | 00:25:01.359 | 39 |  |
+| 5 | 970 | Duel | Spain | 00:25:01.359 | 39 |  |
+| 6 | 971 | Clearance | Sweden | 00:25:01.359 | 39 |  |
+| 7 | 972 | Pass | Sweden | 00:25:03.320 | 40 | Recovery |
+| next 1 (excluded) | 973 | Ball Receipt* | Sweden | 00:25:03.947 | 40 |  |
+| next 2 (excluded) | 974 | Carry | Sweden | 00:25:03.947 | 40 |  |
+| next 3 (excluded) | 975 | Pass | Sweden | 00:25:05.042 | 40 |  |
+
+## 16. Euro 2020_3788749_28e8ccca-0e55-4264-a59b-37382fb45dae
+
+Case: **short_corner** | team: Poland | delivery: short -> outside_box | outcome: `restart` | reason: `restart_goal_kick` | shot: 0 | first contact: attack | 10.6 s, 4 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 2464 | Corner | Poland | 00:13:28.195 | 102 | short -> outside_box |
+| 1 | 2465 | Ball Receipt* | Poland | 00:13:29.415 | 102 |  |
+| 2 | 2466 | Carry | Poland | 00:13:29.415 | 102 |  |
+| 3 | 2467 | Pressure | Slovakia | 00:13:30.162 | 102 |  |
+| 4 | 2468 | Pass | Poland | 00:13:31.042 | 102 |  |
+| 5 | 2469 | Ball Receipt* | Poland | 00:13:33.201 | 102 |  |
+| 6 | 2470 | Pass | Poland | 00:13:33.201 | 102 | Out |
+| 7 | 2471 | Pressure | Poland | 00:13:38.197 | 102 |  |
+| 8 | 2472 | Shield | Slovakia | 00:13:38.755 | 102 |  |
+| next 1 (excluded) | 2473 | Pass | Slovakia | 00:14:14.393 | 103 | Goal Kick |
+| next 2 (excluded) | 2474 | Ball Receipt* | Slovakia | 00:14:17.936 | 103 |  |
+| next 3 (excluded) | 2475 | Pass | Poland | 00:14:17.936 | 103 | Interception |
+
+## 17. Euro 2020_3788759_97271afe-4ceb-4b04-b0c0-8b4c1631ab89
+
+Case: **short_corner** | team: Scotland | delivery: short -> near_box_wide | outcome: `no_shot` | reason: `time_cutoff` | shot: 0 | first contact: attack | 8.4 s, 7 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 1573 | Corner | Scotland | 00:44:21.675 | 70 | short -> near_box_wide |
+| 1 | 1574 | Ball Receipt* | Scotland | 00:44:23.171 | 70 |  |
+| 2 | 1575 | Pass | Scotland | 00:44:23.171 | 70 |  |
+| 3 | 1576 | Ball Receipt* | Scotland | 00:44:24.711 | 70 |  |
+| 4 | 1577 | Pass | Scotland | 00:44:24.711 | 70 |  |
+| 5 | 1578 | Ball Receipt* | Scotland | 00:44:27.881 | 70 |  |
+| 6 | 1579 | Duel | England | 00:44:27.881 | 70 |  |
+| 7 | 1580 | Pass | Scotland | 00:44:27.881 | 70 | Incomplete |
+| 8 | 1581 | Pressure | Scotland | 00:44:28.740 | 70 |  |
+| 9 | 1582 | Ball Receipt* | Scotland | 00:44:29.076 | 70 |  |
+| 10 | 1583 | Ball Recovery | England | 00:44:29.076 | 70 |  |
+| 11 | 1584 | Carry | England | 00:44:29.076 | 70 |  |
+| 12 | 1585 | Pass | England | 00:44:30.117 | 70 | Incomplete |
+| next 1 (excluded) | 1586 | Ball Recovery | Scotland | 00:44:37.311 | 70 |  |
+| next 2 (excluded) | 1587 | Carry | Scotland | 00:44:37.311 | 70 |  |
+| next 3 (excluded) | 1588 | Pass | Scotland | 00:44:38.503 | 70 |  |
+
+## 18. Euro 2020_3788776_e2af6130-2bc0-4cbb-99a8-fda42a5e1af7
+
+Case: **second_phase_shot** | team: Sweden | delivery: inswinging -> penalty_spot_area | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: defence | 4.2 s, 4 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 1617 | Corner | Sweden | 00:04:57.066 | 100 | inswinging -> penalty_spot_area |
+| 1 | 1618 | Goal Keeper | Poland | 00:04:58.534 | 100 |  |
+| 2 | 1619 | Ball Recovery | Sweden | 00:05:01.244 | 100 |  |
+| 3 | 1620 | Duel | Poland | 00:05:01.297 | 100 |  |
+| 4 | 1621 | Shot | Sweden | 00:05:01.297 | 100 | Off T |
+| next 1 (excluded) | 1622 | Goal Keeper | Poland | 00:05:02.642 | 100 |  |
+| next 2 (excluded) | 1623 | Pass | Poland | 00:05:07.855 | 101 | Goal Kick |
+| next 3 (excluded) | 1624 | Ball Receipt* | Poland | 00:05:11.643 | 101 |  |
+
+## 19. Euro 2020_3794686_b71f47a1-172a-48de-8f8d-651e7c5540fe
+
+Case: **second_phase_shot** | team: Spain | delivery: outswinging -> central_six_yard | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: defence | 4.9 s, 5 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 1484 | Corner | Spain | 00:36:24.640 | 70 | outswinging -> central_six_yard |
+| 1 | 1485 | Clearance | Croatia | 00:36:26.060 | 70 |  |
+| 2 | 1486 | Ball Recovery | Spain | 00:36:26.985 | 70 |  |
+| 3 | 1487 | Carry | Spain | 00:36:26.985 | 70 |  |
+| 4 | 1488 | Pass | Spain | 00:36:27.628 | 70 |  |
+| 5 | 1489 | Ball Receipt* | Spain | 00:36:29.513 | 70 |  |
+| 6 | 1490 | Shot | Spain | 00:36:29.513 | 70 | Wayward |
+| next 1 (excluded) | 1491 | Goal Keeper | Croatia | 00:36:30.034 | 70 |  |
+| next 2 (excluded) | 1492 | Block | Spain | 00:36:30.056 | 70 |  |
+| next 3 (excluded) | 1493 | Ball Recovery | Spain | 00:36:30.096 | 70 |  |
+
+## 20. World Cup 2022_3857279_b8824dd2-4067-47ca-a86b-f206525c46de
+
+Case: **second_phase_shot** | team: France | delivery: inswinging -> penalty_spot_area | outcome: `goal` | reason: `shot` | shot: 1 | first contact: defence | 8.6 s, 5 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 1001 | Corner | France | 00:25:53.672 | 40 | inswinging -> penalty_spot_area |
+| 1 | 1002 | Clearance | Australia | 00:25:54.983 | 40 |  |
+| 2 | 1003 | Pass | France | 00:25:58.404 | 40 | Recovery |
+| 3 | 1004 | Ball Receipt* | France | 00:25:59.482 | 40 |  |
+| 4 | 1005 | Carry | France | 00:25:59.482 | 40 |  |
+| 5 | 1006 | Pass | France | 00:26:00.603 | 40 |  |
+| 6 | 1007 | Ball Receipt* | France | 00:26:02.241 | 40 |  |
+| 7 | 1008 | Shot | France | 00:26:02.241 | 40 | Goal |
+| next 1 (excluded) | 1009 | Goal Keeper | Australia | 00:26:03.248 | 40 |  |
+| next 2 (excluded) | 1010 | Pass | Australia | 00:27:12.305 | 41 | Kick Off |
+| next 3 (excluded) | 1011 | Ball Receipt* | Australia | 00:27:13.616 | 41 |  |
+
+## 21. World Cup 2022_3857300_dca0952c-b5c4-4a26-870e-473477a1b5a9
+
+Case: **second_phase_shot** | team: Argentina | delivery: outswinging -> penalty_spot_area | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: defence | 12.4 s, 9 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 3186 | Corner | Argentina | 00:54:51.210 | 153 | outswinging -> penalty_spot_area |
+| 1 | 3187 | Ball Receipt* | Argentina | 00:54:53.327 | 153 |  |
+| 2 | 3188 | Duel | Argentina | 00:54:53.327 | 153 |  |
+| 3 | 3189 | Clearance | Saudi Arabia | 00:54:53.327 | 153 |  |
+| 4 | 3190 | Duel | Argentina | 00:54:55.343 | 153 |  |
+| 5 | 3191 | Clearance | Saudi Arabia | 00:54:55.343 | 153 |  |
+| 6 | 3192 | Pass | Argentina | 00:54:57.444 | 153 | Recovery |
+| 7 | 3193 | Ball Receipt* | Argentina | 00:54:59.807 | 153 |  |
+| 8 | 3194 | Carry | Argentina | 00:54:59.807 | 153 |  |
+| 9 | 3195 | Pass | Argentina | 00:55:01.517 | 153 |  |
+| 10 | 3196 | Ball Receipt* | Argentina | 00:55:03.562 | 153 |  |
+| 11 | 3197 | Duel | Saudi Arabia | 00:55:03.562 | 153 |  |
+| 12 | 3198 | Shot | Argentina | 00:55:03.562 | 153 | Saved |
+| next 1 (excluded) | 3199 | Goal Keeper | Saudi Arabia | 00:55:04.495 | 154 |  |
+| next 2 (excluded) | 3200 | Pass | Saudi Arabia | 00:55:17.843 | 155 |  |
+| next 3 (excluded) | 3201 | Pressure | Argentina | 00:55:20.423 | 155 |  |
+
+## 22. Euro 2020_3788744_a5580b33-e037-44d2-a4c5-503d0990f764
+
+Case: **second_phase_shot** | team: Wales | delivery: straight -> penalty_spot_area | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: defence | 3.4 s, 4 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 2014 | Corner | Wales | 00:15:26.665 | 101 | straight -> penalty_spot_area |
+| 1 | 2015 | Clearance | Switzerland | 00:15:28.197 | 101 |  |
+| 2 | 2016 | Ball Recovery | Wales | 00:15:28.988 | 101 |  |
+| 3 | 2017 | Carry | Wales | 00:15:28.988 | 101 |  |
+| 4 | 2018 | Shot | Wales | 00:15:30.047 | 101 | Blocked |
+| next 1 (excluded) | 2019 | Block | Switzerland | 00:15:30.290 | 101 |  |
+| next 2 (excluded) | 2020 | Goal Keeper | Switzerland | 00:15:30.370 | 101 |  |
+| next 3 (excluded) | 2021 | Pass | Wales | 00:15:59.045 | 102 | Corner |
+
+## 23. World Cup 2022_3857296_28e674f3-dfce-4afc-9b86-d1965ee635e2
+
+Case: **second_phase_shot** | team: Belgium | delivery: outswinging -> near_post | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: defence | 3.0 s, 3 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 2270 | Corner | Belgium | 00:02:51.608 | 79 | outswinging -> near_post |
+| 1 | 2271 | Clearance | Croatia | 00:02:52.775 | 79 |  |
+| 2 | 2272 | Ball Recovery | Belgium | 00:02:54.422 | 79 |  |
+| 3 | 2273 | Shot | Belgium | 00:02:54.574 | 79 | Wayward |
+| next 1 (excluded) | 2274 | Goal Keeper | Croatia | 00:02:54.868 | 79 |  |
+| next 2 (excluded) | 2275 | Clearance | Croatia | 00:02:55.522 | 79 |  |
+| next 3 (excluded) | 2276 | Clearance | Croatia | 00:02:56.031 | 79 |  |
+
+## 24. Euro 2020_3788776_bb0cfe19-3746-4d00-9a22-217b1d0165fb
+
+Case: **second_phase_shot** | team: Poland | delivery: inswinging -> penalty_spot_area | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: defence | 3.6 s, 4 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 2425 | Corner | Poland | 00:35:11.135 | 144 | inswinging -> penalty_spot_area |
+| 1 | 2426 | Clearance | Sweden | 00:35:13.066 | 144 |  |
+| 2 | 2427 | Error | Sweden | 00:35:13.103 | 144 |  |
+| 3 | 2428 | Ball Recovery | Poland | 00:35:14.600 | 144 |  |
+| 4 | 2429 | Shot | Poland | 00:35:14.711 | 144 | Off T |
+| next 1 (excluded) | 2430 | Goal Keeper | Sweden | 00:35:15.317 | 144 |  |
+| next 2 (excluded) | 2431 | Pass | Sweden | 00:35:47.061 | 145 | Goal Kick |
+| next 3 (excluded) | 2432 | Pass | Poland | 00:35:50.830 | 145 | Recovery |
+
+## 25. World Cup 2022_3869253_f5d18e92-4891-4841-a68b-cd47d56d1e8b
+
+Case: **second_phase_shot** | team: South Korea | delivery: inswinging -> near_post | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: defence | 8.9 s, 4 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 938 | Corner | South Korea | 00:24:48.744 | 34 | inswinging -> near_post |
+| 1 | 939 | Clearance | Brazil | 00:24:49.721 | 34 |  |
+| 2 | 940 | Pass | South Korea | 00:24:54.748 | 34 | Recovery |
+| 3 | 941 | Ball Receipt* | South Korea | 00:24:55.863 | 34 |  |
+| 4 | 942 | Carry | South Korea | 00:24:55.863 | 34 |  |
+| 5 | 943 | Shot | South Korea | 00:24:57.619 | 34 | Saved |
+| next 1 (excluded) | 944 | Goal Keeper | Brazil | 00:24:58.908 | 35 |  |
+| next 2 (excluded) | 945 | Pass | Brazil | 00:25:02.909 | 36 |  |
+| next 3 (excluded) | 946 | Ball Receipt* | Brazil | 00:25:05.394 | 36 |  |
+
+## 26. World Cup 2022_3857292_88ac6d03-e86b-4edd-bc30-fe6b8cf0fe00
+
+Case: **second_phase_shot** | team: Germany | delivery: outswinging -> penalty_spot_area | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: defence | 12.8 s, 8 actions
 
 | # | raw index | type | team | time | possession | detail |
 |---|---|---|---|---|---|---|
@@ -1223,133 +477,113 @@ Team: Germany | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 12.8 s, 8 a
 | 12 | 2627 | Ball Receipt* | Germany | 00:16:42.494 | 118 |  |
 | 13 | 2628 | Pressure | Costa Rica | 00:16:42.562 | 118 |  |
 | 14 | 2629 | Shot | Germany | 00:16:42.607 | 118 | Post |
-| next (not included) | 2630 | Goal Keeper | Costa Rica | 00:16:43.012 | 118 |  |
+| next 1 (excluded) | 2630 | Goal Keeper | Costa Rica | 00:16:43.012 | 118 |  |
+| next 2 (excluded) | 2631 | Pass | Costa Rica | 00:17:12.807 | 119 | Goal Kick |
+| next 3 (excluded) | 2632 | Ball Receipt* | Costa Rica | 00:17:16.960 | 119 |  |
 
-## World Cup 2022_3857293_6d6bf033-e4e5-4848-9029-8225bac83860
+## 27. World Cup 2022_3857267_a663ae78-c466-407e-8b31-5da07044a382
 
-Team: Ghana | outcome: `restart` | reason: `restart_throw-in` | shot: 0 | 1.3 s, 2 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2977 | Corner | Ghana | 00:36:14.717 | 152 | inswinging -> central_six_yard |
-| 1 | 2978 | Ball Receipt* | Ghana | 00:36:15.975 | 152 |  |
-| 2 | 2979 | Duel | Ghana | 00:36:15.975 | 152 |  |
-| 3 | 2980 | Clearance | Uruguay | 00:36:15.975 | 152 |  |
-| next (not included) | 2981 | Pass | Ghana | 00:36:54.201 | 153 | Throw-in |
-
-## World Cup 2022_3857294_75d76f06-a7f7-4ebc-b8a2-42c33886a56a
-
-Team: Netherlands | outcome: `offside` | reason: `offside` | shot: 0 | 3.7 s, 2 actions | audit: PASS
+Case: **second_phase_shot** | team: Senegal | delivery: inswinging -> central_six_yard | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: defence | 4.4 s, 4 actions
 
 | # | raw index | type | team | time | possession | detail |
 |---|---|---|---|---|---|---|
-| 0 | 654 | Corner | Netherlands | 00:15:48.475 | 38 | outswinging -> penalty_spot_area |
-| 1 | 655 | Clearance | Qatar | 00:15:50.026 | 38 |  |
-| 2 | 656 | Pressure | Qatar | 00:15:51.566 | 38 |  |
-| 3 | 657 | Pass | Netherlands | 00:15:52.195 | 38 | Recovery |
-| next (not included) | 658 | Ball Receipt* | Netherlands | 00:15:54.633 | 38 |  |
+| 0 | 721 | Corner | Senegal | 00:24:16.207 | 39 | inswinging -> central_six_yard |
+| 1 | 722 | Goal Keeper | Ecuador | 00:24:17.607 | 39 |  |
+| 2 | 723 | Ball Recovery | Senegal | 00:24:19.534 | 39 |  |
+| 3 | 724 | Carry | Senegal | 00:24:19.534 | 39 |  |
+| 4 | 725 | Shot | Senegal | 00:24:20.572 | 39 | Blocked |
+| next 1 (excluded) | 726 | Block | Ecuador | 00:24:20.957 | 39 |  |
+| next 2 (excluded) | 727 | Goal Keeper | Ecuador | 00:24:21.182 | 39 |  |
+| next 3 (excluded) | 728 | Ball Recovery | Senegal | 00:24:22.306 | 39 |  |
 
-## World Cup 2022_3857295_d102523e-8ca4-4582-bfe5-2a675e84e6e1
+## 28. Euro 2020_3794685_e80baff3-dd6e-435c-a909-65d3332dd1fc
 
-Team: Japan | outcome: `restart` | reason: `restart_throw-in` | shot: 0 | 9.0 s, 5 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2207 | Corner | Japan | 00:03:26.243 | 89 | inswinging -> penalty_spot_area |
-| 1 | 2208 | Clearance | Costa Rica | 00:03:27.542 | 89 |  |
-| 2 | 2209 | Ball Recovery | Japan | 00:03:28.684 | 89 |  |
-| 3 | 2210 | Carry | Japan | 00:03:28.684 | 89 |  |
-| 4 | 2211 | Pressure | Costa Rica | 00:03:34.665 | 89 |  |
-| 5 | 2212 | Dribble | Japan | 00:03:35.226 | 89 |  |
-| 6 | 2213 | Duel | Costa Rica | 00:03:35.226 | 89 |  |
-| next (not included) | 2214 | Pass | Japan | 00:03:42.588 | 90 | Throw-in |
-
-## World Cup 2022_3857296_e859f1ec-06f2-4112-931c-049e14007b32
-
-Team: Croatia | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 7.5 s, 9 actions | audit: PASS
+Case: **second_phase_shot** | team: Austria | delivery: outswinging -> central_six_yard | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: defence | 2.8 s, 3 actions
 
 | # | raw index | type | team | time | possession | detail |
 |---|---|---|---|---|---|---|
-| 0 | 2345 | Corner | Croatia | 00:04:46.847 | 82 | short -> outside_box |
-| 1 | 2346 | Ball Receipt* | Croatia | 00:04:48.411 | 82 |  |
-| 2 | 2347 | Carry | Croatia | 00:04:48.411 | 82 |  |
-| 3 | 2348 | Pass | Croatia | 00:04:48.650 | 82 |  |
-| 4 | 2349 | Ball Receipt* | Croatia | 00:04:49.609 | 82 |  |
-| 5 | 2350 | Carry | Croatia | 00:04:49.609 | 82 |  |
-| 6 | 2351 | Pass | Croatia | 00:04:50.060 | 82 |  |
-| 7 | 2352 | Ball Receipt* | Croatia | 00:04:50.933 | 82 |  |
-| 8 | 2353 | Pass | Croatia | 00:04:50.933 | 82 | Incomplete |
-| 9 | 2354 | Ball Receipt* | Croatia | 00:04:52.197 | 82 |  |
-| 10 | 2355 | Clearance | Belgium | 00:04:52.197 | 82 |  |
-| 11 | 2356 | Ball Recovery | Croatia | 00:04:53.207 | 82 |  |
-| 12 | 2357 | Carry | Croatia | 00:04:53.207 | 82 |  |
-| 13 | 2358 | Shot | Croatia | 00:04:54.379 | 82 | Off T |
-| next (not included) | 2359 | Goal Keeper | Belgium | 00:04:55.262 | 82 |  |
+| 0 | 2803 | Corner | Austria | 00:17:18.296 | 123 | outswinging -> central_six_yard |
+| 1 | 2804 | Goal Keeper | Italy | 00:17:19.886 | 123 |  |
+| 2 | 2805 | Ball Recovery | Austria | 00:17:21.029 | 123 |  |
+| 3 | 2806 | Shot | Austria | 00:17:21.064 | 123 | Wayward |
+| next 1 (excluded) | 2807 | Goal Keeper | Italy | 00:17:22.216 | 123 |  |
+| next 2 (excluded) | 2808 | Duel | Austria | 00:17:23.852 | 123 |  |
+| next 3 (excluded) | 2809 | Clearance | Italy | 00:17:23.852 | 123 |  |
 
-## World Cup 2022_3857297_f87c0013-41c3-4ee6-b68f-904de33c89b7
+## 29. World Cup 2022_3857269_6d787c5f-c6e5-4a97-a3ad-aaef41273863
 
-Team: Poland | outcome: `restart` | reason: `restart_goal_kick` | shot: 0 | 6.4 s, 5 actions | audit: PASS
+Case: **second_phase_shot** | team: Switzerland | delivery: inswinging -> central_six_yard | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: defence | 4.5 s, 4 actions
 
 | # | raw index | type | team | time | possession | detail |
 |---|---|---|---|---|---|---|
-| 0 | 2962 | Corner | Poland | 00:45:13.958 | 170 | outswinging -> central_six_yard |
-| 1 | 2963 | Ball Receipt* | Poland | 00:45:15.642 | 170 |  |
-| 2 | 2964 | Duel | Poland | 00:45:15.642 | 170 |  |
-| 3 | 2965 | Clearance | Saudi Arabia | 00:45:15.642 | 170 |  |
-| 4 | 2966 | Ball Recovery | Poland | 00:45:18.984 | 170 |  |
-| 5 | 2967 | Carry | Poland | 00:45:18.984 | 170 |  |
-| 6 | 2968 | Pressure | Saudi Arabia | 00:45:20.096 | 170 |  |
-| 7 | 2969 | Pass | Poland | 00:45:20.330 | 170 | Out |
-| next (not included) | 2970 | Pass | Saudi Arabia | 00:45:29.795 | 171 | Goal Kick |
+| 0 | 2403 | Corner | Switzerland | 00:09:06.010 | 93 | inswinging -> central_six_yard |
+| 1 | 2404 | Goal Keeper | Brazil | 00:09:07.398 | 93 |  |
+| 2 | 2405 | Duel | Brazil | 00:09:09.503 | 93 |  |
+| 3 | 2406 | Pass | Switzerland | 00:09:09.503 | 93 | Recovery |
+| 4 | 2407 | Ball Receipt* | Switzerland | 00:09:10.400 | 93 |  |
+| 5 | 2408 | Shot | Switzerland | 00:09:10.477 | 93 | Wayward |
+| next 1 (excluded) | 2409 | Goal Keeper | Brazil | 00:09:11.457 | 93 |  |
+| next 2 (excluded) | 2410 | Ball Recovery | Brazil | 00:09:12.222 | 93 |  |
+| next 3 (excluded) | 2411 | Carry | Brazil | 00:09:12.222 | 93 |  |
 
-## World Cup 2022_3857299_ac579c28-e426-42fd-9c4d-2ab9ce5a4d92
+## 30. World Cup 2022_3857299_4794ed21-6659-40ce-bb60-80d0294e3e03
 
-Team: Ghana | outcome: `restart` | reason: `restart_throw-in` | shot: 0 | 10.5 s, 4 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2135 | Corner | Ghana | 00:09:57.979 | 91 | inswinging -> near_box_wide |
-| 1 | 2136 | Clearance | South Korea | 00:09:58.938 | 91 |  |
-| 2 | 2137 | Ball Recovery | Ghana | 00:10:02.279 | 91 |  |
-| 3 | 2138 | Carry | Ghana | 00:10:02.279 | 91 |  |
-| 4 | 2139 | Pass | Ghana | 00:10:04.399 | 91 | Out |
-| 5 | 2140 | Ball Receipt* | Ghana | 00:10:08.460 | 91 |  |
-| next (not included) | 2141 | Pass | South Korea | 00:10:18.866 | 92 | Throw-in |
-
-## World Cup 2022_3857300_55e879b1-9c8d-494c-a082-5d0a5bed2679
-
-Team: Argentina | outcome: `foul_by_defence` | reason: `foul` | shot: 0 | 1.0 s, 1 actions | audit: PASS
+Case: **second_phase_shot** | team: Ghana | delivery: outswinging -> penalty_spot_area | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: defence | 2.7 s, 4 actions
 
 | # | raw index | type | team | time | possession | detail |
 |---|---|---|---|---|---|---|
-| 0 | 209 | Corner | Argentina | 00:05:58.859 | 9 | outswinging -> penalty_spot_area |
-| 1 | 210 | Foul Committed | Saudi Arabia | 00:05:59.843 | 9 |  |
-| next (not included) | 211 | Foul Won | Argentina | 00:05:59.843 | 9 |  |
+| 0 | 2828 | Corner | Ghana | 00:37:28.089 | 134 | outswinging -> penalty_spot_area |
+| 1 | 2829 | Ball Receipt* | Ghana | 00:37:29.269 | 134 |  |
+| 2 | 2830 | Duel | Ghana | 00:37:29.269 | 134 |  |
+| 3 | 2831 | Clearance | South Korea | 00:37:29.269 | 134 |  |
+| 4 | 2832 | Ball Recovery | Ghana | 00:37:30.720 | 134 |  |
+| 5 | 2833 | Shot | Ghana | 00:37:30.832 | 134 | Off T |
+| next 1 (excluded) | 2834 | Goal Keeper | South Korea | 00:37:31.717 | 134 |  |
+| next 2 (excluded) | 2835 | Tactical Shift | Ghana | 00:37:35.801 | 134 |  |
+| next 3 (excluded) | 2836 | Injury Stoppage | South Korea | 00:37:40.341 | 134 |  |
 
-## World Cup 2022_3857300_dca0952c-b5c4-4a26-870e-473477a1b5a9
+## 31. Euro 2020_3795108_52fd51b0-6fb1-4b96-9d0a-08a4d552a02f
 
-Team: Argentina | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 12.4 s, 9 actions | audit: PASS
+Case: **second_phase_shot** | team: Spain | delivery: short -> outside_box | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: attack | 9.5 s, 9 actions
 
 | # | raw index | type | team | time | possession | detail |
 |---|---|---|---|---|---|---|
-| 0 | 3186 | Corner | Argentina | 00:54:51.210 | 153 | outswinging -> penalty_spot_area |
-| 1 | 3187 | Ball Receipt* | Argentina | 00:54:53.327 | 153 |  |
-| 2 | 3188 | Duel | Argentina | 00:54:53.327 | 153 |  |
-| 3 | 3189 | Clearance | Saudi Arabia | 00:54:53.327 | 153 |  |
-| 4 | 3190 | Duel | Argentina | 00:54:55.343 | 153 |  |
-| 5 | 3191 | Clearance | Saudi Arabia | 00:54:55.343 | 153 |  |
-| 6 | 3192 | Pass | Argentina | 00:54:57.444 | 153 | Recovery |
-| 7 | 3193 | Ball Receipt* | Argentina | 00:54:59.807 | 153 |  |
-| 8 | 3194 | Carry | Argentina | 00:54:59.807 | 153 |  |
-| 9 | 3195 | Pass | Argentina | 00:55:01.517 | 153 |  |
-| 10 | 3196 | Ball Receipt* | Argentina | 00:55:03.562 | 153 |  |
-| 11 | 3197 | Duel | Saudi Arabia | 00:55:03.562 | 153 |  |
-| 12 | 3198 | Shot | Argentina | 00:55:03.562 | 153 | Saved |
-| next (not included) | 3199 | Goal Keeper | Saudi Arabia | 00:55:04.495 | 154 |  |
+| 0 | 3040 | Corner | Spain | 00:30:56.093 | 130 | short -> outside_box |
+| 1 | 3041 | Ball Receipt* | Spain | 00:30:57.240 | 130 |  |
+| 2 | 3042 | Pass | Spain | 00:30:58.255 | 130 |  |
+| 3 | 3043 | Ball Receipt* | Spain | 00:30:59.618 | 130 |  |
+| 4 | 3044 | Carry | Spain | 00:30:59.618 | 130 |  |
+| 5 | 3045 | Pass | Spain | 00:31:00.664 | 130 |  |
+| 6 | 3046 | Ball Receipt* | Spain | 00:31:02.034 | 130 |  |
+| 7 | 3047 | Carry | Spain | 00:31:02.034 | 130 |  |
+| 8 | 3048 | Pass | Spain | 00:31:03.664 | 130 | Incomplete |
+| 9 | 3049 | Duel | Spain | 00:31:05.422 | 130 |  |
+| 10 | 3050 | Clearance | Switzerland | 00:31:05.422 | 130 |  |
+| 11 | 3051 | Ball Recovery | Spain | 00:31:05.602 | 130 |  |
+| 12 | 3052 | Shot | Spain | 00:31:05.636 | 130 | Wayward |
+| next 1 (excluded) | 3053 | Goal Keeper | Switzerland | 00:31:05.682 | 130 |  |
+| next 2 (excluded) | 3054 | Ball Recovery | Switzerland | 00:31:06.924 | 131 |  |
+| next 3 (excluded) | 3055 | Pass | Switzerland | 00:31:17.619 | 131 |  |
 
-## World Cup 2022_3857300_f473656d-09ba-45f0-8beb-feeefa1dbf1d
+## 32. Euro 2020_3788741_07fe4cc0-a5ae-4fe7-aa6c-74daaa445214
 
-Team: Argentina | outcome: `restart` | reason: `restart_corner` | shot: 0 | 9.9 s, 9 actions | audit: PASS
+Case: **second_phase_shot** | team: Italy | delivery: inswinging -> penalty_spot_area | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: defence | 3.7 s, 4 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 2442 | Corner | Italy | 00:13:08.742 | 135 | inswinging -> penalty_spot_area |
+| 1 | 2443 | Ball Receipt* | Italy | 00:13:10.515 | 135 |  |
+| 2 | 2444 | Duel | Italy | 00:13:10.515 | 135 |  |
+| 3 | 2445 | Clearance | Turkey | 00:13:10.515 | 135 |  |
+| 4 | 2446 | Ball Recovery | Italy | 00:13:12.326 | 135 |  |
+| 5 | 2447 | Shot | Italy | 00:13:12.483 | 135 | Blocked |
+| next 1 (excluded) | 2448 | Block | Turkey | 00:13:12.624 | 135 |  |
+| next 2 (excluded) | 2449 | Goal Keeper | Turkey | 00:13:12.664 | 135 |  |
+| next 3 (excluded) | 2450 | Pass | Italy | 00:13:13.869 | 135 | Recovery |
+
+## 33. World Cup 2022_3857300_f473656d-09ba-45f0-8beb-feeefa1dbf1d
+
+Case: **wins_another_corner** | team: Argentina | delivery: outswinging -> penalty_spot_area | outcome: `restart` | reason: `restart_corner` | shot: 0 | first contact: defence | 9.9 s, 9 actions
 
 | # | raw index | type | team | time | possession | detail |
 |---|---|---|---|---|---|---|
@@ -1365,217 +599,1078 @@ Team: Argentina | outcome: `restart` | reason: `restart_corner` | shot: 0 | 9.9 
 | 9 | 3183 | Pass | Argentina | 00:54:36.587 | 152 | Incomplete |
 | 10 | 3184 | Clearance | Saudi Arabia | 00:54:36.950 | 152 |  |
 | 11 | 3185 | Clearance | Saudi Arabia | 00:54:37.496 | 152 |  |
-| next (not included) | 3186 | Pass | Argentina | 00:54:51.210 | 153 | Corner |
+| next 1 (excluded) | 3186 | Pass | Argentina | 00:54:51.210 | 153 | Corner |
+| next 2 (excluded) | 3187 | Ball Receipt* | Argentina | 00:54:53.327 | 153 |  |
+| next 3 (excluded) | 3188 | Duel | Argentina | 00:54:53.327 | 153 |  |
 
-## World Cup 2022_3857301_66397e43-7528-4cba-8177-4fe4cc37e9a7
+## 34. World Cup 2022_3857301_ed5735aa-559e-4010-8df5-d04ef575e306
 
-Team: Qatar | outcome: `offside` | reason: `offside` | shot: 0 | 7.0 s, 4 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2491 | Corner | Qatar | 00:17:54.363 | 125 | not_recorded -> outside_box |
-| 1 | 2492 | Ball Receipt* | Qatar | 00:17:56.286 | 125 |  |
-| 2 | 2493 | Carry | Qatar | 00:17:56.286 | 125 |  |
-| 3 | 2494 | Pass | Qatar | 00:17:57.393 | 125 | Incomplete |
-| 4 | 2495 | Ball Recovery | Senegal | 00:17:58.920 | 125 |  |
-| 5 | 2496 | Pressure | Senegal | 00:18:01.126 | 125 |  |
-| 6 | 2497 | Offside | Qatar | 00:18:01.313 | 125 |  |
-| next (not included) | 2498 | Substitution | Senegal | 00:18:43.355 | 125 |  |
-
-## World Cup 2022_3857301_bbdc4af3-5146-4d22-901b-c02f024c9a21
-
-Team: Qatar | outcome: `restart` | reason: `restart_throw-in` | shot: 0 | 5.1 s, 5 actions | audit: PASS
+Case: **wins_another_corner** | team: Qatar | delivery: inswinging -> near_post | outcome: `restart` | reason: `restart_corner` | shot: 0 | first contact: defence | 1.1 s, 1 actions
 
 | # | raw index | type | team | time | possession | detail |
 |---|---|---|---|---|---|---|
-| 0 | 1636 | Corner | Qatar | 00:48:51.363 | 83 | inswinging -> penalty_spot_area |
-| 1 | 1637 | Clearance | Senegal | 00:48:52.796 | 83 |  |
-| 2 | 1638 | Pressure | Qatar | 00:48:56.143 | 83 |  |
-| 3 | 1639 | Ball Recovery | Senegal | 00:48:56.385 | 83 |  |
-| 4 | 1640 | Carry | Senegal | 00:48:56.385 | 83 |  |
-| 5 | 1641 | Dribble | Senegal | 00:48:56.503 | 83 |  |
-| 6 | 1642 | Duel | Qatar | 00:48:56.503 | 83 |  |
-| next (not included) | 1643 | Pass | Senegal | 00:49:18.948 | 84 | Throw-in |
+| 0 | 2489 | Corner | Qatar | 00:17:33.004 | 124 | inswinging -> near_post |
+| 1 | 2490 | Clearance | Senegal | 00:17:34.142 | 124 |  |
+| next 1 (excluded) | 2491 | Pass | Qatar | 00:17:54.363 | 125 | Corner |
+| next 2 (excluded) | 2492 | Ball Receipt* | Qatar | 00:17:56.286 | 125 |  |
+| next 3 (excluded) | 2493 | Carry | Qatar | 00:17:56.286 | 125 |  |
 
-## World Cup 2022_3869220_12ec4f13-1469-47c8-bcc3-bf5620a274bd
+## 35. Euro 2020_3788776_08013ee4-2a19-41e3-9083-be0900a3d9ef
 
-Team: Spain | outcome: `no_shot` | reason: `action_cutoff` | shot: 0 | 12.7 s, 10 actions | audit: PASS
+Case: **wins_another_corner** | team: Sweden | delivery: outswinging -> penalty_spot_area | outcome: `restart` | reason: `restart_corner` | shot: 0 | first contact: defence | 1.1 s, 1 actions
 
 | # | raw index | type | team | time | possession | detail |
 |---|---|---|---|---|---|---|
-| 0 | 4699 | Corner | Spain | 00:16:55.767 | 223 | inswinging -> penalty_spot_area |
-| 1 | 4700 | Clearance | Morocco | 00:16:56.997 | 223 |  |
-| 2 | 4701 | Ball Recovery | Spain | 00:16:57.990 | 223 |  |
-| 3 | 4702 | Carry | Spain | 00:16:57.990 | 223 |  |
-| 4 | 4703 | Pass | Spain | 00:17:00.243 | 223 |  |
-| 5 | 4704 | Ball Receipt* | Spain | 00:17:01.666 | 223 |  |
-| 6 | 4705 | Carry | Spain | 00:17:01.666 | 223 |  |
-| 7 | 4706 | Pass | Spain | 00:17:02.766 | 223 |  |
-| 8 | 4707 | Ball Receipt* | Spain | 00:17:04.198 | 223 |  |
-| 9 | 4708 | Carry | Spain | 00:17:04.198 | 223 |  |
-| 10 | 4709 | Pass | Spain | 00:17:06.080 | 223 |  |
-| 11 | 4710 | Ball Receipt* | Spain | 00:17:07.048 | 223 |  |
-| 12 | 4711 | Carry | Spain | 00:17:07.048 | 223 |  |
-| 13 | 4712 | Pass | Spain | 00:17:08.457 | 223 |  |
-| next (not included) | 4713 | Ball Receipt* | Spain | 00:17:09.471 | 223 |  |
+| 0 | 1838 | Corner | Sweden | 00:11:46.075 | 114 | outswinging -> penalty_spot_area |
+| 1 | 1839 | Clearance | Poland | 00:11:47.202 | 114 |  |
+| next 1 (excluded) | 1840 | Pass | Sweden | 00:12:17.401 | 115 | Corner |
+| next 2 (excluded) | 1841 | Ball Receipt* | Sweden | 00:12:20.825 | 115 |  |
+| next 3 (excluded) | 1842 | Shot | Sweden | 00:12:20.825 | 115 | Off T |
 
-## World Cup 2022_3869253_7035e4af-c8ca-4ef1-aa7d-b760145df4d5
+## 36. World Cup 2022_3857293_bb87cbc7-4f25-4c07-a5ba-f772337a3b9e
 
-Team: Brazil | outcome: `possession_loss` | reason: `possession_change` | shot: 0 | 7.0 s, 7 actions | audit: PASS
+Case: **wins_another_corner** | team: Ghana | delivery: inswinging -> near_post | outcome: `restart` | reason: `restart_corner` | shot: 0 | first contact: defence | 1.2 s, 1 actions
 
 | # | raw index | type | team | time | possession | detail |
 |---|---|---|---|---|---|---|
-| 0 | 2550 | Corner | Brazil | 00:12:30.941 | 108 | short -> outside_box |
-| 1 | 2551 | Ball Receipt* | Brazil | 00:12:31.940 | 108 |  |
-| 2 | 2552 | Carry | Brazil | 00:12:31.940 | 108 |  |
-| 3 | 2553 | Pass | Brazil | 00:12:32.678 | 108 |  |
-| 4 | 2554 | Ball Receipt* | Brazil | 00:12:34.259 | 108 |  |
-| 5 | 2555 | Carry | Brazil | 00:12:34.259 | 108 |  |
-| 6 | 2556 | Pass | Brazil | 00:12:35.180 | 108 | Incomplete |
-| 7 | 2557 | Block | South Korea | 00:12:35.281 | 108 |  |
-| 8 | 2558 | Clearance | South Korea | 00:12:36.649 | 108 |  |
-| 9 | 2559 | Pass | South Korea | 00:12:37.958 | 109 | Recovery |
-| next (not included) | 2560 | Ball Receipt* | South Korea | 00:12:39.028 | 109 |  |
+| 0 | 1052 | Corner | Ghana | 00:36:44.352 | 66 | inswinging -> near_post |
+| 1 | 1053 | Clearance | Uruguay | 00:36:45.582 | 66 |  |
+| next 1 (excluded) | 1054 | Pass | Ghana | 00:37:03.268 | 67 | Corner |
+| next 2 (excluded) | 1055 | Clearance | Uruguay | 00:37:04.334 | 67 |  |
+| next 3 (excluded) | 1056 | Pass | Ghana | 00:37:07.364 | 67 | Recovery |
 
-## World Cup 2022_3869254_1b97f3ce-c6d7-4d54-9f2d-1491a6555071
+## 37. World Cup 2022_3857261_da82f168-b466-4da6-94d4-af34d1cf4681
 
-Team: Portugal | outcome: `goal` | reason: `shot` | shot: 1 | 1.7 s, 2 actions | audit: PASS
+Case: **wins_another_corner** | team: England | delivery: outswinging -> far_box_wide | outcome: `restart` | reason: `restart_corner` | shot: 0 | first contact: attack | 8.6 s, 6 actions
 
 | # | raw index | type | team | time | possession | detail |
 |---|---|---|---|---|---|---|
-| 0 | 1178 | Corner | Portugal | 00:32:33.772 | 58 | outswinging -> central_six_yard |
-| 1 | 1179 | Ball Receipt* | Portugal | 00:32:35.475 | 58 |  |
-| 2 | 1180 | Duel | Switzerland | 00:32:35.494 | 58 |  |
-| 3 | 1181 | Shot | Portugal | 00:32:35.494 | 58 | Goal |
-| next (not included) | 1182 | Goal Keeper | Switzerland | 00:32:36.011 | 58 |  |
+| 0 | 1420 | Corner | England | 00:40:28.273 | 67 | outswinging -> far_box_wide |
+| 1 | 1421 | Ball Receipt* | England | 00:40:30.902 | 67 |  |
+| 2 | 1422 | Pass | England | 00:40:30.942 | 67 | Incomplete |
+| 3 | 1423 | Ball Receipt* | England | 00:40:31.528 | 67 |  |
+| 4 | 1424 | Ball Recovery | Wales | 00:40:31.528 | 67 |  |
+| 5 | 1425 | Pressure | Wales | 00:40:32.428 | 67 |  |
+| 6 | 1426 | Pass | England | 00:40:32.594 | 67 | Recovery |
+| 7 | 1427 | Ball Receipt* | England | 00:40:34.014 | 67 |  |
+| 8 | 1428 | Pass | England | 00:40:34.014 | 67 | Incomplete |
+| 9 | 1429 | Ball Receipt* | England | 00:40:36.898 | 67 |  |
+| 10 | 1430 | Duel | England | 00:40:36.898 | 67 |  |
+| 11 | 1431 | Clearance | Wales | 00:40:36.898 | 67 |  |
+| next 1 (excluded) | 1432 | Pass | England | 00:40:59.782 | 68 | Corner |
+| next 2 (excluded) | 1433 | Clearance | Wales | 00:41:01.476 | 68 |  |
+| next 3 (excluded) | 1434 | Pass | England | 00:41:18.438 | 69 | Throw-in |
 
-## World Cup 2022_3869254_f21ffae7-cb65-4c08-ac34-76dbcf243318
+## 38. Euro 2020_3795108_7ca62407-f504-42e5-89b7-3ddae51e5572
 
-Team: Portugal | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 1.9 s, 2 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 2052 | Corner | Portugal | 00:08:18.499 | 94 | outswinging -> penalty_spot_area |
-| 1 | 2053 | Ball Receipt* | Portugal | 00:08:20.373 | 94 |  |
-| 2 | 2054 | Duel | Switzerland | 00:08:20.373 | 94 |  |
-| 3 | 2055 | Shot | Portugal | 00:08:20.373 | 94 | Wayward |
-| next (not included) | 2056 | Goal Keeper | Switzerland | 00:08:20.630 | 94 |  |
-
-## World Cup 2022_3869321_f069cf38-3a81-45d6-80d8-56cf96eac05f
-
-Team: Netherlands | outcome: `no_shot` | reason: `action_cutoff` | shot: 0 | 11.6 s, 10 actions | audit: PASS
+Case: **wins_another_corner** | team: Switzerland | delivery: short -> outside_box | outcome: `restart` | reason: `restart_corner` | shot: 0 | first contact: attack | 3.2 s, 3 actions
 
 | # | raw index | type | team | time | possession | detail |
 |---|---|---|---|---|---|---|
-| 0 | 915 | Corner | Netherlands | 00:20:36.848 | 33 | short -> outside_box |
-| 1 | 916 | Ball Receipt* | Netherlands | 00:20:37.703 | 33 |  |
-| 2 | 917 | Carry | Netherlands | 00:20:37.703 | 33 |  |
-| 3 | 918 | Pass | Netherlands | 00:20:38.390 | 33 |  |
-| 4 | 919 | Ball Receipt* | Netherlands | 00:20:39.452 | 33 |  |
-| 5 | 920 | Carry | Netherlands | 00:20:39.452 | 33 |  |
-| 6 | 921 | Pass | Netherlands | 00:20:40.120 | 33 | Incomplete |
-| 7 | 922 | Clearance | Argentina | 00:20:40.951 | 33 |  |
-| 8 | 923 | Ball Recovery | Netherlands | 00:20:43.483 | 33 |  |
-| 9 | 924 | Pressure | Argentina | 00:20:45.131 | 33 |  |
-| 10 | 925 | Ball Recovery | Netherlands | 00:20:46.586 | 33 |  |
-| 11 | 926 | Carry | Netherlands | 00:20:46.586 | 33 |  |
-| 12 | 927 | Pass | Netherlands | 00:20:47.283 | 33 |  |
-| 13 | 928 | Pressure | Argentina | 00:20:48.432 | 33 |  |
-| 14 | 929 | Ball Receipt* | Netherlands | 00:20:48.451 | 33 |  |
-| 15 | 930 | Pass | Netherlands | 00:20:48.451 | 33 |  |
-| next (not included) | 931 | Ball Receipt* | Netherlands | 00:20:49.142 | 33 |  |
+| 0 | 2278 | Corner | Switzerland | 00:10:02.767 | 90 | short -> outside_box |
+| 1 | 2279 | Ball Receipt* | Switzerland | 00:10:04.095 | 90 |  |
+| 2 | 2280 | Carry | Switzerland | 00:10:04.095 | 90 |  |
+| 3 | 2281 | Pass | Switzerland | 00:10:05.296 | 90 | Incomplete |
+| 4 | 2282 | Ball Receipt* | Switzerland | 00:10:05.936 | 90 |  |
+| 5 | 2283 | Clearance | Spain | 00:10:05.936 | 90 |  |
+| next 1 (excluded) | 2284 | Pass | Switzerland | 00:10:26.965 | 91 | Corner |
+| next 2 (excluded) | 2285 | Ball Receipt* | Switzerland | 00:10:28.669 | 91 |  |
+| next 3 (excluded) | 2286 | Duel | Spain | 00:10:28.699 | 91 |  |
 
-## World Cup 2022_3869354_0e61ea7e-84cc-4f16-8268-33243d7a0e7e
+## 39. Euro 2020_3794692_4b4c0b51-69d1-4a1c-b67a-3fbf924698d3
 
-Team: England | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | 4.7 s, 3 actions | audit: PASS
+Case: **wins_another_corner** | team: Ukraine | delivery: outswinging -> near_box_wide | outcome: `restart` | reason: `restart_corner` | shot: 0 | first contact: defence | 0.9 s, 1 actions
 
 | # | raw index | type | team | time | possession | detail |
 |---|---|---|---|---|---|---|
-| 0 | 1950 | Corner | England | 00:01:31.961 | 92 | straight -> far_post |
-| 1 | 1951 | Clearance | France | 00:01:34.032 | 92 |  |
-| 2 | 1952 | Pass | England | 00:01:35.473 | 92 | Recovery |
-| 3 | 1953 | Ball Receipt* | England | 00:01:36.636 | 92 |  |
-| 4 | 1954 | Shot | England | 00:01:36.676 | 92 | Saved |
-| next (not included) | 1955 | Goal Keeper | France | 00:01:37.390 | 92 |  |
+| 0 | 4296 | Corner | Ukraine | 00:16:09.400 | 141 | outswinging -> near_box_wide |
+| 1 | 4297 | Block | Sweden | 00:16:10.286 | 141 |  |
+| next 1 (excluded) | 4298 | Pass | Ukraine | 00:16:29.029 | 142 | Corner |
+| next 2 (excluded) | 4299 | Ball Receipt* | Ukraine | 00:16:30.446 | 142 |  |
+| next 3 (excluded) | 4300 | Carry | Ukraine | 00:16:30.446 | 142 |  |
 
-## World Cup 2022_3869486_74082f3f-d44f-404d-b89a-ba301ca404d6
+## 40. Euro 2020_3788775_8b2f0280-d129-4d56-a883-ac09d024b85f
 
-Team: Portugal | outcome: `foul_by_attack` | reason: `foul` | shot: 0 | 3.8 s, 2 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 3092 | Corner | Portugal | 00:41:26.695 | 158 | outswinging -> penalty_spot_area |
-| 1 | 3093 | Clearance | Morocco | 00:41:28.041 | 158 |  |
-| 2 | 3094 | Foul Committed | Portugal | 00:41:30.463 | 158 |  |
-| next (not included) | 3095 | Foul Won | Morocco | 00:41:30.463 | 158 |  |
-
-## World Cup 2022_3869519_06f43f7a-a271-4e62-8b39-60b2dae0fab5
-
-Team: Croatia | outcome: `possession_loss` | reason: `possession_change` | shot: 0 | 5.4 s, 4 actions | audit: PASS
+Case: **wins_another_corner** | team: Spain | delivery: inswinging -> penalty_spot_area | outcome: `restart` | reason: `restart_corner` | shot: 0 | first contact: attack | 10.0 s, 8 actions
 
 | # | raw index | type | team | time | possession | detail |
 |---|---|---|---|---|---|---|
-| 0 | 1604 | Corner | Croatia | 00:38:09.610 | 60 | not_recorded -> outside_box |
-| 1 | 1605 | Ball Receipt* | Croatia | 00:38:11.195 | 60 |  |
-| 2 | 1606 | Carry | Croatia | 00:38:11.195 | 60 |  |
-| 3 | 1607 | Pass | Croatia | 00:38:12.404 | 60 | Incomplete |
-| 4 | 1608 | Block | Argentina | 00:38:12.637 | 60 |  |
-| 5 | 1609 | Pass | Argentina | 00:38:15.021 | 61 | Recovery |
-| next (not included) | 1610 | Ball Receipt* | Argentina | 00:38:16.500 | 61 |  |
+| 0 | 868 | Corner | Spain | 00:23:46.395 | 50 | inswinging -> penalty_spot_area |
+| 1 | 869 | Ball Receipt* | Spain | 00:23:47.683 | 50 |  |
+| 2 | 870 | Miscontrol | Spain | 00:23:47.683 | 50 |  |
+| 3 | 871 | Pass | Spain | 00:23:49.204 | 50 | Recovery |
+| 4 | 872 | Ball Receipt* | Spain | 00:23:50.006 | 50 |  |
+| 5 | 873 | Duel | Spain | 00:23:50.006 | 50 |  |
+| 6 | 874 | Clearance | Slovakia | 00:23:50.006 | 50 |  |
+| 7 | 875 | Pressure | Slovakia | 00:23:51.048 | 50 |  |
+| 8 | 876 | Pass | Spain | 00:23:51.075 | 50 | Recovery |
+| 9 | 877 | Ball Receipt* | Spain | 00:23:52.176 | 50 |  |
+| 10 | 878 | Clearance | Slovakia | 00:23:52.176 | 50 |  |
+| 11 | 879 | Pass | Spain | 00:23:54.155 | 50 | Recovery |
+| 12 | 880 | Pressure | Spain | 00:23:55.785 | 50 |  |
+| 13 | 881 | Ball Receipt* | Spain | 00:23:56.437 | 50 |  |
+| 14 | 882 | Interception | Slovakia | 00:23:56.437 | 50 |  |
+| next 1 (excluded) | 883 | Pass | Spain | 00:24:24.493 | 51 | Corner |
+| next 2 (excluded) | 884 | Ball Receipt* | Spain | 00:24:25.968 | 51 |  |
+| next 3 (excluded) | 885 | Duel | Spain | 00:24:25.968 | 51 |  |
 
-## World Cup 2022_3869519_7c31c831-745f-462a-a42e-33d7bd77a4af
+## 41. Euro 2020_3794689_b6bf3a43-0de8-4681-b38c-9480bebb3abf
 
-Team: Argentina | outcome: `restart` | reason: `restart_throw-in` | shot: 0 | 4.7 s, 2 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 1716 | Corner | Argentina | 00:42:49.666 | 65 | inswinging -> central_six_yard |
-| 1 | 1717 | Goal Keeper | Croatia | 00:42:51.048 | 65 |  |
-| 2 | 1718 | Clearance | Croatia | 00:42:54.392 | 65 |  |
-| next (not included) | 1719 | Pass | Argentina | 00:43:14.529 | 66 | Throw-in |
-
-## World Cup 2022_3869519_c4c47e96-1987-4142-9b2e-3df87a108448
-
-Team: Croatia | outcome: `no_shot` | reason: `time_cutoff` | shot: 0 | 0.9 s, 1 actions | audit: PASS
-
-| # | raw index | type | team | time | possession | detail |
-|---|---|---|---|---|---|---|
-| 0 | 3457 | Corner | Croatia | 00:39:37.301 | 151 | inswinging -> near_box_wide |
-| 1 | 3458 | Ball Receipt* | Croatia | 00:39:38.170 | 151 |  |
-| 2 | 3459 | Pass | Croatia | 00:39:38.210 | 151 | Out |
-| next (not included) | 3460 | Substitution | Argentina | 00:40:36.904 | 151 |  |
-
-## World Cup 2022_3869684_1120c9f0-12db-495e-80b5-9e9da3fbeeac
-
-Team: Croatia | outcome: `possession_loss` | reason: `possession_change` | shot: 0 | 9.4 s, 5 actions | audit: PASS
+Case: **wins_another_corner** | team: Denmark | delivery: outswinging -> penalty_spot_area | outcome: `restart` | reason: `restart_corner` | shot: 0 | first contact: defence | 1.7 s, 3 actions
 
 | # | raw index | type | team | time | possession | detail |
 |---|---|---|---|---|---|---|
-| 0 | 1820 | Corner | Croatia | 00:02:22.401 | 85 | inswinging -> near_box_wide |
-| 1 | 1821 | Clearance | Morocco | 00:02:23.168 | 85 |  |
-| 2 | 1822 | Pass | Morocco | 00:02:25.557 | 85 | Recovery |
-| 3 | 1823 | Pressure | Morocco | 00:02:27.154 | 85 |  |
-| 4 | 1824 | Ball Receipt* | Morocco | 00:02:27.260 | 85 |  |
-| 5 | 1825 | Pass | Croatia | 00:02:27.260 | 85 | Recovery |
-| 6 | 1826 | Ball Receipt* | Croatia | 00:02:29.068 | 85 |  |
-| 7 | 1827 | Clearance | Morocco | 00:02:29.068 | 85 |  |
-| 8 | 1828 | Pass | Morocco | 00:02:31.846 | 86 | Recovery |
-| next (not included) | 1829 | Ball Receipt* | Morocco | 00:02:33.575 | 86 |  |
+| 0 | 746 | Corner | Denmark | 00:20:03.776 | 34 | outswinging -> penalty_spot_area |
+| 1 | 747 | Ball Receipt* | Denmark | 00:20:05.210 | 34 |  |
+| 2 | 748 | Clearance | Wales | 00:20:05.210 | 34 |  |
+| 3 | 749 | Block | Denmark | 00:20:05.366 | 34 |  |
+| 4 | 750 | Block | Wales | 00:20:05.450 | 34 |  |
+| next 1 (excluded) | 751 | Pass | Denmark | 00:20:41.232 | 35 | Corner |
+| next 2 (excluded) | 752 | Clearance | Wales | 00:20:42.671 | 35 |  |
+| next 3 (excluded) | 753 | Pressure | Wales | 00:20:46.110 | 35 |  |
 
-## World Cup 2022_3869684_b7dcf384-1e7a-405a-b31a-a84afdeff21a
+## 42. World Cup 2022_3869684_474509a3-50a6-40d3-a79d-4ea2bdf8ce20
 
-Team: Croatia | outcome: `no_shot` | reason: `time_cutoff` | shot: 0 | 13.0 s, 6 actions | audit: PASS
+Case: **wins_another_corner** | team: Morocco | delivery: short -> outside_box | outcome: `restart` | reason: `restart_corner` | shot: 0 | first contact: attack | 3.6 s, 3 actions
 
 | # | raw index | type | team | time | possession | detail |
 |---|---|---|---|---|---|---|
-| 0 | 3160 | Corner | Croatia | 00:37:12.371 | 151 | inswinging -> penalty_spot_area |
-| 1 | 3161 | Clearance | Morocco | 00:37:13.609 | 151 |  |
-| 2 | 3162 | Ball Recovery | Croatia | 00:37:18.181 | 151 |  |
-| 3 | 3163 | Carry | Croatia | 00:37:18.181 | 151 |  |
-| 4 | 3164 | Pass | Croatia | 00:37:19.519 | 151 |  |
-| 5 | 3165 | Ball Receipt* | Croatia | 00:37:23.151 | 151 |  |
-| 6 | 3166 | Carry | Croatia | 00:37:23.151 | 151 |  |
-| 7 | 3167 | Pressure | Morocco | 00:37:24.714 | 151 |  |
-| 8 | 3168 | Pass | Croatia | 00:37:25.410 | 151 |  |
-| next (not included) | 3169 | Ball Receipt* | Croatia | 00:37:29.290 | 151 |  |
+| 0 | 1321 | Corner | Morocco | 00:35:55.284 | 63 | short -> outside_box |
+| 1 | 1322 | Ball Receipt* | Morocco | 00:35:56.515 | 63 |  |
+| 2 | 1323 | Carry | Morocco | 00:35:56.515 | 63 |  |
+| 3 | 1324 | Dribble | Morocco | 00:35:58.914 | 63 |  |
+| 4 | 1325 | Duel | Croatia | 00:35:58.914 | 63 |  |
+| next 1 (excluded) | 1326 | Pass | Morocco | 00:36:18.423 | 64 | Corner |
+| next 2 (excluded) | 1327 | Ball Receipt* | Morocco | 00:36:19.592 | 64 |  |
+| next 3 (excluded) | 1328 | Duel | Croatia | 00:36:19.592 | 64 |  |
+
+## 43. World Cup 2022_3869321_752818fe-f1fd-44fb-81ae-8c24cc77e541
+
+Case: **wins_another_corner** | team: Argentina | delivery: inswinging -> central_six_yard | outcome: `restart` | reason: `restart_corner` | shot: 0 | first contact: defence | 1.2 s, 1 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 4653 | Corner | Argentina | 00:14:51.223 | 217 | inswinging -> central_six_yard |
+| 1 | 4654 | Goal Keeper | Netherlands | 00:14:52.416 | 217 |  |
+| next 1 (excluded) | 4655 | Pass | Argentina | 00:15:03.169 | 218 | Corner |
+| next 2 (excluded) | 4656 | Ball Receipt* | Argentina | 00:15:04.540 | 218 |  |
+| next 3 (excluded) | 4657 | Carry | Argentina | 00:15:04.540 | 218 |  |
+
+## 44. Euro 2020_3788771_c1f46e0b-5f18-4f08-8732-4e02e012e271
+
+Case: **wins_another_corner** | team: Croatia | delivery: outswinging -> penalty_spot_area | outcome: `restart` | reason: `restart_corner` | shot: 0 | first contact: defence | 2.0 s, 2 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 3051 | Corner | Croatia | 00:31:09.041 | 146 | outswinging -> penalty_spot_area |
+| 1 | 3052 | Duel | Croatia | 00:31:11.074 | 146 |  |
+| 2 | 3053 | Clearance | Scotland | 00:31:11.074 | 146 |  |
+| next 1 (excluded) | 3054 | Pass | Croatia | 00:31:49.012 | 147 | Corner |
+| next 2 (excluded) | 3055 | Ball Receipt* | Croatia | 00:31:50.099 | 147 |  |
+| next 3 (excluded) | 3056 | Duel | Scotland | 00:31:50.105 | 147 |  |
+
+## 45. Euro 2020_3788760_c59fd991-f5a2-4409-af6a-3b15b21d31ad
+
+Case: **penalty_awarded** | team: Czech Republic | delivery: short -> edge_of_box | outcome: `foul_by_defence` | reason: `foul` | shot: 0 | first contact: attack | 6.0 s, 4 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 1249 | Corner | Czech Republic | 00:32:30.157 | 63 | short -> edge_of_box |
+| 1 | 1250 | Ball Receipt* | Czech Republic | 00:32:31.868 | 63 |  |
+| 2 | 1251 | Carry | Czech Republic | 00:32:31.868 | 63 |  |
+| 3 | 1252 | Pass | Czech Republic | 00:32:32.607 | 63 |  |
+| 4 | 1253 | Ball Receipt* | Czech Republic | 00:32:34.043 | 63 |  |
+| 5 | 1254 | Pass | Czech Republic | 00:32:34.043 | 63 | Unknown |
+| 6 | 1255 | Ball Receipt* | Czech Republic | 00:32:35.859 | 63 |  |
+| 7 | 1256 | Foul Committed | Croatia | 00:32:36.140 | 63 |  |
+| next 1 (excluded) | 1257 | Foul Won | Czech Republic | 00:32:36.140 | 63 |  |
+| next 2 (excluded) | 1258 | Injury Stoppage | Croatia | 00:32:47.781 | 63 |  |
+| next 3 (excluded) | 1259 | Shot | Czech Republic | 00:36:51.660 | 64 | Goal |
+
+## 46. World Cup 2022_3857300_55e879b1-9c8d-494c-a082-5d0a5bed2679
+
+Case: **penalty_awarded** | team: Argentina | delivery: outswinging -> penalty_spot_area | outcome: `foul_by_defence` | reason: `foul` | shot: 0 | first contact: foul | 1.0 s, 1 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 209 | Corner | Argentina | 00:05:58.859 | 9 | outswinging -> penalty_spot_area |
+| 1 | 210 | Foul Committed | Saudi Arabia | 00:05:59.843 | 9 |  |
+| next 1 (excluded) | 211 | Foul Won | Argentina | 00:05:59.843 | 9 |  |
+| next 2 (excluded) | 212 | Shot | Argentina | 00:09:15.590 | 10 | Goal |
+| next 3 (excluded) | 213 | Goal Keeper | Saudi Arabia | 00:09:16.158 | 10 |  |
+
+## 47. Euro 2020_3788761_3f669e3d-dd8a-40a8-9887-84d0f7290fbb
+
+Case: **foul_or_penalty** | team: Slovakia | delivery: straight -> far_post | outcome: `foul_by_attack` | reason: `foul` | shot: 0 | first contact: foul | 2.1 s, 1 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 3823 | Corner | Slovakia | 00:46:45.673 | 131 | straight -> far_post |
+| 1 | 3824 | Foul Committed | Slovakia | 00:46:47.821 | 131 |  |
+| next 1 (excluded) | 3825 | Foul Won | Sweden | 00:46:47.821 | 131 |  |
+| next 2 (excluded) | 3826 | Substitution | Sweden | 00:47:29.979 | 131 |  |
+| next 3 (excluded) | 3827 | Pass | Sweden | 00:47:44.128 | 132 | Free Kick |
+
+## 48. World Cup 2022_3857288_ffe801a8-eb76-4c4b-8330-aff6b03ef8f9
+
+Case: **foul_or_penalty** | team: Tunisia | delivery: inswinging -> penalty_spot_area | outcome: `foul_by_attack` | reason: `foul` | shot: 0 | first contact: foul | 1.8 s, 1 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 1648 | Corner | Tunisia | 00:01:11.163 | 95 | inswinging -> penalty_spot_area |
+| 1 | 1649 | Foul Committed | Tunisia | 00:01:12.994 | 95 |  |
+| next 1 (excluded) | 1650 | Foul Won | Australia | 00:01:12.994 | 95 |  |
+| next 2 (excluded) | 1651 | Pass | Australia | 00:01:53.163 | 96 | Free Kick |
+| next 3 (excluded) | 1652 | Ball Receipt* | Australia | 00:01:56.481 | 96 |  |
+
+## 49. World Cup 2022_3857282_f1407f36-d99c-46a1-80c0-a4bb9f29669f
+
+Case: **foul_or_penalty** | team: Wales | delivery: inswinging -> central_six_yard | outcome: `foul_by_attack` | reason: `foul` | shot: 0 | first contact: defence | 1.9 s, 2 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 2061 | Corner | Wales | 00:04:17.675 | 88 | inswinging -> central_six_yard |
+| 1 | 2062 | Goal Keeper | United States | 00:04:19.540 | 88 |  |
+| 2 | 2063 | Foul Committed | Wales | 00:04:19.622 | 88 |  |
+| next 1 (excluded) | 2064 | Foul Won | United States | 00:04:19.622 | 88 |  |
+| next 2 (excluded) | 2065 | Pass | United States | 00:04:44.114 | 89 | Free Kick |
+| next 3 (excluded) | 2066 | Ball Receipt* | United States | 00:04:46.526 | 89 |  |
+
+## 50. World Cup 2022_3857272_c40737af-b2fb-459c-a14b-efd7719e0150
+
+Case: **foul_or_penalty** | team: United States | delivery: inswinging -> penalty_spot_area | outcome: `foul_by_attack` | reason: `foul` | shot: 0 | first contact: defence | 4.3 s, 2 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 2299 | Corner | United States | 00:13:29.031 | 93 | inswinging -> penalty_spot_area |
+| 1 | 2300 | Clearance | England | 00:13:30.681 | 93 |  |
+| 2 | 2301 | Foul Committed | United States | 00:13:33.283 | 93 |  |
+| next 1 (excluded) | 2302 | Foul Won | England | 00:13:33.283 | 93 |  |
+| next 2 (excluded) | 2303 | Pass | England | 00:13:54.291 | 94 | Free Kick |
+| next 3 (excluded) | 2304 | Ball Receipt* | England | 00:13:57.488 | 94 |  |
+
+## 51. Euro 2020_3788767_224850ad-8d22-40be-9279-49e69cde8a10
+
+Case: **foul_or_penalty** | team: Austria | delivery: outswinging -> penalty_spot_area | outcome: `foul_by_attack` | reason: `foul` | shot: 0 | first contact: attack | 3.5 s, 4 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 117 | Corner | Austria | 00:02:42.809 | 7 | outswinging -> penalty_spot_area |
+| 1 | 118 | Ball Receipt* | Austria | 00:02:44.827 | 7 |  |
+| 2 | 119 | Pass | Austria | 00:02:45.107 | 7 |  |
+| 3 | 120 | Pressure | Ukraine | 00:02:45.829 | 7 |  |
+| 4 | 121 | Ball Receipt* | Austria | 00:02:45.932 | 7 |  |
+| 5 | 122 | Carry | Austria | 00:02:45.932 | 7 |  |
+| 6 | 123 | Miscontrol | Austria | 00:02:46.009 | 7 |  |
+| 7 | 124 | Foul Committed | Austria | 00:02:46.334 | 7 |  |
+| next 1 (excluded) | 125 | Pass | Ukraine | 00:02:57.270 | 8 | Free Kick |
+| next 2 (excluded) | 126 | Ball Receipt* | Ukraine | 00:02:59.180 | 8 |  |
+| next 3 (excluded) | 127 | Pass | Ukraine | 00:03:04.570 | 8 |  |
+
+## 52. World Cup 2022_3857299_e8e5e0ee-a19b-42e5-90e1-8d2acfbcac71
+
+Case: **foul_or_penalty** | team: South Korea | delivery: outswinging -> near_post | outcome: `foul_by_defence` | reason: `foul` | shot: 0 | first contact: defence | 6.7 s, 5 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 3154 | Corner | South Korea | 00:49:17.918 | 150 | outswinging -> near_post |
+| 1 | 3155 | Clearance | Ghana | 00:49:19.094 | 150 |  |
+| 2 | 3156 | Clearance | Ghana | 00:49:19.825 | 150 |  |
+| 3 | 3157 | Ball Recovery | South Korea | 00:49:22.940 | 150 |  |
+| 4 | 3158 | Carry | South Korea | 00:49:22.940 | 150 |  |
+| 5 | 3159 | Pressure | Ghana | 00:49:24.093 | 150 |  |
+| 6 | 3160 | Foul Committed | Ghana | 00:49:24.608 | 150 |  |
+| next 1 (excluded) | 3161 | Foul Won | South Korea | 00:49:24.608 | 150 |  |
+| next 2 (excluded) | 3162 | Pass | South Korea | 00:49:46.078 | 151 | Free Kick |
+| next 3 (excluded) | 3163 | Duel | South Korea | 00:49:47.611 | 151 |  |
+
+## 53. Euro 2020_3788742_6a5062fc-c355-412e-ad7e-c07ec565a3f6
+
+Case: **foul_or_penalty** | team: Denmark | delivery: inswinging -> penalty_spot_area | outcome: `foul_by_attack` | reason: `foul` | shot: 0 | first contact: attack | 11.3 s, 9 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 174 | Corner | Denmark | 00:05:02.114 | 11 | inswinging -> penalty_spot_area |
+| 1 | 175 | Ball Receipt* | Denmark | 00:05:04.639 | 11 |  |
+| 2 | 176 | Duel | Finland | 00:05:04.639 | 11 |  |
+| 3 | 177 | Pass | Denmark | 00:05:04.639 | 11 |  |
+| 4 | 178 | Ball Receipt* | Denmark | 00:05:07.813 | 11 |  |
+| 5 | 179 | Carry | Denmark | 00:05:07.813 | 11 |  |
+| 6 | 180 | Pass | Denmark | 00:05:08.925 | 11 | Incomplete |
+| 7 | 181 | Goal Keeper | Finland | 00:05:10.109 | 11 |  |
+| 8 | 182 | Pressure | Finland | 00:05:11.599 | 11 |  |
+| 9 | 183 | Pass | Denmark | 00:05:12.202 | 11 | Recovery |
+| 10 | 184 | Ball Receipt* | Denmark | 00:05:13.035 | 11 |  |
+| 11 | 185 | Ball Recovery | Finland | 00:05:13.035 | 11 |  |
+| 12 | 186 | Carry | Finland | 00:05:13.035 | 11 |  |
+| 13 | 187 | Pressure | Denmark | 00:05:13.161 | 11 |  |
+| 14 | 188 | Foul Committed | Denmark | 00:05:13.413 | 11 |  |
+| next 1 (excluded) | 189 | Foul Won | Finland | 00:05:13.413 | 11 |  |
+| next 2 (excluded) | 190 | Pass | Finland | 00:05:31.222 | 12 | Free Kick |
+| next 3 (excluded) | 191 | Pass | Denmark | 00:05:34.393 | 13 | Recovery |
+
+## 54. World Cup 2022_3857289_c9fd2c40-0f6c-4902-bf3c-9def1659f492
+
+Case: **foul_or_penalty** | team: Argentina | delivery: outswinging -> penalty_spot_area | outcome: `foul_by_defence` | reason: `foul` | shot: 0 | first contact: defence | 7.4 s, 5 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 1127 | Corner | Argentina | 00:32:16.662 | 49 | outswinging -> penalty_spot_area |
+| 1 | 1128 | Ball Receipt* | Argentina | 00:32:18.116 | 49 |  |
+| 2 | 1129 | Duel | Argentina | 00:32:18.116 | 49 |  |
+| 3 | 1130 | Clearance | Mexico | 00:32:18.116 | 49 |  |
+| 4 | 1131 | Ball Recovery | Argentina | 00:32:20.035 | 49 |  |
+| 5 | 1132 | Carry | Argentina | 00:32:20.035 | 49 |  |
+| 6 | 1133 | Pressure | Mexico | 00:32:21.264 | 49 |  |
+| 7 | 1134 | Foul Committed | Mexico | 00:32:24.071 | 49 |  |
+| next 1 (excluded) | 1135 | Foul Won | Argentina | 00:32:24.071 | 49 |  |
+| next 2 (excluded) | 1136 | Injury Stoppage | Argentina | 00:32:28.476 | 49 |  |
+| next 3 (excluded) | 1137 | Pass | Argentina | 00:33:47.466 | 50 | Free Kick |
+
+## 55. World Cup 2022_3857254_89c41538-c281-4aa2-b63c-ed835917cff5
+
+Case: **foul_or_penalty** | team: Denmark | delivery: outswinging -> penalty_spot_area | outcome: `foul_by_attack` | reason: `foul` | shot: 0 | first contact: foul | 0.8 s, 1 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 3605 | Corner | Denmark | 00:47:13.553 | 186 | outswinging -> penalty_spot_area |
+| 1 | 3606 | Foul Committed | Denmark | 00:47:14.316 | 186 |  |
+| next 1 (excluded) | 3607 | Foul Won | Tunisia | 00:47:14.316 | 186 |  |
+| next 2 (excluded) | 3608 | Injury Stoppage | Denmark | 00:48:08.255 | 186 |  |
+| next 3 (excluded) | 3609 | Pass | Tunisia | 00:49:47.062 | 187 | Free Kick |
+
+## 56. World Cup 2022_3857271_01962daf-4deb-45e3-8254-d6a7a0eddfb8
+
+Case: **foul_or_penalty** | team: England | delivery: outswinging -> near_post | outcome: `foul_by_attack` | reason: `foul` | shot: 0 | first contact: defence | 3.2 s, 3 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 2136 | Corner | England | 00:11:11.172 | 88 | outswinging -> near_post |
+| 1 | 2137 | Ball Receipt* | England | 00:11:12.376 | 88 |  |
+| 2 | 2138 | Duel | England | 00:11:12.376 | 88 |  |
+| 3 | 2139 | Clearance | Iran | 00:11:12.376 | 88 |  |
+| 4 | 2140 | Foul Committed | England | 00:11:14.381 | 88 |  |
+| next 1 (excluded) | 2141 | Foul Won | Iran | 00:11:14.381 | 88 |  |
+| next 2 (excluded) | 2142 | Pass | Iran | 00:11:26.206 | 89 | Free Kick |
+| next 3 (excluded) | 2143 | Ball Receipt* | Iran | 00:11:27.919 | 89 |  |
+
+## 57. Euro 2020_3788757_e33105b7-06ed-406b-ac9c-eb1b8fa5c7d2
+
+Case: **random** | team: Belgium | delivery: inswinging -> central_six_yard | outcome: `no_shot` | reason: `action_cutoff` | shot: 0 | first contact: defence | 14.1 s, 10 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 1438 | Corner | Belgium | 00:31:59.958 | 74 | inswinging -> central_six_yard |
+| 1 | 1439 | Goal Keeper | Denmark | 00:32:01.425 | 74 |  |
+| 2 | 1440 | Pass | Belgium | 00:32:05.204 | 74 | Recovery |
+| 3 | 1441 | Interception | Denmark | 00:32:06.409 | 74 |  |
+| 4 | 1442 | Pass | Denmark | 00:32:07.727 | 74 | Recovery |
+| 5 | 1443 | Ball Receipt* | Denmark | 00:32:08.349 | 74 |  |
+| 6 | 1444 | Carry | Denmark | 00:32:08.349 | 74 |  |
+| 7 | 1445 | Dispossessed | Denmark | 00:32:09.458 | 74 |  |
+| 8 | 1446 | Duel | Belgium | 00:32:09.458 | 74 |  |
+| 9 | 1447 | Ball Recovery | Belgium | 00:32:10.191 | 74 |  |
+| 10 | 1448 | Carry | Belgium | 00:32:10.191 | 74 |  |
+| 11 | 1449 | Pass | Belgium | 00:32:14.068 | 74 |  |
+| next 1 (excluded) | 1450 | Ball Receipt* | Belgium | 00:32:16.494 | 74 |  |
+| next 2 (excluded) | 1451 | Carry | Belgium | 00:32:16.494 | 74 |  |
+| next 3 (excluded) | 1452 | Pass | Belgium | 00:32:19.853 | 74 |  |
+
+## 58. World Cup 2022_3869486_b4763cf3-afbb-431f-a915-6bfaafe0e82c
+
+Case: **random** | team: Portugal | delivery: inswinging -> central_six_yard | outcome: `restart` | reason: `restart_corner` | shot: 0 | first contact: defence | 1.7 s, 1 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 2636 | Corner | Portugal | 00:28:51.884 | 131 | inswinging -> central_six_yard |
+| 1 | 2637 | Goal Keeper | Morocco | 00:28:53.626 | 131 |  |
+| next 1 (excluded) | 2638 | Pass | Portugal | 00:29:16.046 | 132 | Corner |
+| next 2 (excluded) | 2639 | Ball Receipt* | Portugal | 00:29:18.545 | 132 |  |
+| next 3 (excluded) | 2640 | Duel | Morocco | 00:29:18.585 | 132 |  |
+
+## 59. Euro 2020_3795108_fc1aefba-60c8-4c67-8f3c-272852c4c272
+
+Case: **random** | team: Switzerland | delivery: inswinging -> penalty_spot_area | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: attack | 1.6 s, 2 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 1590 | Corner | Switzerland | 00:38:32.768 | 61 | inswinging -> penalty_spot_area |
+| 1 | 1591 | Ball Receipt* | Switzerland | 00:38:34.343 | 61 |  |
+| 2 | 1592 | Duel | Spain | 00:38:34.347 | 61 |  |
+| 3 | 1593 | Shot | Switzerland | 00:38:34.347 | 61 | Off T |
+| next 1 (excluded) | 1594 | Goal Keeper | Spain | 00:38:34.885 | 61 |  |
+| next 2 (excluded) | 1595 | Pass | Spain | 00:38:48.944 | 62 | Goal Kick |
+| next 3 (excluded) | 1596 | Ball Receipt* | Spain | 00:38:50.055 | 62 |  |
+
+## 60. Euro 2020_3788751_8823e61a-7485-4bf4-b216-fa3b72accac5
+
+Case: **random** | team: Germany | delivery: outswinging -> penalty_spot_area | outcome: `no_shot` | reason: `time_cutoff` | shot: 0 | first contact: defence | 14.0 s, 7 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 3101 | Corner | Germany | 00:25:00.892 | 117 | outswinging -> penalty_spot_area |
+| 1 | 3102 | Clearance | France | 00:25:02.240 | 117 |  |
+| 2 | 3103 | Ball Recovery | Germany | 00:25:07.021 | 117 |  |
+| 3 | 3104 | Carry | Germany | 00:25:07.021 | 117 |  |
+| 4 | 3105 | Pass | Germany | 00:25:08.061 | 117 |  |
+| 5 | 3106 | Ball Receipt* | Germany | 00:25:10.204 | 117 |  |
+| 6 | 3107 | Pass | Germany | 00:25:10.204 | 117 |  |
+| 7 | 3108 | Ball Receipt* | Germany | 00:25:11.384 | 117 |  |
+| 8 | 3109 | Carry | Germany | 00:25:11.384 | 117 |  |
+| 9 | 3110 | Pass | Germany | 00:25:14.924 | 117 |  |
+| next 1 (excluded) | 3111 | Ball Receipt* | Germany | 00:25:17.006 | 117 |  |
+| next 2 (excluded) | 3112 | Pass | Germany | 00:25:17.006 | 117 |  |
+| next 3 (excluded) | 3113 | Ball Receipt* | Germany | 00:25:18.295 | 117 |  |
+
+## 61. World Cup 2022_3857269_3404cae0-0c29-489b-abce-4d5071f29d61
+
+Case: **random** | team: Brazil | delivery: inswinging -> central_six_yard | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: defence | 3.8 s, 3 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 3311 | Corner | Brazil | 00:35:54.666 | 140 | inswinging -> central_six_yard |
+| 1 | 3312 | Clearance | Switzerland | 00:35:56.227 | 140 |  |
+| 2 | 3313 | Ball Recovery | Brazil | 00:35:58.383 | 140 |  |
+| 3 | 3314 | Shot | Brazil | 00:35:58.444 | 140 | Saved |
+| next 1 (excluded) | 3315 | Goal Keeper | Switzerland | 00:35:59.377 | 141 |  |
+| next 2 (excluded) | 3316 | Pass | Switzerland | 00:36:03.340 | 142 |  |
+| next 3 (excluded) | 3317 | Pressure | Switzerland | 00:36:07.454 | 142 |  |
+
+## 62. Euro 2020_3794686_26c5bf16-5d26-4766-a3d1-b7abc8cdd377
+
+Case: **random** | team: Spain | delivery: outswinging -> near_box_wide | outcome: `no_shot` | reason: `time_cutoff` | shot: 0 | first contact: defence | 13.8 s, 8 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 3784 | Corner | Spain | 00:07:34.410 | 192 | outswinging -> near_box_wide |
+| 1 | 3785 | Clearance | Croatia | 00:07:35.502 | 192 |  |
+| 2 | 3786 | Pass | Spain | 00:07:37.684 | 192 | Recovery |
+| 3 | 3787 | Ball Receipt* | Spain | 00:07:41.812 | 192 |  |
+| 4 | 3788 | Pass | Spain | 00:07:41.812 | 192 |  |
+| 5 | 3789 | Ball Receipt* | Spain | 00:07:42.815 | 192 |  |
+| 6 | 3790 | Carry | Spain | 00:07:42.815 | 192 |  |
+| 7 | 3791 | Pass | Spain | 00:07:43.608 | 192 |  |
+| 8 | 3792 | Ball Receipt* | Spain | 00:07:45.404 | 192 |  |
+| 9 | 3793 | Carry | Spain | 00:07:45.404 | 192 |  |
+| 10 | 3794 | Pass | Spain | 00:07:47.168 | 192 |  |
+| 11 | 3795 | Ball Receipt* | Spain | 00:07:48.161 | 192 |  |
+| 12 | 3796 | Carry | Spain | 00:07:48.161 | 192 |  |
+| next 1 (excluded) | 3797 | Pass | Spain | 00:07:49.638 | 192 |  |
+| next 2 (excluded) | 3798 | Ball Receipt* | Spain | 00:07:51.023 | 192 |  |
+| next 3 (excluded) | 3799 | Pass | Spain | 00:07:51.023 | 192 |  |
+
+## 63. World Cup 2022_3869117_675967eb-d7e5-42f9-a375-1e35eb009c40
+
+Case: **random** | team: Netherlands | delivery: inswinging -> penalty_spot_area | outcome: `restart` | reason: `restart_goal_kick` | shot: 0 | first contact: defence | 7.9 s, 4 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 1058 | Corner | Netherlands | 00:28:39.305 | 46 | inswinging -> penalty_spot_area |
+| 1 | 1059 | Clearance | United States | 00:28:41.086 | 46 |  |
+| 2 | 1060 | Ball Recovery | Netherlands | 00:28:43.430 | 46 |  |
+| 3 | 1061 | Carry | Netherlands | 00:28:43.430 | 46 |  |
+| 4 | 1062 | Pass | Netherlands | 00:28:44.664 | 46 | Out |
+| 5 | 1063 | Ball Receipt* | Netherlands | 00:28:47.206 | 46 |  |
+| next 1 (excluded) | 1064 | Pass | United States | 00:29:15.381 | 47 | Goal Kick |
+| next 2 (excluded) | 1065 | Ball Recovery | Netherlands | 00:29:20.662 | 48 |  |
+| next 3 (excluded) | 1066 | Pass | Netherlands | 00:29:23.615 | 48 |  |
+
+## 64. World Cup 2022_3857278_5c14ce46-badc-40ec-8f1d-108a9861c1a6
+
+Case: **random** | team: United States | delivery: inswinging -> near_post | outcome: `no_shot` | reason: `time_cutoff` | shot: 0 | first contact: defence | 14.5 s, 7 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 2028 | Corner | United States | 00:03:38.137 | 95 | inswinging -> near_post |
+| 1 | 2029 | Duel | United States | 00:03:39.496 | 95 |  |
+| 2 | 2030 | Clearance | Iran | 00:03:39.496 | 95 |  |
+| 3 | 2031 | Ball Recovery | Iran | 00:03:43.421 | 95 |  |
+| 4 | 2032 | Carry | Iran | 00:03:43.421 | 95 |  |
+| 5 | 2033 | Pressure | United States | 00:03:44.645 | 95 |  |
+| 6 | 2034 | Pressure | United States | 00:03:49.831 | 95 |  |
+| 7 | 2035 | Miscontrol | Iran | 00:03:52.548 | 95 |  |
+| 8 | 2036 | Ball Recovery | United States | 00:03:52.639 | 95 |  |
+| 9 | 2037 | Carry | United States | 00:03:52.639 | 95 |  |
+| next 1 (excluded) | 2038 | Pressure | Iran | 00:03:54.389 | 95 |  |
+| next 2 (excluded) | 2039 | Foul Committed | Iran | 00:03:55.367 | 95 |  |
+| next 3 (excluded) | 2040 | Foul Won | United States | 00:03:55.367 | 95 |  |
+
+## 65. World Cup 2022_3857276_e7de7604-d0aa-470e-9c66-934051d58ec0
+
+Case: **random** | team: Canada | delivery: outswinging -> penalty_spot_area | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: attack | 1.8 s, 2 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 2738 | Corner | Canada | 00:25:53.928 | 126 | outswinging -> penalty_spot_area |
+| 1 | 2739 | Ball Receipt* | Canada | 00:25:55.749 | 126 |  |
+| 2 | 2740 | Duel | Morocco | 00:25:55.749 | 126 |  |
+| 3 | 2741 | Shot | Canada | 00:25:55.749 | 126 | Post |
+| next 1 (excluded) | 2742 | Goal Keeper | Morocco | 00:25:56.249 | 126 |  |
+| next 2 (excluded) | 2743 | Ball Recovery | Canada | 00:25:57.657 | 126 |  |
+| next 3 (excluded) | 2744 | Duel | Morocco | 00:25:57.737 | 126 |  |
+
+## 66. World Cup 2022_3869254_9ac1505e-50a3-4959-94b3-d16adb330772
+
+Case: **random** | team: Portugal | delivery: short -> outside_box | outcome: `no_shot` | reason: `time_cutoff` | shot: 0 | first contact: attack | 14.6 s, 6 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 1706 | Corner | Portugal | 00:47:01.687 | 77 | short -> outside_box |
+| 1 | 1707 | Ball Receipt* | Portugal | 00:47:02.407 | 77 |  |
+| 2 | 1708 | Pass | Portugal | 00:47:08.879 | 77 |  |
+| 3 | 1709 | Ball Receipt* | Portugal | 00:47:10.041 | 77 |  |
+| 4 | 1710 | Carry | Portugal | 00:47:10.041 | 77 |  |
+| 5 | 1711 | Pass | Portugal | 00:47:11.122 | 77 |  |
+| 6 | 1712 | Ball Receipt* | Portugal | 00:47:13.250 | 77 |  |
+| 7 | 1713 | Carry | Portugal | 00:47:13.250 | 77 |  |
+| 8 | 1714 | Pass | Portugal | 00:47:14.633 | 77 |  |
+| 9 | 1715 | Ball Receipt* | Portugal | 00:47:16.273 | 77 |  |
+| 10 | 1716 | Carry | Portugal | 00:47:16.273 | 77 |  |
+| next 1 (excluded) | 1717 | Shot | Portugal | 00:47:18.346 | 77 | Off T |
+| next 2 (excluded) | 1718 | Goal Keeper | Switzerland | 00:47:19.263 | 77 |  |
+| next 3 (excluded) | 1719 | Pass | Switzerland | 00:47:31.508 | 78 | Goal Kick |
+
+## 67. World Cup 2022_3869219_ffb6f22a-afcd-49a3-a8e6-296e955f87fc
+
+Case: **random** | team: Japan | delivery: inswinging -> penalty_spot_area | outcome: `possession_loss` | reason: `possession_change` | shot: 0 | first contact: attack | 11.0 s, 5 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 2255 | Corner | Japan | 00:08:49.752 | 86 | inswinging -> penalty_spot_area |
+| 1 | 2256 | Ball Receipt* | Japan | 00:08:50.993 | 86 |  |
+| 2 | 2257 | Pass | Japan | 00:08:50.993 | 86 |  |
+| 3 | 2258 | Ball Receipt* | Japan | 00:08:53.097 | 86 |  |
+| 4 | 2259 | Pass | Japan | 00:08:53.097 | 86 | Incomplete |
+| 5 | 2260 | Clearance | Croatia | 00:08:54.439 | 86 |  |
+| 6 | 2261 | Ball Recovery | Croatia | 00:08:58.261 | 86 |  |
+| 7 | 2262 | Ball Recovery | Croatia | 00:09:00.739 | 87 |  |
+| next 1 (excluded) | 2263 | Carry | Croatia | 00:09:00.739 | 87 |  |
+| next 2 (excluded) | 2264 | Pass | Croatia | 00:09:02.261 | 87 |  |
+| next 3 (excluded) | 2265 | Ball Receipt* | Croatia | 00:09:03.777 | 87 |  |
+
+## 68. Euro 2020_3795108_0626acf2-bf72-471d-ab14-5677de9e775b
+
+Case: **random** | team: Spain | delivery: inswinging -> far_post | outcome: `foul_by_attack` | reason: `foul` | shot: 0 | first contact: foul | 1.6 s, 1 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 4188 | Corner | Spain | 00:13:16.415 | 181 | inswinging -> far_post |
+| 1 | 4189 | Foul Committed | Spain | 00:13:18.007 | 181 |  |
+| next 1 (excluded) | 4190 | Foul Won | Switzerland | 00:13:18.007 | 181 |  |
+| next 2 (excluded) | 4191 | Pass | Switzerland | 00:14:01.294 | 182 | Free Kick |
+| next 3 (excluded) | 4192 | Ball Receipt* | Switzerland | 00:14:05.048 | 182 |  |
+
+## 69. World Cup 2022_3857272_7fe0b3db-1e8e-4cce-bb19-5b8157e67e2b
+
+Case: **random** | team: United States | delivery: outswinging -> penalty_spot_area | outcome: `foul_by_attack` | reason: `foul` | shot: 0 | first contact: defence | 4.9 s, 3 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 2442 | Corner | United States | 00:19:16.038 | 100 | outswinging -> penalty_spot_area |
+| 1 | 2443 | Clearance | England | 00:19:17.286 | 100 |  |
+| 2 | 2444 | Pressure | England | 00:19:18.523 | 100 |  |
+| 3 | 2445 | Ball Recovery | United States | 00:19:18.639 | 100 |  |
+| 4 | 2446 | Pressure | United States | 00:19:19.667 | 100 |  |
+| 5 | 2447 | Foul Committed | United States | 00:19:20.985 | 100 |  |
+| next 1 (excluded) | 2448 | Foul Won | England | 00:19:20.985 | 100 |  |
+| next 2 (excluded) | 2449 | Pass | England | 00:19:44.012 | 101 | Free Kick |
+| next 3 (excluded) | 2450 | Ball Receipt* | England | 00:19:46.743 | 101 |  |
+
+## 70. Euro 2020_3788765_794a946e-bc48-4860-b9c4-98fd8394ee25
+
+Case: **random** | team: Switzerland | delivery: inswinging -> penalty_spot_area | outcome: `foul_by_defence` | reason: `foul` | shot: 0 | first contact: defence | 6.1 s, 7 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 2349 | Corner | Switzerland | 00:07:07.668 | 108 | inswinging -> penalty_spot_area |
+| 1 | 2350 | Clearance | Turkey | 00:07:08.755 | 108 |  |
+| 2 | 2351 | Ball Recovery | Turkey | 00:07:09.937 | 108 |  |
+| 3 | 2352 | Carry | Turkey | 00:07:09.937 | 108 |  |
+| 4 | 2353 | Miscontrol | Turkey | 00:07:11.182 | 108 |  |
+| 5 | 2354 | Ball Recovery | Switzerland | 00:07:11.565 | 108 |  |
+| 6 | 2355 | Carry | Switzerland | 00:07:11.565 | 108 |  |
+| 7 | 2356 | Pressure | Turkey | 00:07:12.262 | 108 |  |
+| 8 | 2357 | Foul Committed | Turkey | 00:07:13.809 | 108 |  |
+| next 1 (excluded) | 2358 | Foul Won | Switzerland | 00:07:13.809 | 108 |  |
+| next 2 (excluded) | 2359 | Pass | Switzerland | 00:07:33.174 | 109 | Free Kick |
+| next 3 (excluded) | 2360 | Ball Receipt* | Switzerland | 00:07:33.968 | 109 |  |
+
+## 71. World Cup 2022_3857287_08561bec-352b-4fc1-ab4c-c6d415a07be0
+
+Case: **random** | team: Uruguay | delivery: inswinging -> far_post | outcome: `possession_loss` | reason: `possession_change` | shot: 0 | first contact: defence | 2.1 s, 1 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 3388 | Corner | Uruguay | 00:50:42.641 | 151 | inswinging -> far_post |
+| 1 | 3389 | Goal Keeper | South Korea | 00:50:44.766 | 152 |  |
+| next 1 (excluded) | 3390 | Carry | South Korea | 00:50:44.766 | 152 |  |
+| next 2 (excluded) | 3391 | Pass | South Korea | 00:50:52.833 | 152 |  |
+| next 3 (excluded) | 3392 | Ball Receipt* | South Korea | 00:50:56.613 | 152 |  |
+
+## 72. Euro 2020_3788750_7309b88b-f2a1-40b9-948c-54cf0ab7f167
+
+Case: **random** | team: Spain | delivery: inswinging -> near_post | outcome: `no_shot` | reason: `time_cutoff` | shot: 0 | first contact: attack | 14.7 s, 9 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 153 | Corner | Spain | 00:03:09.744 | 6 | inswinging -> near_post |
+| 1 | 154 | Ball Receipt* | Spain | 00:03:10.822 | 6 |  |
+| 2 | 155 | Miscontrol | Spain | 00:03:10.822 | 6 |  |
+| 3 | 156 | Clearance | Sweden | 00:03:13.259 | 6 |  |
+| 4 | 157 | Pass | Spain | 00:03:15.187 | 6 | Recovery |
+| 5 | 158 | Ball Receipt* | Spain | 00:03:16.781 | 6 |  |
+| 6 | 159 | Carry | Spain | 00:03:16.781 | 6 |  |
+| 7 | 160 | Pass | Spain | 00:03:17.863 | 6 |  |
+| 8 | 161 | Ball Receipt* | Spain | 00:03:19.033 | 6 |  |
+| 9 | 162 | Carry | Spain | 00:03:19.033 | 6 |  |
+| 10 | 163 | Pass | Spain | 00:03:21.842 | 6 |  |
+| 11 | 164 | Ball Receipt* | Spain | 00:03:23.278 | 6 |  |
+| 12 | 165 | Carry | Spain | 00:03:23.278 | 6 |  |
+| 13 | 166 | Pass | Spain | 00:03:24.396 | 6 |  |
+| next 1 (excluded) | 167 | Ball Receipt* | Spain | 00:03:26.065 | 6 |  |
+| next 2 (excluded) | 168 | Carry | Spain | 00:03:26.065 | 6 |  |
+| next 3 (excluded) | 169 | Pass | Spain | 00:03:28.056 | 6 |  |
+
+## 73. Euro 2020_3788747_24db7659-93f3-4ea6-a52a-491393bbfd24
+
+Case: **random** | team: Austria | delivery: inswinging -> penalty_spot_area | outcome: `foul_by_attack` | reason: `foul` | shot: 0 | first contact: defence | 5.5 s, 3 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 1362 | Corner | Austria | 00:34:02.660 | 75 | inswinging -> penalty_spot_area |
+| 1 | 1363 | Goal Keeper | North Macedonia | 00:34:04.053 | 75 |  |
+| 2 | 1364 | Pass | Austria | 00:34:06.470 | 75 | Recovery |
+| 3 | 1365 | Foul Committed | Austria | 00:34:08.120 | 75 |  |
+| next 1 (excluded) | 1366 | Foul Won | North Macedonia | 00:34:08.120 | 75 |  |
+| next 2 (excluded) | 1367 | Pass | North Macedonia | 00:35:06.344 | 76 | Free Kick |
+| next 3 (excluded) | 1368 | Ball Receipt* | North Macedonia | 00:35:09.846 | 76 |  |
+
+## 74. World Cup 2022_3857282_6c875d8c-f0a6-4794-b4f8-56e459a5e75d
+
+Case: **random** | team: United States | delivery: inswinging -> far_post | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: attack | 2.2 s, 2 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 3006 | Corner | United States | 00:31:31.607 | 137 | inswinging -> far_post |
+| 1 | 3007 | Ball Receipt* | United States | 00:31:33.788 | 137 |  |
+| 2 | 3008 | Duel | Wales | 00:31:33.788 | 137 |  |
+| 3 | 3009 | Shot | United States | 00:31:33.788 | 137 | Off T |
+| next 1 (excluded) | 3010 | Goal Keeper | Wales | 00:31:34.384 | 137 |  |
+| next 2 (excluded) | 3011 | Pass | Wales | 00:31:43.785 | 138 | Goal Kick |
+| next 3 (excluded) | 3012 | Ball Receipt* | Wales | 00:31:45.205 | 138 |  |
+
+## 75. Euro 2020_3788769_f0d4e936-1aee-46a0-93bb-c122e82e2c38
+
+Case: **random** | team: Denmark | delivery: straight -> near_post | outcome: `foul_by_attack` | reason: `foul` | shot: 0 | first contact: foul | 2.0 s, 1 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 313 | Corner | Denmark | 00:08:36.409 | 23 | straight -> near_post |
+| 1 | 314 | Ball Receipt* | Denmark | 00:08:38.120 | 23 |  |
+| 2 | 315 | Foul Committed | Denmark | 00:08:38.387 | 23 |  |
+| next 1 (excluded) | 316 | Foul Won | Russia | 00:08:38.387 | 23 |  |
+| next 2 (excluded) | 317 | Pass | Russia | 00:09:10.365 | 24 | Free Kick |
+| next 3 (excluded) | 318 | Ball Receipt* | Russia | 00:09:13.860 | 24 |  |
+
+## 76. World Cup 2022_3857296_464f6908-6bb4-46e1-b680-f4967b6c3137
+
+Case: **random** | team: Belgium | delivery: outswinging -> penalty_spot_area | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: attack | 1.6 s, 2 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 3539 | Corner | Belgium | 00:32:39.564 | 133 | outswinging -> penalty_spot_area |
+| 1 | 3540 | Ball Receipt* | Belgium | 00:32:41.208 | 133 |  |
+| 2 | 3541 | Duel | Croatia | 00:32:41.208 | 133 |  |
+| 3 | 3542 | Shot | Belgium | 00:32:41.208 | 133 | Blocked |
+| next 1 (excluded) | 3543 | Block | Croatia | 00:32:41.308 | 133 |  |
+| next 2 (excluded) | 3544 | Goal Keeper | Croatia | 00:32:41.532 | 133 |  |
+| next 3 (excluded) | 3545 | Pass | Croatia | 00:33:25.273 | 134 | Goal Kick |
+
+## 77. Euro 2020_3794685_4d18bc9a-7052-41c3-9dd6-c7a09a6b1e31
+
+Case: **random** | team: Austria | delivery: inswinging -> near_box_wide | outcome: `goal` | reason: `shot` | shot: 1 | first contact: attack | 1.1 s, 2 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 4655 | Corner | Austria | 00:08:34.641 | 221 | inswinging -> near_box_wide |
+| 1 | 4656 | Ball Receipt* | Austria | 00:08:35.730 | 221 |  |
+| 2 | 4657 | Duel | Italy | 00:08:35.734 | 221 |  |
+| 3 | 4658 | Shot | Austria | 00:08:35.734 | 221 | Goal |
+| next 1 (excluded) | 4659 | Goal Keeper | Italy | 00:08:36.336 | 221 |  |
+| next 2 (excluded) | 4660 | Pass | Italy | 00:09:09.149 | 222 | Kick Off |
+| next 3 (excluded) | 4661 | Ball Receipt* | Italy | 00:09:14.711 | 222 |  |
+
+## 78. Euro 2020_3788751_f569c190-c4c4-4ec7-908b-808722e708ce
+
+Case: **random** | team: Germany | delivery: outswinging -> penalty_spot_area | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: attack | 2.0 s, 2 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 3065 | Corner | Germany | 00:24:02.891 | 114 | outswinging -> penalty_spot_area |
+| 1 | 3066 | Ball Receipt* | Germany | 00:24:04.864 | 114 |  |
+| 2 | 3067 | Duel | France | 00:24:04.864 | 114 |  |
+| 3 | 3068 | Shot | Germany | 00:24:04.864 | 114 | Saved |
+| next 1 (excluded) | 3069 | Goal Keeper | France | 00:24:07.324 | 114 |  |
+| next 2 (excluded) | 3070 | Pass | France | 00:24:11.393 | 115 |  |
+| next 3 (excluded) | 3071 | Ball Receipt* | France | 00:24:14.145 | 115 |  |
+
+## 79. World Cup 2022_3869219_9d5c65f2-64b3-4422-bbbb-f5c0bd970e39
+
+Case: **random** | team: Croatia | delivery: inswinging -> near_post | outcome: `foul_by_attack` | reason: `foul` | shot: 0 | first contact: defence | 4.9 s, 5 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 2942 | Corner | Croatia | 00:32:18.716 | 128 | inswinging -> near_post |
+| 1 | 2943 | Ball Receipt* | Croatia | 00:32:19.913 | 128 |  |
+| 2 | 2944 | Duel | Croatia | 00:32:19.913 | 128 |  |
+| 3 | 2945 | Clearance | Japan | 00:32:19.913 | 128 |  |
+| 4 | 2946 | Pass | Croatia | 00:32:21.796 | 128 | Recovery |
+| 5 | 2947 | Ball Receipt* | Croatia | 00:32:23.010 | 128 |  |
+| 6 | 2948 | Interception | Japan | 00:32:23.022 | 128 |  |
+| 7 | 2949 | Foul Committed | Croatia | 00:32:23.569 | 128 |  |
+| next 1 (excluded) | 2950 | Foul Won | Japan | 00:32:23.569 | 128 |  |
+| next 2 (excluded) | 2951 | Pass | Japan | 00:33:10.679 | 129 | Free Kick |
+| next 3 (excluded) | 2952 | Ball Receipt* | Japan | 00:33:14.145 | 129 |  |
+
+## 80. Euro 2020_3788770_6ca61fd5-d2a7-48d4-9902-a58708c3b3f9
+
+Case: **random** | team: North Macedonia | delivery: short -> outside_box | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: attack | 5.6 s, 4 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 1602 | Corner | North Macedonia | 00:38:36.713 | 68 | short -> outside_box |
+| 1 | 1603 | Ball Receipt* | North Macedonia | 00:38:37.750 | 68 |  |
+| 2 | 1604 | Carry | North Macedonia | 00:38:37.750 | 68 |  |
+| 3 | 1605 | Pass | North Macedonia | 00:38:38.760 | 68 |  |
+| 4 | 1606 | Ball Receipt* | North Macedonia | 00:38:40.068 | 68 |  |
+| 5 | 1607 | Carry | North Macedonia | 00:38:40.068 | 68 |  |
+| 6 | 1608 | Shot | North Macedonia | 00:38:42.355 | 68 | Blocked |
+| next 1 (excluded) | 1609 | Block | Netherlands | 00:38:42.558 | 68 |  |
+| next 2 (excluded) | 1610 | Goal Keeper | Netherlands | 00:38:42.946 | 68 |  |
+| next 3 (excluded) | 1611 | Ball Recovery | North Macedonia | 00:38:45.479 | 68 |  |
+
+## 81. World Cup 2022_3869220_9a5e0f60-d3fd-4ceb-975a-ee79a9ebe3cb
+
+Case: **random** | team: Spain | delivery: short -> outside_box | outcome: `no_shot` | reason: `time_cutoff` | shot: 0 | first contact: attack | 14.5 s, 8 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 3226 | Corner | Spain | 00:35:14.009 | 139 | short -> outside_box |
+| 1 | 3227 | Ball Receipt* | Spain | 00:35:14.597 | 139 |  |
+| 2 | 3228 | Pass | Spain | 00:35:17.318 | 139 |  |
+| 3 | 3229 | Ball Receipt* | Spain | 00:35:18.390 | 139 |  |
+| 4 | 3230 | Carry | Spain | 00:35:18.390 | 139 |  |
+| 5 | 3231 | Pass | Spain | 00:35:20.023 | 139 |  |
+| 6 | 3232 | Ball Receipt* | Spain | 00:35:22.111 | 139 |  |
+| 7 | 3233 | Carry | Spain | 00:35:22.111 | 139 |  |
+| 8 | 3234 | Pass | Spain | 00:35:23.568 | 139 | Incomplete |
+| 9 | 3235 | Clearance | Morocco | 00:35:25.212 | 139 |  |
+| 10 | 3236 | Pass | Morocco | 00:35:27.536 | 139 | Recovery |
+| 11 | 3237 | Ball Receipt* | Morocco | 00:35:28.522 | 139 |  |
+| 12 | 3238 | Pass | Morocco | 00:35:28.522 | 139 | Incomplete |
+| next 1 (excluded) | 3239 | Ball Recovery | Spain | 00:35:30.919 | 139 |  |
+| next 2 (excluded) | 3240 | Carry | Spain | 00:35:30.919 | 139 |  |
+| next 3 (excluded) | 3241 | Pass | Spain | 00:35:31.041 | 139 |  |
+
+## 82. Euro 2020_3788755_60349544-268e-479f-8f19-be3b88478d48
+
+Case: **random** | team: Turkey | delivery: inswinging -> penalty_spot_area | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: attack | 1.9 s, 2 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 3099 | Corner | Turkey | 00:41:51.677 | 158 | inswinging -> penalty_spot_area |
+| 1 | 3100 | Ball Receipt* | Turkey | 00:41:53.547 | 158 |  |
+| 2 | 3101 | Duel | Wales | 00:41:53.547 | 158 |  |
+| 3 | 3102 | Shot | Turkey | 00:41:53.547 | 158 | Saved |
+| next 1 (excluded) | 3103 | Goal Keeper | Wales | 00:41:54.040 | 158 |  |
+| next 2 (excluded) | 3104 | Pass | Turkey | 00:42:09.767 | 159 | Corner |
+| next 3 (excluded) | 3105 | Ball Receipt* | Turkey | 00:42:11.137 | 159 |  |
+
+## 83. Euro 2020_3795109_07de4e05-6dfd-48e6-891f-8a34a8971c0c
+
+Case: **random** | team: Denmark | delivery: outswinging -> penalty_spot_area | outcome: `goal` | reason: `shot` | shot: 1 | first contact: attack | 1.8 s, 1 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 159 | Corner | Denmark | 00:04:49.194 | 11 | outswinging -> penalty_spot_area |
+| 1 | 160 | Ball Receipt* | Denmark | 00:04:50.946 | 11 |  |
+| 2 | 161 | Shot | Denmark | 00:04:50.997 | 11 | Goal |
+| next 1 (excluded) | 162 | Goal Keeper | Czech Republic | 00:04:51.792 | 11 |  |
+| next 2 (excluded) | 163 | Pass | Czech Republic | 00:05:41.368 | 12 | Kick Off |
+| next 3 (excluded) | 164 | Ball Receipt* | Czech Republic | 00:05:42.742 | 12 |  |
+
+## 84. Euro 2020_3788776_49583452-4f9a-4da5-b8fe-733b52c52140
+
+Case: **random** | team: Sweden | delivery: outswinging -> penalty_spot_area | outcome: `restart` | reason: `restart_throw-in` | shot: 0 | first contact: attack | 4.8 s, 7 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 515 | Corner | Sweden | 00:14:23.522 | 32 | outswinging -> penalty_spot_area |
+| 1 | 516 | Ball Receipt* | Sweden | 00:14:24.793 | 32 |  |
+| 2 | 517 | Duel | Poland | 00:14:24.803 | 32 |  |
+| 3 | 518 | Miscontrol | Sweden | 00:14:24.803 | 32 |  |
+| 4 | 519 | Duel | Poland | 00:14:27.026 | 32 |  |
+| 5 | 520 | Pass | Sweden | 00:14:27.026 | 32 | Recovery |
+| 6 | 521 | Pass | Poland | 00:14:27.517 | 32 | Recovery |
+| 7 | 522 | Ball Receipt* | Poland | 00:14:28.097 | 32 |  |
+| 8 | 523 | Carry | Poland | 00:14:28.097 | 32 |  |
+| 9 | 524 | Pass | Poland | 00:14:28.292 | 32 | Out |
+| next 1 (excluded) | 525 | Pass | Sweden | 00:14:57.513 | 33 | Throw-in |
+| next 2 (excluded) | 526 | Ball Receipt* | Sweden | 00:14:58.451 | 33 |  |
+| next 3 (excluded) | 527 | Pass | Sweden | 00:14:58.451 | 33 |  |
+
+## 85. World Cup 2022_3857257_a1b3e765-711a-4d06-9532-07cf6058e72c
+
+Case: **random** | team: Denmark | delivery: straight -> penalty_spot_area | outcome: `no_shot` | reason: `time_cutoff` | shot: 0 | first contact: defence | 14.5 s, 9 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 2523 | Corner | Denmark | 00:19:40.518 | 128 | straight -> penalty_spot_area |
+| 1 | 2524 | Duel | Denmark | 00:19:43.194 | 128 |  |
+| 2 | 2525 | Clearance | Australia | 00:19:43.194 | 128 |  |
+| 3 | 2526 | Pressure | Denmark | 00:19:47.586 | 128 |  |
+| 4 | 2527 | Ball Recovery | Australia | 00:19:47.843 | 128 |  |
+| 5 | 2528 | Carry | Australia | 00:19:47.843 | 128 |  |
+| 6 | 2529 | Pass | Australia | 00:19:49.663 | 128 |  |
+| 7 | 2530 | Ball Receipt* | Australia | 00:19:50.209 | 128 |  |
+| 8 | 2531 | Carry | Australia | 00:19:50.209 | 128 |  |
+| 9 | 2532 | Pressure | Denmark | 00:19:50.286 | 128 |  |
+| 10 | 2533 | Pass | Australia | 00:19:50.970 | 128 | Incomplete |
+| 11 | 2534 | Ball Recovery | Denmark | 00:19:54.986 | 128 |  |
+| 12 | 2535 | Carry | Denmark | 00:19:54.986 | 128 |  |
+| next 1 (excluded) | 2536 | Pass | Denmark | 00:19:56.709 | 128 |  |
+| next 2 (excluded) | 2537 | Ball Receipt* | Denmark | 00:19:59.010 | 128 |  |
+| next 3 (excluded) | 2538 | Carry | Denmark | 00:19:59.010 | 128 |  |
+
+## 86. World Cup 2022_3857279_ab20d03b-07ad-46fc-9897-c62475dc0f5f
+
+Case: **random** | team: France | delivery: outswinging -> penalty_spot_area | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: attack | 1.6 s, 2 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 2680 | Corner | France | 00:17:30.053 | 94 | outswinging -> penalty_spot_area |
+| 1 | 2681 | Ball Receipt* | France | 00:17:31.657 | 94 |  |
+| 2 | 2682 | Duel | Australia | 00:17:31.687 | 94 |  |
+| 3 | 2683 | Shot | France | 00:17:31.687 | 94 | Off T |
+| next 1 (excluded) | 2684 | Goal Keeper | Australia | 00:17:32.092 | 94 |  |
+| next 2 (excluded) | 2685 | Pass | Australia | 00:18:06.305 | 95 | Goal Kick |
+| next 3 (excluded) | 2686 | Ball Receipt* | Australia | 00:18:09.889 | 95 |  |
+
+## 87. World Cup 2022_3869118_a94008b9-0631-4682-a9ab-644cb5a598e5
+
+Case: **random** | team: England | delivery: inswinging -> penalty_spot_area | outcome: `restart` | reason: `restart_throw-in` | shot: 0 | first contact: defence | 5.4 s, 3 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 1637 | Corner | England | 00:45:01.235 | 69 | inswinging -> penalty_spot_area |
+| 1 | 1638 | Ball Receipt* | England | 00:45:03.133 | 69 |  |
+| 2 | 1639 | Duel | England | 00:45:03.133 | 69 |  |
+| 3 | 1640 | Clearance | Senegal | 00:45:03.133 | 69 |  |
+| 4 | 1641 | Shield | England | 00:45:06.590 | 69 |  |
+| next 1 (excluded) | 1642 | Pass | England | 00:45:11.454 | 70 | Throw-in |
+| next 2 (excluded) | 1643 | Ball Receipt* | England | 00:45:14.254 | 70 |  |
+| next 3 (excluded) | 1644 | Carry | England | 00:45:14.254 | 70 |  |
+
+## 88. Euro 2020_3795108_20259e4a-c633-4f75-a45b-42e4ab241a5e
+
+Case: **random** | team: Switzerland | delivery: outswinging -> penalty_spot_area | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: attack | 1.7 s, 2 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 2284 | Corner | Switzerland | 00:10:26.965 | 91 | outswinging -> penalty_spot_area |
+| 1 | 2285 | Ball Receipt* | Switzerland | 00:10:28.669 | 91 |  |
+| 2 | 2286 | Duel | Spain | 00:10:28.699 | 91 |  |
+| 3 | 2287 | Shot | Switzerland | 00:10:28.699 | 91 | Off T |
+| next 1 (excluded) | 2288 | Goal Keeper | Spain | 00:10:29.780 | 91 |  |
+| next 2 (excluded) | 2289 | Pass | Spain | 00:10:50.070 | 92 | Goal Kick |
+| next 3 (excluded) | 2290 | Ball Receipt* | Spain | 00:10:50.766 | 92 |  |
+
+## 89. Euro 2020_3788762_10932413-823f-42db-98b6-7119a34548bd
+
+Case: **random** | team: Spain | delivery: inswinging -> penalty_spot_area | outcome: `foul_by_attack` | reason: `foul` | shot: 0 | first contact: foul | 1.9 s, 1 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 2740 | Corner | Spain | 00:23:22.455 | 115 | inswinging -> penalty_spot_area |
+| 1 | 2741 | Ball Receipt* | Spain | 00:23:24.130 | 115 |  |
+| 2 | 2742 | Foul Committed | Spain | 00:23:24.337 | 115 |  |
+| next 1 (excluded) | 2743 | Pass | Poland | 00:24:55.643 | 116 | Free Kick |
+| next 2 (excluded) | 2744 | Ball Receipt* | Poland | 00:24:59.707 | 116 |  |
+| next 3 (excluded) | 2745 | Miscontrol | Poland | 00:24:59.707 | 116 |  |
+
+## 90. Euro 2020_3795108_328f325f-683e-4ce7-86bb-5a8e0ddfd836
+
+Case: **random** | team: Switzerland | delivery: inswinging -> penalty_spot_area | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: attack | 1.7 s, 2 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 1966 | Corner | Switzerland | 00:02:24.938 | 79 | inswinging -> penalty_spot_area |
+| 1 | 1967 | Ball Receipt* | Switzerland | 00:02:26.675 | 79 |  |
+| 2 | 1968 | Duel | Spain | 00:02:26.683 | 79 |  |
+| 3 | 1969 | Shot | Switzerland | 00:02:26.683 | 79 | Wayward |
+| next 1 (excluded) | 1970 | Goal Keeper | Spain | 00:02:26.728 | 79 |  |
+| next 2 (excluded) | 1971 | Block | Spain | 00:02:26.848 | 79 |  |
+| next 3 (excluded) | 1972 | Ball Recovery | Spain | 00:02:28.176 | 80 |  |
+
+## 91. Euro 2020_3795107_b0d7e029-6d8a-4866-bd72-1f8f3216beea
+
+Case: **random** | team: Italy | delivery: inswinging -> near_box_wide | outcome: `restart` | reason: `restart_corner` | shot: 0 | first contact: attack | 1.2 s, 3 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 1997 | Corner | Italy | 00:02:49.857 | 82 | inswinging -> near_box_wide |
+| 1 | 1998 | Ball Receipt* | Italy | 00:02:50.953 | 82 |  |
+| 2 | 1999 | Pass | Italy | 00:02:50.953 | 82 | Incomplete |
+| 3 | 2000 | Duel | Belgium | 00:02:50.953 | 82 |  |
+| 4 | 2001 | Block | Belgium | 00:02:51.073 | 82 |  |
+| next 1 (excluded) | 2002 | Pass | Italy | 00:02:58.096 | 83 | Corner |
+| next 2 (excluded) | 2003 | Ball Receipt* | Italy | 00:02:59.625 | 83 |  |
+| next 3 (excluded) | 2004 | Carry | Italy | 00:02:59.625 | 83 |  |
+
+## 92. Euro 2020_3788767_6f5c07db-7df4-4b3a-a6fb-7247f9e185cb
+
+Case: **random** | team: Austria | delivery: inswinging -> penalty_spot_area | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: attack | 1.7 s, 2 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 444 | Corner | Austria | 00:10:07.841 | 27 | inswinging -> penalty_spot_area |
+| 1 | 445 | Ball Receipt* | Austria | 00:10:09.503 | 27 |  |
+| 2 | 446 | Duel | Ukraine | 00:10:09.511 | 27 |  |
+| 3 | 447 | Shot | Austria | 00:10:09.511 | 27 | Off T |
+| next 1 (excluded) | 448 | Goal Keeper | Ukraine | 00:10:10.613 | 27 |  |
+| next 2 (excluded) | 449 | Pass | Ukraine | 00:10:25.834 | 28 | Goal Kick |
+| next 3 (excluded) | 450 | Ball Receipt* | Ukraine | 00:10:27.568 | 28 |  |
+
+## 93. World Cup 2022_3857283_497267ac-82df-4ec2-933d-6088fc1da517
+
+Case: **random** | team: Belgium | delivery: outswinging -> penalty_spot_area | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: attack | 1.9 s, 2 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 2077 | Corner | Belgium | 00:06:50.654 | 94 | outswinging -> penalty_spot_area |
+| 1 | 2078 | Ball Receipt* | Belgium | 00:06:52.504 | 94 |  |
+| 2 | 2079 | Duel | Morocco | 00:06:52.504 | 94 |  |
+| 3 | 2080 | Shot | Belgium | 00:06:52.504 | 94 | Off T |
+| next 1 (excluded) | 2081 | Goal Keeper | Morocco | 00:06:53.466 | 94 |  |
+| next 2 (excluded) | 2082 | Pass | Morocco | 00:07:14.043 | 95 | Goal Kick |
+| next 3 (excluded) | 2083 | Ball Receipt* | Morocco | 00:07:15.694 | 95 |  |
+
+## 94. Euro 2020_3788774_cfddb8d8-dcd2-41b2-8da4-d48af52d420a
+
+Case: **random** | team: Germany | delivery: short -> outside_box | outcome: `no_shot` | reason: `action_cutoff` | shot: 0 | first contact: attack | 10.8 s, 10 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 2684 | Corner | Germany | 00:19:38.078 | 132 | short -> outside_box |
+| 1 | 2685 | Ball Receipt* | Germany | 00:19:39.541 | 132 |  |
+| 2 | 2686 | Carry | Germany | 00:19:39.541 | 132 |  |
+| 3 | 2687 | Pressure | Hungary | 00:19:39.812 | 132 |  |
+| 4 | 2688 | Pass | Germany | 00:19:40.377 | 132 |  |
+| 5 | 2689 | Ball Receipt* | Germany | 00:19:41.231 | 132 |  |
+| 6 | 2690 | Carry | Germany | 00:19:41.231 | 132 |  |
+| 7 | 2691 | Pass | Germany | 00:19:41.311 | 132 |  |
+| 8 | 2692 | Ball Receipt* | Germany | 00:19:43.233 | 132 |  |
+| 9 | 2693 | Carry | Germany | 00:19:43.233 | 132 |  |
+| 10 | 2694 | Pass | Germany | 00:19:44.678 | 132 | Incomplete |
+| 11 | 2695 | Ball Receipt* | Germany | 00:19:46.669 | 132 |  |
+| 12 | 2696 | Duel | Germany | 00:19:46.669 | 132 |  |
+| 13 | 2697 | Clearance | Hungary | 00:19:46.669 | 132 |  |
+| 14 | 2698 | Ball Recovery | Hungary | 00:19:48.920 | 132 |  |
+| 15 | 2699 | Carry | Hungary | 00:19:48.920 | 132 |  |
+| next 1 (excluded) | 2700 | Pass | Hungary | 00:19:52.252 | 132 |  |
+| next 2 (excluded) | 2701 | Ball Receipt* | Hungary | 00:19:53.382 | 132 |  |
+| next 3 (excluded) | 2702 | Carry | Hungary | 00:19:53.382 | 132 |  |
+
+## 95. World Cup 2022_3857286_5e58f444-b57d-4135-a17b-83b97e94ac6b
+
+Case: **random** | team: Ecuador | delivery: inswinging -> near_post | outcome: `restart` | reason: `restart_throw-in` | shot: 0 | first contact: defence | 1.3 s, 1 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 348 | Corner | Ecuador | 00:12:01.674 | 19 | inswinging -> near_post |
+| 1 | 349 | Clearance | Qatar | 00:12:02.956 | 19 |  |
+| next 1 (excluded) | 350 | Pass | Ecuador | 00:12:16.470 | 20 | Throw-in |
+| next 2 (excluded) | 351 | Ball Receipt* | Ecuador | 00:12:18.130 | 20 |  |
+| next 3 (excluded) | 352 | Carry | Ecuador | 00:12:18.130 | 20 |  |
+
+## 96. World Cup 2022_3869684_2c367ce1-d027-4e13-96d0-df21671d92a8
+
+Case: **random** | team: Morocco | delivery: outswinging -> penalty_spot_area | outcome: `possession_loss` | reason: `possession_change` | shot: 0 | first contact: defence | 8.7 s, 5 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 2315 | Corner | Morocco | 00:15:19.453 | 104 | outswinging -> penalty_spot_area |
+| 1 | 2316 | Player Off | Croatia | 00:15:19.542 | 104 |  |
+| 2 | 2317 | Clearance | Croatia | 00:15:21.120 | 104 |  |
+| 3 | 2318 | Ball Recovery | Morocco | 00:15:25.163 | 104 |  |
+| 4 | 2319 | Carry | Morocco | 00:15:25.163 | 104 |  |
+| 5 | 2320 | Pass | Morocco | 00:15:26.887 | 104 | Incomplete |
+| 6 | 2321 | Ball Receipt* | Morocco | 00:15:28.141 | 104 |  |
+| 7 | 2322 | Interception | Croatia | 00:15:28.141 | 105 |  |
+| next 1 (excluded) | 2323 | Carry | Croatia | 00:15:28.141 | 105 |  |
+| next 2 (excluded) | 2324 | Pass | Croatia | 00:15:30.278 | 105 |  |
+| next 3 (excluded) | 2325 | Ball Receipt* | Croatia | 00:15:31.632 | 105 |  |
+
+## 97. World Cup 2022_3857284_770b7019-2017-4d80-a99f-55a0edcd7735
+
+Case: **random** | team: Germany | delivery: inswinging -> central_six_yard | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: attack | 1.6 s, 2 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 3267 | Corner | Germany | 00:34:44.928 | 141 | inswinging -> central_six_yard |
+| 1 | 3268 | Ball Receipt* | Germany | 00:34:46.552 | 141 |  |
+| 2 | 3269 | Duel | Japan | 00:34:46.552 | 141 |  |
+| 3 | 3270 | Shot | Germany | 00:34:46.552 | 141 | Off T |
+| next 1 (excluded) | 3271 | Goal Keeper | Japan | 00:34:47.433 | 141 |  |
+| next 2 (excluded) | 3272 | Pass | Japan | 00:35:13.954 | 142 | Goal Kick |
+| next 3 (excluded) | 3273 | Ball Receipt* | Japan | 00:35:15.267 | 142 |  |
+
+## 98. World Cup 2022_3857280_dfaef8aa-4741-4f12-9136-785acf4208c9
+
+Case: **random** | team: Cameroon | delivery: outswinging -> penalty_spot_area | outcome: `no_shot` | reason: `time_cutoff` | shot: 0 | first contact: defence | 8.1 s, 5 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 1784 | Corner | Cameroon | 00:02:08.976 | 76 | outswinging -> penalty_spot_area |
+| 1 | 1785 | Ball Receipt* | Cameroon | 00:02:10.278 | 76 |  |
+| 2 | 1786 | Duel | Cameroon | 00:02:10.278 | 76 |  |
+| 3 | 1787 | Clearance | Brazil | 00:02:10.278 | 76 |  |
+| 4 | 1788 | Ball Recovery | Cameroon | 00:02:12.244 | 76 |  |
+| 5 | 1789 | Carry | Cameroon | 00:02:12.244 | 76 |  |
+| 6 | 1790 | Pass | Cameroon | 00:02:13.129 | 76 |  |
+| 7 | 1791 | Ball Receipt* | Cameroon | 00:02:14.838 | 76 |  |
+| 8 | 1792 | Injury Stoppage | Cameroon | 00:02:14.895 | 76 |  |
+| 9 | 1793 | Injury Stoppage | Brazil | 00:02:17.068 | 76 |  |
+| next 1 (excluded) | 1794 | Player Off | Brazil | 00:03:41.924 | 76 |  |
+| next 2 (excluded) | 1795 | Referee Ball-Drop | Cameroon | 00:03:49.931 | 77 |  |
+| next 3 (excluded) | 1796 | Referee Ball-Drop | Brazil | 00:03:50.539 | 78 |  |
+
+## 99. Euro 2020_3788750_e7ff8868-19c2-4d84-9e4e-d6c3ea46bcd5
+
+Case: **random** | team: Spain | delivery: inswinging -> penalty_spot_area | outcome: `shot_no_goal` | reason: `shot` | shot: 1 | first contact: attack | 2.0 s, 2 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 3646 | Corner | Spain | 00:50:09.088 | 134 | inswinging -> penalty_spot_area |
+| 1 | 3647 | Ball Receipt* | Spain | 00:50:10.962 | 134 |  |
+| 2 | 3648 | Duel | Sweden | 00:50:11.095 | 134 |  |
+| 3 | 3649 | Shot | Spain | 00:50:11.095 | 134 | Off T |
+| next 1 (excluded) | 3650 | Goal Keeper | Sweden | 00:50:11.996 | 134 |  |
+| next 2 (excluded) | 3651 | Pass | Sweden | 00:50:45.308 | 135 | Goal Kick |
+| next 3 (excluded) | 3652 | Pass | Spain | 00:50:49.279 | 136 | Recovery |
+
+## 100. World Cup 2022_3857275_cc0477d8-f477-46f3-9d56-2573394dd2d9
+
+Case: **random** | team: France | delivery: outswinging -> penalty_spot_area | outcome: `possession_loss` | reason: `possession_change` | shot: 0 | first contact: defence | 4.0 s, 3 actions
+
+| # | raw index | type | team | time | possession | detail |
+|---|---|---|---|---|---|---|
+| 0 | 401 | Corner | France | 00:15:08.977 | 33 | outswinging -> penalty_spot_area |
+| 1 | 402 | Duel | France | 00:15:11.076 | 33 |  |
+| 2 | 403 | Clearance | Tunisia | 00:15:11.076 | 33 |  |
+| 3 | 404 | Pressure | France | 00:15:12.843 | 33 |  |
+| 4 | 405 | Ball Recovery | Tunisia | 00:15:13.000 | 34 |  |
+| next 1 (excluded) | 406 | Carry | Tunisia | 00:15:13.000 | 34 |  |
+| next 2 (excluded) | 407 | Pressure | France | 00:15:18.770 | 34 |  |
+| next 3 (excluded) | 408 | Dribbled Past | France | 00:15:21.593 | 34 |  |
 

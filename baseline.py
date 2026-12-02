@@ -15,7 +15,10 @@ Baselines (fit on TRAIN only, evaluated on validation and test):
 
 Outputs:
   outputs/match_split.csv
-  outputs/model_dataset.csv     corners + labels + split, ready for Phase 2
+  outputs/model_dataset.csv     corners + labels + split (ALL columns, incl. post-kick; for descriptives)
+  outputs/model_features.csv    leakage-safe modelling table: IDs, pre-kick features, end-location
+                                features (separate group), label, splits. Post-kick fields removed.
+  outputs/leakage_check.md      what was removed, why, and automated checks
   outputs/baseline_metrics.csv
   outputs/baseline_report.md
 Run:  python baseline.py
@@ -72,6 +75,94 @@ def metrics(y, p):
     }
 
 
+# Leakage-safe modelling table -------------------------------------------------------------
+ID_COLS = ["corner_id", "competition", "match_id", "attacking_team", "split", "split_competition"]
+PRE_KICK = ["period", "minute", "home_away", "competition_stage", "score_diff", "score_state",
+            "corner_side", "mirrored", "corner_y_m", "technique", "delivery_type_prekick", "pass_height",
+            "body_part"]
+END_LOCATION = ["pass_length", "pass_angle_m", "end_x", "end_y_m", "target_zone"]
+LABEL = ["shot"]
+# Fields that record what happened after the kick. Never model inputs.
+POST_KICK = {"delivery_outcome": "pass.outcome", "delivery_completed": "pass.outcome",
+             "led_to_shot_assist": "pass.shot_assist / goal_assist / assisted_shot_id",
+             "first_contact": "events after the kick", "outcome": "sequence result",
+             "terminal_reason": "sequence result", "goal": "sequence result",
+             "sequence_action_count": "sequence length", "elapsed_seconds": "sequence length",
+             "is_short": "may use end_location (length < 25 and landing outside the box)",
+             "delivery_type": "built from is_short, so may use end_location",
+             "end_y": "unmirrored end_location (use end_y_m in the end-location group)",
+             "pass_angle": "unmirrored (use pass_angle_m)"}
+BANNED_RAW = ["recipient", "outcome", "assist", "assisted_shot", "first_contact", "terminal", "goal",
+              "elapsed", "action_count"]
+
+
+def write_features(rows):
+    out = []
+    for r in rows:
+        r2 = dict(r)
+        # Pre-kick delivery type from the taker's technique only (no end_location).
+        tech = r["technique"]
+        r2["delivery_type_prekick"] = ("short" if tech.startswith("Short") else tech.lower().replace(" ", "_"))
+        out.append({c: r2[c] for c in ID_COLS + PRE_KICK + END_LOCATION + LABEL})
+    cols = list(out[0].keys())
+    feats = PRE_KICK + END_LOCATION
+    problems = [c for c in feats if c in POST_KICK or any(b in c for b in BANNED_RAW)]
+    assert not problems, f"post-kick columns in feature table: {problems}"
+
+    # Purity scan: any single feature value (n >= 20) with a 0% or 100% shot rate looks like a label leak.
+    flags = []
+    for c in feats:
+        groups = defaultdict(list)
+        for r in out:
+            groups[r[c]].append(int(r["shot"]))
+        if len(groups) > 50:
+            continue  # continuous column
+        for v, ys in groups.items():
+            if len(ys) >= 20 and sum(ys) in (0, len(ys)):
+                flags.append((c, v, len(ys), sum(ys) / len(ys)))
+    # Same scan on the removed columns, to show they do leak.
+    removed = []
+    for c in ["led_to_shot_assist", "delivery_completed", "first_contact"]:
+        groups = defaultdict(list)
+        for r in rows:
+            groups[r[c]].append(int(r["shot"]))
+        removed.append((c, {v: (len(ys), sum(ys) / len(ys)) for v, ys in sorted(groups.items())}))
+    same = sum(r["delivery_type"] == f["delivery_type_prekick"] for r, f in
+               zip(rows, [{**x, "delivery_type_prekick": ("short" if x["technique"].startswith("Short")
+                                                         else x["technique"].lower().replace(" ", "_"))}
+                          for x in rows]))
+
+    with open(OUT / "model_features.csv", "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=cols)
+        w.writeheader()
+        w.writerows(out)
+
+    lines = ["# Leakage check", "",
+             "`outputs/model_features.csv` is the only table Phase 2 models should read. It keeps IDs, splits, the "
+             "label `shot`, and two feature groups. `outputs/model_dataset.csv` still has every column, for "
+             "descriptive tables only.", "",
+             "## Feature groups", "",
+             f"- **Pre-kick** (known when the taker strikes the ball): {', '.join(f'`{c}`' for c in PRE_KICK)}.",
+             f"- **End-location** (where the pass ended; for a cleared corner often where a defender met it): "
+             f"{', '.join(f'`{c}`' for c in END_LOCATION)}. Fit every model with and without this group.", "",
+             "`delivery_type_prekick` is built from the technique label only. The original `delivery_type` / "
+             "`is_short` can also use pass length and landing zone, so they were removed. In this data the two "
+             f"agree on {same}/{len(rows)} corners.", "",
+             "## Removed (post-kick)", "", "| Column | Comes from |", "|---|---|"]
+    lines += [f"| `{c}` | {why} |" for c, why in POST_KICK.items()]
+    lines += ["", "`pass.recipient` was never extracted.", "",
+              "## Automated checks", "",
+              f"1. No feature column is a known post-kick field or contains a banned name "
+              f"({', '.join(BANNED_RAW)}): **pass**.",
+              f"2. Purity scan: no single feature value with n >= 20 has a 0% or 100% shot rate: "
+              f"**{'pass' if not flags else 'FLAGGED ' + str(flags)}**.", "",
+              "The same scan on removed columns shows why they had to go (value: n, shot rate):", ""]
+    for c, g in removed:
+        lines.append(f"- `{c}`: " + "; ".join(f"{v}: n={n}, {p:.1%}" for v, (n, p) in g.items()))
+    (OUT / "leakage_check.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+    print("\n".join(lines))
+
+
 def main():
     seqs = read("corner_sequences.csv")
     corners = {c["corner_id"]: c for c in read("corners.csv")}
@@ -99,6 +190,7 @@ def main():
         w = csv.DictWriter(f, fieldnames=rows[0].keys())
         w.writeheader()
         w.writerows(rows)
+    write_features(rows)
 
     data = defaultdict(list)
     for r in rows:
