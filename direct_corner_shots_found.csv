@@ -1,0 +1,3 @@
+match_id,raw_match_json,event_id,period,timestamp,team,shot_outcome,competition
+3857258,3857258.json,e51adb42-5138-49bc-a974-06f3acd44e75,1,00:12:53.811,Brazil,Saved,World Cup 2022
+3857264,3857264.json,530b01f6-fd0d-4c7d-96c6-2d4443005a6d,1,00:32:17.089,Argentina,Saved,World Cup 2022
