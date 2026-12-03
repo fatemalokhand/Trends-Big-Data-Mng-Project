@@ -1,6 +1,6 @@
 # Methodology (P6-a)
 
-All rules are implemented in `extract_corners.py` and re-implemented independently in `audit_corners.py`. Numbers come from `outputs/validation_report.md`, `outputs/audit_report.md`, `outputs/baseline_report.md`, `outputs/descriptive_tables.md` and `outputs/three_sixty_report.md`.
+All rules are implemented in `extract_corners.py`. `audit_corners.py` checks the output against the team's manual audit (`manual_audit_sample_completed.csv`). Numbers come from `outputs/validation_report.md`, `outputs/audit_report.md`, `outputs/baseline_report.md`, `outputs/descriptive_tables.md` and `outputs/three_sixty_report.md`.
 
 ## Data
 
@@ -27,63 +27,76 @@ Events are read in raw `index` order, starting with the event right after the co
 
 ### End
 
-The sequence ends at the **first** of the following conditions, checked event by event in this order:
+Following the professor's feedback (Nov 30), the sequence ends at the **first** of: a possession change, a stoppage or new set piece, the end of the period, or the time cap. Each event after the corner is checked in this order:
 
-1. **End of period.** A different `period` or a `Half End` event (`no_shot`, reason `period_end`).
-2. **Stoppage or new set piece.** A pass of type Goal Kick, Throw-in, Free Kick, Corner or Kick Off, or a `Referee Ball-Drop` (`restart`). This is checked before the time cap, so a clearance out of play followed by a throw-in 20 s later counts as a restart, not a cutoff. The restart itself is not part of the sequence.
-3. **Time cap.** The event is more than **15 s** after the corner timestamp (`no_shot`, reason `time_cutoff`). That event is excluded.
-4. **Terminal events.** These are included in the sequence:
-   - A `Shot` by the attacking team: `goal` if `shot.outcome = Goal`, otherwise `shot_no_goal`.
-   - A `Shot` by the defending team: `possession_loss`.
-   - An own goal in the attacking team's favour: `own_goal`.
-   - `Foul Committed`: `foul_by_attack` or `foul_by_defence`. A penalty is recorded in `penalty_awarded` (2 cases).
-   - `Offside`, or a pass with outcome `Pass Offside`: `offside`.
-5. **Possession change.** The StatsBomb `possession` number differs from the corner's (`possession_loss`). A defensive clearance that does not win control keeps the attacking possession number, so a header away does not end the sequence on its own.
-6. **Action cap.** The sequence reaches **10 on-ball actions** (`no_shot`, reason `action_cutoff`). The corner itself is not counted. Bookkeeping events do not count: `Ball Receipt*`, `Pressure`, `Substitution`, `Tactical Shift`, `Injury Stoppage`, `Player On/Off`, `Bad Behaviour`, `Starting XI`, `Half Start`.
+1. **End of period.** A different `period` or a `Half End` event. Reason `period_end`. The event is not included.
+2. **Time cap.** The event is more than **15 s** after the corner timestamp. Reason `time_cutoff`. The event is not included.
+3. Otherwise the event is added to the sequence. Then, if it is one of the following, the sequence ends and the event stays in it:
+   - **New set piece:** a pass of type Corner, Free Kick, Throw-in, Goal Kick or Kick Off. Reason `restart_<type>`, for example `restart_corner` when the corner wins another corner.
+   - **Foul:** `Foul Committed`. Reason `foul`, with `foul_by` = `attack` or `defence`. A penalty is flagged in `penalty_awarded`.
+   - **Offside:** an `Offside` event or a pass with outcome `Pass Offside`. Reason `offside`.
+   - **Stoppage:** `Injury Stoppage` or `Referee Ball-Drop`. Reason `stoppage`.
+   - **Possession change:** the StatsBomb `possession` number or `possession_team` differs from the corner's. Reason `possession_change`. A clearance that does not win control keeps the attacking possession, so a header away does not end the sequence on its own.
+
+**Shots do not end the sequence.** Rebounds, goalkeeper actions, clearances and second-phase shots after a first shot stay in it, so a goal scored from a rebound is counted.
+
+**There is no action cap.** The old 10 on-ball-action cap cut 23 of the 100 audited sequences short, so it is reported only as a sensitivity check (`shot_15s_10actions`).
 
 `play_pattern = "From Corner"` is **not** used as a boundary, because it stays on for the whole possession.
 
+Every included event ID is stored in `sequence_event_ids`, with the terminal event ID, type and reason, so later audits can compare event streams and not only labels.
+
 ### Outcome
 
-- **`shot`**: 1 if the attacking team records a shot within the sequence, otherwise 0. This is the prediction target. A goal counts as a shot.
-- **`goal`**: 1 for a goal, including own goals in the attacking team's favour.
-- **`first_contact`**: which side first touches the delivery.
-  - The first event after the corner that is not a `Pressure`, `Duel`, `Foul Won` or failed `Ball Receipt*` (receipt outcome `Incomplete`) decides it: `attack` or `defence`.
-  - `foul` if a foul comes first. `none` if the ball goes straight to a restart.
+- **`shot`**: 1 if the attacking team records at least one shot within the sequence, otherwise 0. This is the prediction target. A goal counts as a shot.
+- **`goal`**: 1 if a goal is scored within the sequence, including an own goal in the attacking team's favour (`own_goal = 1`).
+- **`outcome`**: `goal`, `own_goal`, `shot_no_goal` or `no_shot`. These do not overlap. How the sequence ended is kept separately in `terminal_reason`.
+- **`shot_count`**, **`first_shot_xg`**, **`total_xg`**, **`second_phase_shot`** (a clearance before the last shot).
+- **`first_contact`**: the winner of the first recorded aerial contest. StatsBomb does not record the literal first touch. If the first `Duel` in the sequence is `Aerial Lost`, the other team won it. Otherwise, or with no duel, the value is `unknown`. This happens after the kick, so it is descriptive only.
 
 | Outcome | n | `shot` |
 |---|---:|---:|
-| shot_no_goal (incl. 2 direct shots) | 309 | 1 |
-| goal | 24 | 1 |
-| no_shot (time, action or period cap) | 290 | 0 |
-| restart | 212 | 0 |
-| possession_loss | 119 | 0 |
-| foul_by_attack | 51 | 0 |
-| foul_by_defence | 17 | 0 |
-| offside | 10 | 0 |
+| no_shot | 694 | 0 |
+| shot_no_goal (incl. 2 direct shots) | 308 | 1 |
+| goal | 28 | 1 |
+| own_goal | 2 | 0 |
 
-There are **1,030 eligible corners** and 331 shots (**32.1%**, 95% CI 29.4% to 35.0%).
+There are **1,030 eligible corners**, with 336 shots (**32.6%**, 95% CI 29.8% to 35.5%) and 30 goals, 2 of them own goals.
+
+| Terminal reason | n |
+|---|---:|
+| time_cutoff | 694 |
+| possession_change | 167 |
+| foul | 77 |
+| restart_throw_in | 30 |
+| period_end | 18 |
+| offside | 15 |
+| restart_goal_kick | 14 |
+| stoppage | 9 |
+| restart_corner | 6 |
+| direct_corner_shot | 2 |
 
 First contact (eligible corners):
 
-| First contact | n | Shot rate |
-|---|---:|---:|
-| attack | 464 | 55.0% |
-| defence | 529 | 14.4% |
-| foul | 22 | 0% |
-| none | 15 | 0% |
+| Aerial-contest winner | n | Shot rate | 95% CI |
+|---|---:|---:|---|
+| attack | 188 | 74.5% | 67.8% - 80.2% |
+| defence | 171 | 15.8% | 11.1% - 22.0% |
+| unknown | 671 | 25.2% | 22.0% - 28.6% |
+
+Hard cases in the full data: 192 short corners, 86 second-phase shots after a clearance, 38 sequences with more than one shot, 6 corners that win another corner, 57 fouls by the attack, 20 by the defence, and 4 penalties. A penalty is a new set piece, so the sequence ends at the foul and the penalty kick is not counted as a shot from the corner.
 
 ### Sensitivity of the shot rate to the rule
 
-The primary rule is the one above. As a sensitivity check, the alternatives follow the StatsBomb possession and stop only at a time cap (columns `shot_poss_{10,15,20,60}s` in `corner_sequences.csv`):
+Every alternative uses the same boundaries and changes only the cap (columns `shot_10s`, `shot_20s`, `shot_60s`, `shot_15s_10actions`):
 
 | Rule | Shot rate | 95% CI |
 |---|---:|---|
-| **Primary (15 s / 10 actions / first terminal event)** | **32.1%** | 29.4% - 35.0% |
-| Same possession, 10 s | 30.5% | 27.8% - 33.4% |
-| Same possession, 15 s | 32.6% | 29.8% - 35.5% |
-| Same possession, 20 s | 33.2% | 30.4% - 36.1% |
-| Same possession, 60 s | 35.3% | 32.5% - 38.3% |
+| 10 s | 30.5% | 27.8% - 33.4% |
+| **15 s (primary)** | **32.6%** | 29.8% - 35.5% |
+| 20 s | 33.1% | 30.3% - 36.0% |
+| 60 s | 35.1% | 32.3% - 38.1% |
+| Old rule: 15 s + 10 on-ball actions | 32.1% | 29.4% - 35.0% |
 
 ## Features
 
@@ -94,7 +107,8 @@ The primary rule is the one above. As a sensitivity check, the alternatives foll
 | `corner_side` | `left` if taken from y < 40, else `right` |
 | `technique` | `pass.technique`. Missing technique is coded explicitly, never dropped (see below) |
 | `delivery_type` | `short`, `inswinging`, `outswinging`, `straight`, or `unknown` |
-| `is_short` | technique coded short, or length < 25 with an end location outside the penalty area |
+| `is_short` | technique coded `Short (no technique)` (primary rule, 192 corners) |
+| `is_short_len20` | `pass.length <= 20` m, the alternative rule from the manual audit (143 corners). The threshold is to be confirmed with the professor |
 | `pass_height`, `body_part`, `pass_length` | from the pass object |
 | `corner_y_m`, `end_y_m`, `pass_angle_m` | **mirrored** so every corner is taken from the y = 0 side (`mirrored = 1` if flipped) |
 | `end_x`, `end_y`, `target_zone` | from `pass.end_location`: near_post, central_six_yard, far_post, penalty_spot_area, near_box_wide, far_box_wide, edge_of_box, outside_box |
@@ -136,64 +150,50 @@ The model is therefore run in two versions:
 
 ## Audit
 
-### Sampling
+### Manual audit of 100 sequences
 
-`audit_corners.py` samples 100 corners with seed 42. Hard cases are picked on purpose first:
+The team audited 100 corners by hand against the raw StatsBomb JSON (`manual_audit_sample_completed.csv`, summary in `manual_audit_summary.md`). The sample covers 70 matches and was stratified toward difficult cases: old cutoff (25), shot outcome (15), clearance then shot (15), ground pass (15), foul or restart (10), missing technique (10) and outcome-stratified fill (10). Each extraction was marked correct only if the event-ID set matched exactly, not just the label.
 
-| Case | n |
+**75 of 100 original extractions were wrong:**
+
+| Error | Cases |
 |---|---:|
-| direct corner shot | 2 (all) |
-| short corner | 15 |
-| second-phase shot after a clearance, block, interception or keeper action | 15 |
-| corner that wins another corner | 12 |
-| penalty awarded | 2 (all) |
-| foul | 10 |
-| random fill | 44 |
+| Stopped too early after the first shot | 31 |
+| Stopped too early at the 10-event cutoff | 23 |
+| Missed a shot | 10 |
+| Continued past the 15 s cap | 10 |
+| Missed a goal | 1 |
+| Correct | 25 |
 
-### Checks
+### Corrections applied
 
-**Automated cross-check.** A second, independently written implementation re-derives each sequence from the raw JSON. It checks:
+1. Removed the 10-action cap from the primary rule. It is kept only as a sensitivity check.
+2. Shots no longer end the sequence. Play continues to the next real boundary or 15 s.
+3. Possession is compared by number and by possession team.
+4. Restarts, fouls, offside, stoppages and period end are explicit boundaries, and the time cap is checked before them.
+5. The 10 / 20 / 60 s windows use the same boundaries and change only the cap.
+6. Direct corner shots (`shot.type = Corner`) are a separate category (2 corners, `eligible = 0`).
+7. First contact is taken only from the first recorded aerial duel, otherwise `unknown`.
+8. Every sequence event ID and the terminal event are stored.
 
-- corner found
-- event membership and contiguous order
-- terminal event
-- outcome and `shot` label
-- time and action caps
+### Result after the corrections
 
-The result is 100/100 on every check (`outputs/audit_report.md`).
+`audit_corners.py` compares the corrected output with the reviewer's answers for the same 100 corners. Because the reviewer's answers are the reference, this is not the extractor checking itself.
 
-**Manual review.** `outputs/audit_sheet.md` lists every sampled sequence with the next three excluded raw events. Reviewers mark the following fields in `outputs/manual_audit.csv`, which reruns never overwrite:
+| Check | Agreement |
+|---|---:|
+| Terminal event | 100/100 |
+| Number of events in the sequence | 100/100 |
+| Shot within 15 s | 100/100 |
+| Shot within 10 / 20 / 60 s | 100/100 |
+| Goal | 100/100 |
+| First aerial-contest winner | 100/100 |
 
-- `events_ok`, `terminal_ok`, `outcome_ok`, `first_contact_ok`
-- `error_type` and `fix_applied` for any error
+The 95% Wilson interval for 100/100 is 96% to 100%.
 
-`audit_report.md` then reports the counts and 95% intervals.
+### Hard cases not in the manual sample
 
-### Errors found and fixed during development
-
-| # | Error | Effect | Fix |
-|---|---|---|---|
-| 1 | The 10-event cap counted bookkeeping events (`Ball Receipt*`, `Pressure`) | 344 corners (33%) labelled "no clear terminal outcome" | Count only on-ball actions. A cap means a defined `no_shot` |
-| 2 | Restarts taken more than 15 s after the ball went out were labelled time cutoffs | Restart outcome under-counted (36 instead of 212) | Check restarts before the time cap |
-| 3 | Shots by the defending team ended the sequence as a corner shot | False positives | Only attacking-team shots count. An opponent shot ends the sequence as `possession_loss` |
-| 4 | Fouls were not split by team | The attack's fouls and the defence's fouls were merged | `foul_by_attack` / `foul_by_defence`, plus `penalty_awarded` |
-| 5 | Possession change was read from `possession_team` | Fragile when a team name repeats across possessions | Use the StatsBomb `possession` number |
-| 6 | Direct corner shots were missed (the extractor only looked at passes) | 2 corners dropped | Separate `direct_shot` category |
-| 7 | Missing technique was labelled `Not recorded` | 37 short corners mixed into an unknown group | Coded `short` for 1.1.0 ground passes |
-
-### First-pass review (AI-assisted)
-
-An AI-assisted first pass read all 100 sampled corners against the raw JSON and marked the four manual checks in `outputs/manual_audit.csv`. It is not a human audit. The result was 100/100 on every check, with 0 errors. The 29 corners marked `verify_by_hand = 1` are for team members to check:
-
-- 7 borderline cases
-- the 2 direct shots
-- 20 random corners
-
-Borderline patterns found:
-
-- **Possession number held through opponent control (6 corners: #17, #57, #64, #81, #85, #94).** The defending team recovers and passes or carries, but StatsBomb keeps the attacking `possession` number. The sequence runs on to the 15 s or 10-action cap. All 6 labels are still correct (`shot = 0`).
-  - Across all 331 shot corners, only 2 (0.6%) have a shot after the defending team completed a pass inside the sequence. Both are genuine second-phase shots: a clearance, a loose recovery pass, then an attacking recovery and a shot within 10 s.
-- **Shot just after the time cap (1 corner: #66).** Portugal shoots 1.7 s after the 15 s cap, in the same possession. It is correct under the 15 s rule and counted in the 20 s sensitivity window.
+The manual sample has no corner that wins another corner and no penalty. `audit_corners.py` therefore writes `outputs/audit_addendum.csv` and `outputs/audit_sheet.md` with 37 more corners: all 6 that win another corner, all 4 penalties, both own goals, and 5 each of short corners, second-phase shots after a clearance, fouls by the defence, fouls by the attack and multi-shot sequences. Reviewers fill `reviewer_ok`, `reviewer` and `notes`, and the count of errors is added here.
 
 ## Split and baselines
 
@@ -220,8 +220,8 @@ Accuracy is not informative here, because the majority class already scores 65 t
 
 | Test set | Log loss to beat | Brier to beat |
 |---|---:|---:|
-| Random-split test | 0.651 | 0.229 |
-| World Cup 2022 holdout | 0.614 | 0.211 |
+| Random-split test | 0.650 | 0.229 |
+| World Cup 2022 holdout | 0.619 | 0.213 |
 
 ## Interpretation
 
@@ -229,6 +229,6 @@ Every rate is reported with n and a 95% Wilson interval (`outputs/descriptive_ta
 
 ## 360 visible-area filter
 
-Freeze frames are joined to corners by event UUID: 558 corners (54.2%) have one. A frame is used only if its `visible_area` polygon covers at least **80%** of the attacking penalty area (x >= 102, 18 <= y <= 62). That keeps 534 corners.
+Freeze frames are joined to corners by event UUID: 560 corners (54.3%) have one. A frame is used only if its `visible_area` polygon covers at least **80%** of the attacking penalty area (x >= 102, 18 <= y <= 62). That keeps 536 corners.
 
-Player counts include visible players only. Unseen players are unknown, not absent. At a 90% threshold, 388 corners would remain.
+Player counts include visible players only. Unseen players are unknown, not absent. At a 90% threshold, 390 corners would remain.

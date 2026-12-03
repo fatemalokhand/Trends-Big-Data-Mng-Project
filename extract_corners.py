@@ -25,18 +25,23 @@ DATASETS = {
 OUT = BASE_DIR / "outputs"
 OUT.mkdir(exist_ok=True)
 
-MAX_SECONDS = 15   # time cutoff, measured from the corner's timestamp
-MAX_ACTIONS = 10   # on-ball action cutoff (corner itself not counted)
+# Primary sequence rule (professor's feedback, Nov 30): the sequence ends at the
+# first possession change, stoppage or new set piece, end of period, or time cap.
+MAX_SECONDS = 15     # primary time cap, measured from the corner's timestamp
+MAX_ACTIONS = None   # no action cap in the primary rule (10 is a sensitivity check)
+SENSITIVITY_SECONDS = (10, 20, 60)   # alternative time caps, same boundaries
+SENSITIVITY_ACTIONS = 10             # old 15 s + 10-action rule, reported only
+SHORT_MAX_LENGTH = 20                # alternative short-corner rule (pass.length <= 20 m)
 
-# Events that do not count toward the 10-action cutoff. They are bookkeeping
-# or off-ball records and would otherwise inflate the count (e.g. every pass is
-# followed by a "Ball Receipt*").
+# Events that do not count as on-ball actions. They are bookkeeping or
+# off-ball records (e.g. every pass is followed by a "Ball Receipt*").
 NON_ACTION_TYPES = {
     "Ball Receipt*", "Pressure", "Substitution", "Tactical Shift",
     "Injury Stoppage", "Player Off", "Player On", "Bad Behaviour",
     "Starting XI", "Half Start",
 }
 RESTART_PASS_TYPES = {"Goal Kick", "Throw-in", "Free Kick", "Corner", "Kick Off"}
+STOPPAGE_TYPES = {"Injury Stoppage", "Referee Ball-Drop"}
 
 # StatsBomb pitch: 120 x 80. Penalty area: x >= 102, 18 <= y <= 62.
 # Six-yard box: x >= 114, 30 <= y <= 50.
@@ -104,14 +109,18 @@ def delivery_features(e, data_version="1.1.0"):
         technique = "Short (no technique)"
     else:
         technique = "Unknown"
-    short = bool((length is not None and length < 25 and zone in {"outside_box", "edge_of_box"})
-                 or technique == "Short (no technique)")
+    # Primary short rule (professor's feedback): in 1.1.0 data a corner with no
+    # technique label is a ground pass, i.e. a short corner. The length-based
+    # rule from the manual audit is kept as a second column for sensitivity.
+    short = technique == "Short (no technique)"
+    short_len = length is not None and length <= SHORT_MAX_LENGTH
     mirror = cy > 40  # flip so every corner is taken from the y = 0 side
     angle = p.get("angle")
     return {
         "corner_side": "left" if (loc[1] or 0) < 40 else "right",  # from attacker's view toward goal at x=120
         "technique": technique,
         "is_short": int(short),
+        "is_short_len20": int(short_len),
         "technique_raw": raw_technique or "",
         "delivery_type": "short" if short else technique.lower().replace(" ", "_"),
         "mirrored": int(mirror),
@@ -133,65 +142,81 @@ def delivery_features(e, data_version="1.1.0"):
 
 # Sequence reconstruction
 
-def find_sequence(events, i):
-    """Return (sequence_events, outcome, terminal_reason, terminal_event, elapsed, n_actions)."""
+def find_sequence(events, i, max_seconds=MAX_SECONDS, max_actions=MAX_ACTIONS):
+    """Reconstruct the attacking sequence that follows the corner at events[i].
+
+    The corner itself is not part of the sequence. Events are added in index
+    order until the first boundary:
+      - period change or Half End                 -> period_end   (event not included)
+      - an event more than max_seconds after kick -> time_cutoff  (event not included)
+      - a restart pass (corner, free kick, throw-in,
+        goal kick, kick-off)                      -> restart_*    (included)
+      - Foul Committed                            -> foul         (included)
+      - Offside / offside pass                    -> offside      (included)
+      - Injury Stoppage / Referee Ball-Drop       -> stoppage     (included)
+      - StatsBomb possession number or possession
+        team changes                              -> possession_change (included)
+      - optional on-ball action cap               -> action_cutoff (sensitivity only)
+    Shots do NOT end the sequence, so rebounds, second-phase shots and goals
+    after a first shot are kept. play_pattern is not used.
+    """
     corner = events[i]
     team = name(corner.get("team"))
     possession = corner.get("possession")
+    poss_team = name(corner.get("possession_team")) or team
     period = corner.get("period")
     t0 = seconds(corner.get("timestamp"))
-    seq, n_actions, elapsed = [], 0, 0.0
+    seq, shots, n_actions, elapsed = [], [], 0, 0.0
+    goal = own_goal = False
 
-    def done(outcome, reason, ev=None):
-        return seq, outcome, reason, ev, round(elapsed, 3), n_actions
+    def done(reason, term=None):
+        return {"seq": seq, "reason": reason, "term": term, "elapsed": round(elapsed, 3),
+                "n_actions": n_actions, "shots": shots, "goal": goal, "own_goal": own_goal}
 
     for e in events[i + 1:]:
         etype = name(e.get("type"))
         if e.get("period") != period or etype == "Half End":
-            return done("no_shot", "period_end")
-        # A restart ends the sequence even when it is taken after the time
-        # window (e.g. ball cleared out, throw-in taken 20 s later).
-        if etype == "Pass" and name(e.get("pass", {}).get("type")) in RESTART_PASS_TYPES:
-            return done("restart", "restart_" + name(e["pass"]["type"]).lower().replace(" ", "_"), e)
+            return done("period_end")
         t = seconds(e.get("timestamp"))
         if t0 is not None and t is not None:
-            if t - t0 > MAX_SECONDS:
-                return done("no_shot", "time_cutoff")
+            if t - t0 > max_seconds:
+                return done("time_cutoff")
             elapsed = max(elapsed, t - t0)
 
         seq.append(e)
-        eteam = name(e.get("team"))
         if etype not in NON_ACTION_TYPES:
             n_actions += 1
+        eteam = name(e.get("team"))
 
-        if etype == "Shot":
-            if eteam == team:
-                goal = name(e.get("shot", {}).get("outcome")) == "Goal"
-                return done("goal" if goal else "shot_no_goal", "shot", e)
-            return done("possession_loss", "opponent_shot", e)
-        if etype in {"Own Goal Against", "Own Goal For"}:
-            scored_for_attack = (etype == "Own Goal For") == (eteam == team)
-            return done("own_goal" if scored_for_attack else "possession_loss", "own_goal", e)
+        if etype == "Shot" and eteam == team:
+            shots.append(e)
+            if name(e.get("shot", {}).get("outcome")) == "Goal":
+                goal = True
+        if etype == "Own Goal For" and eteam == team:
+            goal = own_goal = True
+
+        if etype == "Pass" and name(e.get("pass", {}).get("type")) in RESTART_PASS_TYPES:
+            kind = name(e["pass"]["type"]).lower().replace(" ", "_").replace("-", "_")
+            return done("restart_" + kind, e)
         if etype == "Foul Committed":
-            return done("foul_by_attack" if eteam == team else "foul_by_defence", "foul", e)
+            return done("foul", e)
         if etype == "Offside" or name(e.get("pass", {}).get("outcome")) == "Pass Offside":
-            return done("offside", "offside", e)
-        if etype == "Referee Ball-Drop":
-            return done("restart", "restart_drop_ball", e)
-        if possession is not None and e.get("possession") != possession:
-            return done("possession_loss", "possession_change", e)
-        if n_actions >= MAX_ACTIONS:
-            return done("no_shot", "action_cutoff")
+            return done("offside", e)
+        if etype in STOPPAGE_TYPES:
+            return done("stoppage", e)
+        if (possession is not None and e.get("possession") != possession) or \
+           (name(e.get("possession_team")) and name(e.get("possession_team")) != poss_team):
+            return done("possession_change", e)
+        if max_actions and n_actions >= max_actions:
+            return done("action_cutoff")
 
-    return done("no_shot", "end_of_file")
-
+    return done("end_of_file")
 
 
 # Context, first contact, sensitivity windows
 
 TOUCH_SKIP = {"Pressure", "Duel", "Substitution", "Tactical Shift", "Injury Stoppage",
               "Player Off", "Player On", "Bad Behaviour", "Foul Won"}
-SENSITIVITY_WINDOWS = (10, 15, 20, 60)
 
 
 def is_direct_corner_shot(e):
@@ -225,46 +250,41 @@ def score_before(events, i, team):
     return gf - ga
 
 
-def first_contact(events, i, team):
-    """Which side first touches the delivery: attack, defence, or none (out / restart first)."""
-    for e in events[i + 1:i + 15]:
-        etype = name(e.get("type"))
-        if etype in TOUCH_SKIP:
-            continue
-        if etype == "Ball Receipt*":
-            if name(e.get("ball_receipt", {}).get("outcome")) == "Incomplete":
-                continue  # intended receiver did not get the ball
-            return "attack" if name(e.get("team")) == team else "defence"
-        if etype == "Pass" and name(e.get("pass", {}).get("type")) in RESTART_PASS_TYPES:
-            return "none"
-        if etype in {"Half End", "Referee Ball-Drop"}:
-            return "none"
-        if etype == "Foul Committed":
-            return "foul"
-        return "attack" if name(e.get("team")) == team else "defence"
-    return "none"
+def first_contact(seq, team):
+    """Winner of the first recorded aerial contest (manual-audit correction 7).
+
+    StatsBomb does not record the literal first touch. We use the first Duel in
+    the sequence: if it is "Aerial Lost", the other team won it. Otherwise, or
+    if there is no duel, the winner is "unknown". Descriptive only, not a feature.
+    """
+    for e in seq:
+        if name(e.get("type")) == "Duel":
+            if name(e.get("duel", {}).get("type")) == "Aerial Lost":
+                return "defence" if name(e.get("team")) == team else "attack"
+            return "unknown"
+    return "unknown"
 
 
-def window_shots(events, i, team):
-    """Sensitivity: attacking shot while the same StatsBomb possession continues, within N s."""
-    c = events[i]
-    t0 = seconds(c.get("timestamp"))
-    first = None
-    for e in events[i + 1:]:
-        if e.get("period") != c.get("period") or e.get("possession") != c.get("possession"):
-            break
-        t = seconds(e.get("timestamp"))
-        if t0 is not None and t is not None and t - t0 > max(SENSITIVITY_WINDOWS):
-            break
-        if name(e.get("type")) == "Shot" and name(e.get("team")) == team:
-            first = t - t0
-            break
-    return {f"shot_poss_{w}s": int(first is not None and first <= w) for w in SENSITIVITY_WINDOWS}
+def sensitivity_labels(events, i):
+    """Shot label under alternative rules, each using the same boundaries."""
+    out = {f"shot_{w}s": int(bool(find_sequence(events, i, max_seconds=w, max_actions=None)["shots"]))
+           for w in SENSITIVITY_SECONDS}
+    capped = find_sequence(events, i, max_seconds=MAX_SECONDS, max_actions=SENSITIVITY_ACTIONS)
+    out["shot_15s_10actions"] = int(bool(capped["shots"]))
+    return out
 
 
 def penalty_awarded(seq, team):
     return int(any(name(e.get("type")) == "Foul Committed" and name(e.get("team")) != team
                    and e.get("foul_committed", {}).get("penalty") for e in seq))
+
+
+def foul_by(seq, team):
+    """Which side committed the foul that ended the sequence, if any."""
+    for e in seq:
+        if name(e.get("type")) == "Foul Committed":
+            return "attack" if name(e.get("team")) == team else "defence"
+    return ""
 
 
 def main():
@@ -309,39 +329,55 @@ def main():
                 }
                 sd = base["score_diff"]
                 base["score_state"] = "leading" if sd > 0 else "trailing" if sd < 0 else "level"
+                team = base["attacking_team"]
                 if direct:
                     feats = {k: "" for k in delivery_features({"pass": {}, "location": loc})}
                     feats.update(delivery_type="direct_shot", technique="Direct shot", target_zone="goal")
                     corners.append({**base, **feats})
                     goal = name(e.get("shot", {}).get("outcome")) == "Goal"
-                    seq, outcome, reason, term, elapsed, n_act = [], ("goal" if goal else "shot_no_goal"), \
-                        "direct_corner_shot", e, 0.0, 0
+                    s = {"seq": [], "reason": "direct_corner_shot", "term": e, "elapsed": 0.0,
+                         "n_actions": 0, "shots": [e], "goal": goal, "own_goal": False}
+                    sens = {f"shot_{w}s": 1 for w in SENSITIVITY_SECONDS}
+                    sens["shot_15s_10actions"] = 1
                 else:
                     corners.append({**base, **delivery_features(e, version)})
-                    seq, outcome, reason, term, elapsed, n_act = find_sequence(events, i)
-                shot = int(outcome in {"shot_no_goal", "goal"})
+                    s = find_sequence(events, i)
+                    sens = sensitivity_labels(events, i)
+                seq, term, shots = s["seq"], s["term"], s["shots"]
+                shot = int(bool(shots))
+                shot_goal = any(name(x.get("shot", {}).get("outcome")) == "Goal" for x in shots)
+                outcome = ("goal" if shot_goal else "own_goal" if s["own_goal"]
+                           else "shot_no_goal" if shot else "no_shot")
+                xg = [sh.get("shot", {}).get("statsbomb_xg") or 0 for sh in shots]
                 sequences.append({
                     "corner_id": cid,
                     "competition": competition,
                     "match_id": match_id,
-                    "attacking_team": base["attacking_team"],
+                    "attacking_team": team,
                     "sequence_event_count": len(seq),
-                    "sequence_action_count": n_act,
-                    "elapsed_seconds": elapsed,
+                    "sequence_action_count": s["n_actions"],
+                    "elapsed_seconds": s["elapsed"],
                     "terminal_event_id": term["id"] if term else "",
                     "terminal_event_type": name(term.get("type")) if term else "",
-                    "terminal_reason": reason,
+                    "terminal_reason": s["reason"],
                     "outcome": outcome,
                     "shot": shot,
-                    "goal": int(outcome in {"goal", "own_goal"}),
-                    "first_shot_xg": round(term["shot"].get("statsbomb_xg", 0), 4)
-                    if term and name(term.get("type")) == "Shot" and shot else "",
-                    "first_contact": "attack" if direct else first_contact(events, i, base["attacking_team"]),
-                    "penalty_awarded": 0 if direct else penalty_awarded(seq, base["attacking_team"]),
-                    **({f"shot_poss_{w}s": 1 for w in SENSITIVITY_WINDOWS} if direct
-                       else window_shots(events, i, base["attacking_team"])),
+                    "goal": int(s["goal"]),
+                    "own_goal": int(s["own_goal"]),
+                    "shot_count": len(shots),
+                    "second_phase_shot": int(any(name(x.get("type")) == "Clearance" and x["index"] < shots[-1]["index"]
+                                                 for x in seq) if shots else 0),
+                    "first_shot_event_id": shots[0]["id"] if shots else "",
+                    "first_shot_xg": round(xg[0], 4) if shots else "",
+                    "total_xg": round(sum(xg), 4) if shots else "",
+                    "won_corner": int(s["reason"] == "restart_corner"),
+                    "foul_by": "" if direct else foul_by(seq, team),
+                    "penalty_awarded": 0 if direct else penalty_awarded(seq, team),
+                    "first_contact": "attack" if direct else first_contact(seq, team),
+                    **sens,
                     # Direct corner shots are a separate category, kept out of the model.
                     "eligible": 0 if direct else 1,
+                    "sequence_event_ids": ";".join(x["id"] for x in seq),
                 })
                 audit.append({"corner_id": cid, "match_id": match_id, "event_number": 0,
                               "event_id": e["id"], "event_index": e.get("index"),
@@ -368,6 +404,7 @@ def main():
     write_validation_report(match_files, corners, sequences, audit)
     print(f"Matches: {match_files}  Corners: {len(corners)}")
     print(Counter(s["outcome"] for s in sequences))
+    print(Counter(s["terminal_reason"] for s in sequences))
 
 
 def wilson(k, n, z=1.96):
@@ -386,7 +423,7 @@ def rate_row(label, k, n):
 
 
 def sensitivity_and_leakage(corners, sequences):
-    """Extra report sections requested in the Phase 1 feedback."""
+    """Sensitivity, hard-case counts, first contact, technique coding and leakage."""
     by_id = {c["corner_id"]: c for c in corners}
     elig = [s for s in sequences if s["eligible"] == 1]
     n = len(elig)
@@ -396,17 +433,32 @@ def sensitivity_and_leakage(corners, sequences):
            "(`shot.type = Corner`). They are kept as a separate category (`corner_kind = direct_shot`, "
            "`eligible = 0`) and excluded from the model and from the rates below.", "",
            "## Sensitivity of the shot rate to the sequence rule", "",
-           "Primary rule = this pipeline (first terminal event, 15 s, 10 on-ball actions). "
-           "The others follow the StatsBomb possession and stop only at a time cap.", ""] + hdr
-    out.append(rate_row("Primary rule (15 s / 10 actions)", sum(s["shot"] for s in elig), n))
-    for w in SENSITIVITY_WINDOWS:
-        out.append(rate_row(f"Same possession, within {w} s", sum(s[f"shot_poss_{w}s"] for s in elig), n))
-    out += ["", "## First contact", "", "| First contact | n | Shots | Rate | 95% CI |", "|---|---:|---:|---:|---|"]
-    for side in ["attack", "defence", "foul", "none"]:
+           "Primary rule: first possession change, stoppage, new set piece, end of period, or 15 s. "
+           "Every alternative uses the same boundaries and changes only the cap.", ""] + hdr
+    out.append(rate_row("Primary rule (15 s, no action cap)", sum(s["shot"] for s in elig), n))
+    for w in SENSITIVITY_SECONDS:
+        out.append(rate_row(f"Same boundaries, {w} s cap", sum(s[f"shot_{w}s"] for s in elig), n))
+    out.append(rate_row("Old rule: 15 s + 10 on-ball actions", sum(s["shot_15s_10actions"] for s in elig), n))
+    out += ["", "## Hard cases named in the feedback", "", "| Case | Corners |", "|---|---:|",
+            f"| Short corners (no technique, ground pass) | {sum(by_id[s['corner_id']]['is_short'] for s in elig)} |",
+            f"| Short corners by length <= {SHORT_MAX_LENGTH} m (alternative rule) | "
+            f"{sum(by_id[s['corner_id']]['is_short_len20'] for s in elig)} |",
+            f"| Second-phase shot after a clearance | {sum(s['second_phase_shot'] for s in elig)} |",
+            f"| More than one shot in the sequence | {sum(1 for s in elig if s['shot_count'] > 1)} |",
+            f"| Sequence ended by winning another corner | {sum(s['won_corner'] for s in elig)} |",
+            f"| Sequence ended by a foul by the attack | {sum(1 for s in elig if s['foul_by'] == 'attack')} |",
+            f"| Sequence ended by a foul by the defence | {sum(1 for s in elig if s['foul_by'] == 'defence')} |",
+            f"| Penalty awarded | {sum(s['penalty_awarded'] for s in elig)} |",
+            "", "A penalty is a new set piece, so the corner sequence ends at the foul and the penalty kick "
+            "is not counted as a shot from the corner. Penalties are flagged in `penalty_awarded`."]
+    out += ["", "## First contact (first recorded aerial duel)", "",
+            "| Winner | n | Shots | Rate | 95% CI |", "|---|---:|---:|---:|---|"]
+    for side in ["attack", "defence", "unknown"]:
         g = [s for s in elig if s["first_contact"] == side]
         out.append(rate_row(side, sum(s["shot"] for s in g), len(g)))
-    out += ["", f"Penalties awarded inside the sequence: {sum(s['penalty_awarded'] for s in elig)} "
-            "(labelled `shot = 0`; the penalty is a new set piece).", "",
+    out += ["", "StatsBomb does not record the literal first touch. `first_contact` is the winner of the first "
+            "recorded aerial duel, `unknown` otherwise. It happens after the kick, so it is descriptive only "
+            "and never a model input.", "",
             "## Technique coding by data version", "", "| Data version | Raw technique | Coded as | n |",
             "|---|---|---|---:|"]
     combos = Counter((by_id[s["corner_id"]]["data_version"], by_id[s["corner_id"]]["technique_raw"] or "(missing)",
@@ -418,12 +470,13 @@ def sensitivity_and_leakage(corners, sequences):
         for val in (1, 0):
             g = [s for s in elig if by_id[s["corner_id"]][key] == val]
             out.append(rate_row(f"{label} = {val}", sum(s["shot"] for s in g), len(g)))
-    out += ["", "`first_contact` is also an after-the-kick field (attacking first contact almost always "
-            "means a completed delivery). It is reported descriptively and is not a model input."]
     sa = sum(by_id[s["corner_id"]]["led_to_shot_assist"] for s in elig)
     out += ["", f"{sa / n:.1%} of corner passes carry a shot/goal-assist flag, which encodes the label. "
             "`pass.outcome`, `pass.recipient`, `shot_assist`, `goal_assist` and `assisted_shot_id` record what "
-            "happened after the kick and are excluded from every model."]
+            "happened after the kick and are excluded from every model.", "",
+            "`pass_length`, `pass_angle_m`, `end_x`, `end_y_m` and `target_zone` come from `end_location`, where "
+            "the pass ended. For a cleared or intercepted corner that is where the defender reached the ball, so "
+            "models are fitted with and without these features."]
     return out
 
 
@@ -440,7 +493,14 @@ def write_validation_report(match_files, corners, sequences, audit):
         ("Every corner has a corner row in the event audit file",
          sum(1 for a in audit if a["event_number"] == 0) == len(corners)),
         ("No sequence exceeds 15 s", all(float(s["elapsed_seconds"]) <= MAX_SECONDS for s in sequences)),
-        ("No sequence exceeds 10 actions", all(s["sequence_action_count"] <= MAX_ACTIONS for s in sequences)),
+        ("No sequence ends on an action cap (primary rule has none)",
+         all(s["terminal_reason"] != "action_cutoff" for s in sequences)),
+        ("Shot label agrees with the stored shot count", all(s["shot"] == int(s["shot_count"] > 0) for s in sequences)),
+        ("Every goal sequence also has shot = 1 or an own goal",
+         all(s["shot"] or s["own_goal"] for s in sequences if s["goal"])),
+        ("Stored event IDs match the sequence event count",
+         all(len(s["sequence_event_ids"].split(";")) == s["sequence_event_count"]
+             if s["sequence_event_ids"] else s["sequence_event_count"] == 0 for s in sequences)),
         ("Every corner has a label", all(s["outcome"] for s in sequences)),
     ]
     lines = ["# Phase 1 validation report", "",

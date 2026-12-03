@@ -1,0 +1,101 @@
+corner_id,found,sampling_category,original_error,reviewer_terminal_event,extractor_terminal_event,reviewer_event_count,extractor_event_count,reviewer_shot_15s,extractor_shot,terminal_ok,count_ok,shot_ok,window_ok,goal_ok,contact_ok,all_ok
+World Cup 2022_3857284_770b7019-2017-4d80-a99f-55a0edcd7735,1,shot_outcome,stopped_too_early_after_first_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,4,4,1,1,1,1,1,1,1,1,1
+World Cup 2022_3857279_eef85829-c8ee-44c4-bb98-7c7e783c3547,1,clearance_then_shot,stopped_too_early_after_first_shot,75462b99-0d06-4235-ae37-7afc6c6d059a,75462b99-0d06-4235-ae37-7afc6c6d059a,11,11,1,1,1,1,1,1,1,1,1
+Euro 2020_3788741_d794feb5-2f42-42ce-adde-494a6d1e80d9,1,foul_or_restart,correct,02be6456-1b52-4284-876f-56bf51c99999,02be6456-1b52-4284-876f-56bf51c99999,2,2,0,0,1,1,1,1,1,1,1
+Euro 2020_3795108_894639e2-5ff6-4a8b-9641-573bf8703478,1,missing_technique,stopped_too_early_event_count_cutoff,not_applicable_15s_time_cap,not_applicable_15s_time_cap,12,12,0,0,1,1,1,1,1,1,1
+Euro 2020_3794689_87b0f137-d278-4035-8fd2-cddd1bd29233,1,missing_technique,missed_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,17,17,1,1,1,1,1,1,1,1,1
+World Cup 2022_3857288_879142d9-d01d-41ef-b7d4-72b5bfcee38b,1,ground_pass,stopped_too_early_event_count_cutoff,not_applicable_15s_time_cap,not_applicable_15s_time_cap,15,15,0,0,1,1,1,1,1,1,1
+Euro 2020_3794688_df219f01-b9df-42b4-9a85-7262d57ac90f,1,old_cutoff,missed_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,15,15,1,1,1,1,1,1,1,1,1
+World Cup 2022_3857255_7c51e8b2-852a-43b5-8c2f-d6949e3367f6,1,shot_outcome,stopped_too_early_after_first_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,10,10,1,1,1,1,1,1,1,1,1
+World Cup 2022_3857282_bf796a39-67f1-42ef-bd0b-9a80bc890574,1,old_cutoff,stopped_too_early_event_count_cutoff,not_applicable_15s_time_cap,not_applicable_15s_time_cap,12,12,0,0,1,1,1,1,1,1,1
+World Cup 2022_3857265_84cff41b-bb2e-4f76-a39e-fe020b19fc87,1,old_cutoff,stopped_too_early_event_count_cutoff,not_applicable_15s_time_cap,not_applicable_15s_time_cap,11,11,0,0,1,1,1,1,1,1,1
+World Cup 2022_3857282_63ece371-0be6-4733-9ab7-b96105807d82,1,old_cutoff,continued_too_long_past_15s_cap,not_applicable_15s_time_cap,not_applicable_15s_time_cap,9,9,0,0,1,1,1,1,1,1,1
+World Cup 2022_3857264_691b08ec-9914-4370-ac58-18a39581ed3b,1,ground_pass,stopped_too_early_event_count_cutoff,not_applicable_15s_time_cap,not_applicable_15s_time_cap,16,16,0,0,1,1,1,1,1,1,1
+World Cup 2022_3857301_66397e43-7528-4cba-8177-4fe4cc37e9a7,1,foul_or_restart,correct,d2a82249-f432-4fe8-9611-492899591a11,d2a82249-f432-4fe8-9611-492899591a11,6,6,0,0,1,1,1,1,1,1,1
+Euro 2020_3788757_ac0c816c-6627-4450-97ca-53e46abeadff,1,ground_pass,stopped_too_early_event_count_cutoff,not_applicable_15s_time_cap,not_applicable_15s_time_cap,12,12,0,0,1,1,1,1,1,1,1
+Euro 2020_3788748_06d5681d-705d-44e7-a222-e590f870b6b8,1,outcome_stratified,stopped_too_early_event_count_cutoff,not_applicable_15s_time_cap,not_applicable_15s_time_cap,11,11,0,0,1,1,1,1,1,1,1
+World Cup 2022_3857276_ee6a0215-7900-4500-b528-c0a5aa1b90e3,1,old_cutoff,stopped_too_early_event_count_cutoff,not_applicable_15s_time_cap,not_applicable_15s_time_cap,13,13,0,0,1,1,1,1,1,1,1
+Euro 2020_3788744_bb766b47-bea6-4bb9-ad16-bac44c695655,1,shot_outcome,stopped_too_early_after_first_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,7,7,1,1,1,1,1,1,1,1,1
+Euro 2020_3795108_a5c9d984-ba22-4631-b0a6-10c58d6048d8,1,shot_outcome,stopped_too_early_after_first_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,3,3,1,1,1,1,1,1,1,1,1
+Euro 2020_3795187_390a56a9-c922-4da2-8eb6-e337d4a03225,1,old_cutoff,stopped_too_early_event_count_cutoff,not_applicable_15s_time_cap,not_applicable_15s_time_cap,18,18,0,0,1,1,1,1,1,1,1
+World Cup 2022_3869118_d7c14ee7-fd4e-4cce-85c9-2d80a17f9d09,1,ground_pass,correct,20934330-46c4-4565-99df-48c0e6c96656,20934330-46c4-4565-99df-48c0e6c96656,3,3,0,0,1,1,1,1,1,1,1
+Euro 2020_3788776_bb0cfe19-3746-4d00-9a22-217b1d0165fb,1,clearance_then_shot,stopped_too_early_after_first_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,5,5,1,1,1,1,1,1,1,1,1
+Euro 2020_3788765_644de03a-51eb-4a6c-952a-01bf9fbb7228,1,shot_outcome,stopped_too_early_after_first_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,15,15,1,1,1,1,1,1,1,1,1
+World Cup 2022_3869152_31061ce9-b1d5-451a-b8b1-e0513744210b,1,ground_pass,continued_too_long_past_15s_cap,not_applicable_15s_time_cap,not_applicable_15s_time_cap,8,8,0,0,1,1,1,1,1,1,1
+Euro 2020_3794686_caf49964-3b36-4ea4-ae0b-ebefa7dbcf6a,1,missing_technique,stopped_too_early_event_count_cutoff,not_applicable_15s_time_cap,not_applicable_15s_time_cap,20,20,0,0,1,1,1,1,1,1,1
+World Cup 2022_3857271_01962daf-4deb-45e3-8254-d6a7a0eddfb8,1,foul_or_restart,correct,002e07a3-e7aa-4c4f-ab03-1a249aa2826a,002e07a3-e7aa-4c4f-ab03-1a249aa2826a,4,4,0,0,1,1,1,1,1,1,1
+World Cup 2022_3857299_c9f50e89-4fb4-4108-830d-c74c868ff65f,1,old_cutoff,stopped_too_early_event_count_cutoff,not_applicable_15s_time_cap,not_applicable_15s_time_cap,12,12,0,0,1,1,1,1,1,1,1
+World Cup 2022_3869219_4ec1923e-b623-4d2b-bfbd-3762cf15e255,1,missing_technique,stopped_too_early_event_count_cutoff,8884d6b3-ea89-47c4-b8b6-63f6fb5b4230,8884d6b3-ea89-47c4-b8b6-63f6fb5b4230,15,15,0,0,1,1,1,1,1,1,1
+World Cup 2022_3857278_93bccbec-b019-4122-bf71-7c621403bf85,1,outcome_stratified,continued_too_long_past_15s_cap,not_applicable_15s_time_cap,not_applicable_15s_time_cap,1,1,0,0,1,1,1,1,1,1,1
+Euro 2020_3788744_2e238224-470e-4073-8405-cef57dc87542,1,old_cutoff,stopped_too_early_event_count_cutoff,not_applicable_15s_time_cap,not_applicable_15s_time_cap,11,11,0,0,1,1,1,1,1,1,1
+World Cup 2022_3857280_9e3a0492-198b-4122-8e25-cd20fd0590c6,1,foul_or_restart,correct,a9104bf3-19c0-48e6-9ce8-d495003820d3,a9104bf3-19c0-48e6-9ce8-d495003820d3,2,2,0,0,1,1,1,1,1,1,1
+World Cup 2022_3857260_5474458b-62b4-460c-90bd-a46e59fd6676,1,old_cutoff,continued_too_long_past_15s_cap,not_applicable_15s_time_cap,not_applicable_15s_time_cap,9,9,0,0,1,1,1,1,1,1,1
+Euro 2020_3788774_f4213380-16af-4bb2-a9e0-5c38cca8de86,1,missing_technique,correct,80706056-fdf2-4fdb-8889-b4cc411a89cd,80706056-fdf2-4fdb-8889-b4cc411a89cd,6,6,0,0,1,1,1,1,1,1,1
+Euro 2020_3788766_76c16a47-b1c4-4059-b9a5-394b1e70f705,1,shot_outcome,stopped_too_early_after_first_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,8,8,1,1,1,1,1,1,1,1,1
+Euro 2020_3788764_d842a070-34b3-47f0-a7b2-ebcd715f3e69,1,ground_pass,correct,1037b0f4-9a09-4ff6-94c5-b929f9c32072,1037b0f4-9a09-4ff6-94c5-b929f9c32072,8,8,0,0,1,1,1,1,1,1,1
+World Cup 2022_3857284_1d72bdc6-a4e2-4fed-83c6-f23ae142a5eb,1,outcome_stratified,stopped_too_early_after_first_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,4,4,1,1,1,1,1,1,1,1,1
+World Cup 2022_3869254_9ac1505e-50a3-4959-94b3-d16adb330772,1,old_cutoff,correct,not_applicable_15s_time_cap,not_applicable_15s_time_cap,10,10,0,0,1,1,1,1,1,1,1
+Euro 2020_3788776_b55907a4-7716-4843-b632-8bb59b063b86,1,foul_or_restart,correct,6c1bc8dc-a6f9-4825-8b76-6194be69babf,6c1bc8dc-a6f9-4825-8b76-6194be69babf,3,3,0,0,1,1,1,1,1,1,1
+Euro 2020_3795187_2e7d7f93-8835-4d88-83cc-bcac4a5271b7,1,foul_or_restart,correct,f15895a9-8747-4563-9bb2-59c4ec2c1397,f15895a9-8747-4563-9bb2-59c4ec2c1397,1,1,0,0,1,1,1,1,1,1,1
+Euro 2020_3788776_d8948d05-ef09-4028-a411-2db541f3c740,1,ground_pass,missed_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,17,17,1,1,1,1,1,1,1,1,1
+World Cup 2022_3857292_a587685e-3934-4095-8f98-4f5f7695b412,1,old_cutoff,correct,not_applicable_15s_time_cap,not_applicable_15s_time_cap,10,10,0,0,1,1,1,1,1,1,1
+World Cup 2022_3857275_11f3c4b2-359f-4281-9250-17c062668493,1,missing_technique,stopped_too_early_event_count_cutoff,not_applicable_15s_time_cap,not_applicable_15s_time_cap,11,11,0,0,1,1,1,1,1,1,1
+Euro 2020_3795107_036ac3be-ad55-4c69-aa78-7717626cf608,1,ground_pass,stopped_too_early_event_count_cutoff,not_applicable_15s_time_cap,not_applicable_15s_time_cap,25,25,0,0,1,1,1,1,1,1,1
+World Cup 2022_3869486_0d32bcea-0e7c-433a-99b1-af98bec2aabc,1,old_cutoff,correct,not_applicable_15s_time_cap,not_applicable_15s_time_cap,10,10,0,0,1,1,1,1,1,1,1
+World Cup 2022_3857256_7e540ecb-50dd-4c63-91da-039187890aad,1,outcome_stratified,stopped_too_early_after_first_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,3,3,1,1,1,1,1,1,1,1,1
+World Cup 2022_3857290_fb2d4942-9513-4e3e-9588-576e25c6dc9a,1,ground_pass,continued_too_long_past_15s_cap,not_applicable_15s_time_cap,not_applicable_15s_time_cap,4,4,0,0,1,1,1,1,1,1,1
+Euro 2020_3788746_7545d8df-3938-4662-b1e0-cf45bb49b338,1,old_cutoff,continued_too_long_past_15s_cap,not_applicable_15s_time_cap,not_applicable_15s_time_cap,9,9,0,0,1,1,1,1,1,1,1
+World Cup 2022_3857269_3404cae0-0c29-489b-abce-4d5071f29d61,1,shot_outcome,stopped_too_early_after_first_shot,c7dec202-f9c0-41fe-b8a3-7b7bfd195c6a,c7dec202-f9c0-41fe-b8a3-7b7bfd195c6a,4,4,1,1,1,1,1,1,1,1,1
+Euro 2020_3795221_ea3c0a40-71a8-4c72-8adf-9dd9ab9427cc,1,ground_pass,stopped_too_early_after_first_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,10,10,1,1,1,1,1,1,1,1,1
+Euro 2020_3788742_f39e2e88-2933-4dd6-b4ee-258013330e48,1,clearance_then_shot,stopped_too_early_after_first_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,11,11,1,1,1,1,1,1,1,1,1
+World Cup 2022_3857297_078d0511-88b9-4888-a911-c34609023c3a,1,old_cutoff,correct,not_applicable_15s_time_cap,not_applicable_15s_time_cap,10,10,0,0,1,1,1,1,1,1,1
+World Cup 2022_3857257_a1b3e765-711a-4d06-9532-07cf6058e72c,1,old_cutoff,stopped_too_early_event_count_cutoff,not_applicable_15s_time_cap,not_applicable_15s_time_cap,12,12,0,0,1,1,1,1,1,1,1
+Euro 2020_3788744_9d81f503-2896-428b-aa3a-e786de115b2a,1,old_cutoff,correct,not_applicable_15s_time_cap,not_applicable_15s_time_cap,10,10,0,0,1,1,1,1,1,1,1
+World Cup 2022_3869151_b4dc507e-e0a4-4fe2-8409-46a40d90f8fa,1,old_cutoff,stopped_too_early_event_count_cutoff,not_applicable_15s_time_cap,not_applicable_15s_time_cap,13,13,0,0,1,1,1,1,1,1,1
+World Cup 2022_3857270_e19a1f9a-9359-4ed3-97ba-9c41257f726e,1,ground_pass,correct,01f3e652-8b9e-4c38-82f9-39142b808558,01f3e652-8b9e-4c38-82f9-39142b808558,4,4,0,0,1,1,1,1,1,1,1
+Euro 2020_3788751_612abe29-bfca-4c84-baaa-fc490a357d64,1,old_cutoff,continued_too_long_past_15s_cap,not_applicable_15s_time_cap,not_applicable_15s_time_cap,9,9,0,0,1,1,1,1,1,1,1
+World Cup 2022_3857268_c747f510-26df-455c-bafa-95a698e272bd,1,shot_outcome,stopped_too_early_after_first_shot,13fabaf9-2946-44a8-bf66-cb64bb381e34,13fabaf9-2946-44a8-bf66-cb64bb381e34,8,8,1,1,1,1,1,1,1,1,1
+Euro 2020_3788775_7fc5df74-d701-4400-af73-93a557d2a19b,1,old_cutoff,correct,not_applicable_15s_time_cap,not_applicable_15s_time_cap,10,10,0,0,1,1,1,1,1,1,1
+World Cup 2022_3857269_1198b1e5-8223-4723-bad6-940913ce6d45,1,clearance_then_shot,stopped_too_early_after_first_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,17,17,1,1,1,1,1,1,1,1,1
+World Cup 2022_3857281_d438e4c1-8eb7-4984-9fa3-9eac0d973b79,1,ground_pass,stopped_too_early_event_count_cutoff,not_applicable_15s_time_cap,not_applicable_15s_time_cap,14,14,0,0,1,1,1,1,1,1,1
+World Cup 2022_3857276_d89366d1-154f-45f6-89c2-6e4bd007fdbb,1,shot_outcome,stopped_too_early_after_first_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,6,6,1,1,1,1,1,1,1,1,1
+Euro 2020_3795107_425a5e54-36be-44f8-9dcb-1213a8ce6738,1,clearance_then_shot,stopped_too_early_after_first_shot,bf396991-cc64-4991-8657-e8a1e1fd91ba,bf396991-cc64-4991-8657-e8a1e1fd91ba,8,8,1,1,1,1,1,1,1,1,1
+World Cup 2022_3857300_b19969ca-97c1-45e0-8718-2587884245bd,1,outcome_stratified,correct,8c88479e-7109-4bb5-a9e5-f7eb580c89cf,8c88479e-7109-4bb5-a9e5-f7eb580c89cf,9,9,0,0,1,1,1,1,1,1,1
+Euro 2020_3788761_83960cfd-3c06-489d-a2b4-5cc6bed69f8f,1,clearance_then_shot,stopped_too_early_after_first_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,6,6,1,1,1,1,1,1,1,1,1
+World Cup 2022_3857298_4f0d51f4-5dae-4963-a3b4-81e347a8b55c,1,missing_technique,stopped_too_early_after_first_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,6,6,1,1,1,1,1,1,1,1,1
+World Cup 2022_3857254_520755b6-bb38-4271-932d-826ea2a910f6,1,clearance_then_shot,missed_shot,2198b945-1145-4fed-9f40-15182ba58a22,2198b945-1145-4fed-9f40-15182ba58a22,18,18,1,1,1,1,1,1,1,1,1
+World Cup 2022_3857254_89c41538-c281-4aa2-b63c-ed835917cff5,1,foul_or_restart,correct,3e92a8f6-f567-478f-b6ee-bf0a5c9270a2,3e92a8f6-f567-478f-b6ee-bf0a5c9270a2,1,1,0,0,1,1,1,1,1,1,1
+World Cup 2022_3869254_38acf27c-74fc-4a78-9969-6e42be89811f,1,missing_technique,stopped_too_early_event_count_cutoff,aff6a508-0ef3-4356-9aae-17176d7c462c,aff6a508-0ef3-4356-9aae-17176d7c462c,14,14,0,0,1,1,1,1,1,1,1
+Euro 2020_3788755_fadc0426-f542-4894-b573-fb513c96e612,1,foul_or_restart,correct,3d8bebf2-a911-4bf9-bc2e-b2e222fe952e,3d8bebf2-a911-4bf9-bc2e-b2e222fe952e,2,2,0,0,1,1,1,1,1,1,1
+World Cup 2022_3857258_ce7608d7-d0b6-43a6-9665-b6cb74ac7aed,1,clearance_then_shot,stopped_too_early_after_first_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,11,11,1,1,1,1,1,1,1,1,1
+Euro 2020_3788761_565b1b64-0bcc-4406-8f7c-221475deee4a,1,outcome_stratified,continued_too_long_past_15s_cap,not_applicable_15s_time_cap,not_applicable_15s_time_cap,2,2,0,0,1,1,1,1,1,1,1
+Euro 2020_3788754_9ace18e3-495b-4f32-ab42-fed1bb40d6d3,1,shot_outcome,stopped_too_early_after_first_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,4,4,1,1,1,1,1,1,1,1,1
+Euro 2020_3788770_fe8f649d-0cd4-441d-b658-d462a2e412ec,1,missing_technique,correct,d413a727-531d-414d-92e6-9d28f07e3d66,d413a727-531d-414d-92e6-9d28f07e3d66,9,9,0,0,1,1,1,1,1,1,1
+Euro 2020_3788763_48342c9f-46f8-44ce-92d6-6b4bab5ae167,1,clearance_then_shot,stopped_too_early_after_first_shot,19410c72-ebaf-496a-b374-2f6059f2a40f,19410c72-ebaf-496a-b374-2f6059f2a40f,14,14,1,1,1,1,1,1,1,1,1
+Euro 2020_3788755_1bbd3cf1-3905-4b97-a75d-e7f56f587121,1,missing_technique,missed_goal,not_applicable_15s_time_cap,not_applicable_15s_time_cap,12,12,1,1,1,1,1,1,1,1,1
+Euro 2020_3788761_8398eba0-c22d-4522-8ec9-16d49c40b5bc,1,outcome_stratified,correct,cfb24801-a263-473a-ab07-693dfc85da6a,cfb24801-a263-473a-ab07-693dfc85da6a,7,7,0,0,1,1,1,1,1,1,1
+World Cup 2022_3869117_27bad6aa-4bef-445c-ac38-b320f7be50fd,1,clearance_then_shot,stopped_too_early_after_first_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,7,7,1,1,1,1,1,1,1,1,1
+World Cup 2022_3857269_6d787c5f-c6e5-4a97-a3ad-aaef41273863,1,shot_outcome,stopped_too_early_after_first_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,12,12,1,1,1,1,1,1,1,1,1
+Euro 2020_3788774_546577e6-91b0-4913-b6ad-c3ef400ff98c,1,ground_pass,continued_too_long_past_15s_cap,not_applicable_15s_time_cap,not_applicable_15s_time_cap,4,4,0,0,1,1,1,1,1,1,1
+World Cup 2022_3857274_8ea4cd7e-3075-41ea-b00d-e68d6fe9e37b,1,outcome_stratified,missed_shot,e37904ce-abae-4e3c-8d20-5c8e8d05ed17,e37904ce-abae-4e3c-8d20-5c8e8d05ed17,10,10,1,1,1,1,1,1,1,1,1
+World Cup 2022_3857275_52b7424a-e2d1-4a1b-b1f8-8cc25eeae2a9,1,clearance_then_shot,missed_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,11,11,1,1,1,1,1,1,1,1,1
+World Cup 2022_3869552_26147cb2-9dae-4ae3-b034-f6b2c5a93319,1,clearance_then_shot,missed_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,12,12,1,1,1,1,1,1,1,1,1
+Euro 2020_3788758_4b596466-c3c4-4044-8d6f-22c0c7628526,1,shot_outcome,stopped_too_early_after_first_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,5,5,1,1,1,1,1,1,1,1,1
+Euro 2020_3794687_935fad68-c765-4dcb-a952-179b0e63a895,1,ground_pass,stopped_too_early_after_first_shot,135833e2-c3d9-4784-818d-883e6e55a55d,135833e2-c3d9-4784-818d-883e6e55a55d,17,17,1,1,1,1,1,1,1,1,1
+Euro 2020_3794686_28c7d7e2-d58f-4d26-b0ac-cef7a7044b9c,1,ground_pass,continued_too_long_past_15s_cap,not_applicable_15s_time_cap,not_applicable_15s_time_cap,7,7,0,0,1,1,1,1,1,1,1
+Euro 2020_3795109_de6a03f7-2a03-410a-a0ef-bad0ec4c4a37,1,old_cutoff,stopped_too_early_event_count_cutoff,not_applicable_15s_time_cap,not_applicable_15s_time_cap,12,12,0,0,1,1,1,1,1,1,1
+Euro 2020_3788741_850a75e6-1f54-4bc2-9055-36cfb63a475e,1,clearance_then_shot,stopped_too_early_after_first_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,20,20,1,1,1,1,1,1,1,1,1
+World Cup 2022_3857300_711fd2d5-f16f-4e0d-b281-fe8d03ad90fc,1,old_cutoff,missed_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,20,20,1,1,1,1,1,1,1,1,1
+World Cup 2022_3857281_27e30e45-ea58-4d2e-878c-e8efb6bc1450,1,old_cutoff,correct,not_applicable_15s_time_cap,not_applicable_15s_time_cap,10,10,0,0,1,1,1,1,1,1,1
+Euro 2020_3788744_30ce4b82-1b1a-4a82-ab6a-c57d56396449,1,old_cutoff,correct,not_applicable_15s_time_cap,not_applicable_15s_time_cap,10,10,0,0,1,1,1,1,1,1,1
+World Cup 2022_3869219_bb8d4566-8698-4794-810b-c0b3cc985646,1,shot_outcome,stopped_too_early_after_first_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,6,6,1,1,1,1,1,1,1,1,1
+World Cup 2022_3857278_3a0a2208-1edb-40a3-af14-c9c0744f396c,1,outcome_stratified,stopped_too_early_event_count_cutoff,not_applicable_15s_time_cap,not_applicable_15s_time_cap,13,13,0,0,1,1,1,1,1,1,1
+Euro 2020_3795108_0626acf2-bf72-471d-ab14-5677de9e775b,1,foul_or_restart,correct,a7b41782-17ae-43f5-8fae-884bc39ab89c,a7b41782-17ae-43f5-8fae-884bc39ab89c,1,1,0,0,1,1,1,1,1,1,1
+World Cup 2022_3857265_22d506aa-fa2e-44b6-9e52-aa93d0e81679,1,shot_outcome,stopped_too_early_after_first_shot,b6d7bdf5-df12-4ea1-b878-2e1e81083978,b6d7bdf5-df12-4ea1-b878-2e1e81083978,16,16,1,1,1,1,1,1,1,1,1
+Euro 2020_3788750_4605b999-91c8-4d56-a5f9-0e938f17b314,1,shot_outcome,missed_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,10,10,1,1,1,1,1,1,1,1,1
+World Cup 2022_3857292_6356fa9f-cdd4-48db-bef7-08b67eaf45d6,1,old_cutoff,stopped_too_early_event_count_cutoff,not_applicable_15s_time_cap,not_applicable_15s_time_cap,14,14,0,0,1,1,1,1,1,1,1
+Euro 2020_3788769_185f42a4-4cfb-4d1d-a1c0-35c2c26145d9,1,clearance_then_shot,stopped_too_early_after_first_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,12,12,1,1,1,1,1,1,1,1,1
+World Cup 2022_3857289_c9fd2c40-0f6c-4902-bf3c-9def1659f492,1,foul_or_restart,correct,77806627-f199-41a3-ae6d-98f2eb81ce27,77806627-f199-41a3-ae6d-98f2eb81ce27,7,7,0,0,1,1,1,1,1,1,1
+Euro 2020_3788772_5d07b1fa-1dec-4040-a3d7-b92b9c46ffd1,1,old_cutoff,stopped_too_early_event_count_cutoff,7f42d0cf-d5a8-4bd7-8b9f-599ddda07b08,7f42d0cf-d5a8-4bd7-8b9f-599ddda07b08,12,12,0,0,1,1,1,1,1,1,1
+World Cup 2022_3857299_8c7650b1-bed5-490a-834b-062ac9fc7589,1,outcome_stratified,missed_shot,not_applicable_15s_time_cap,not_applicable_15s_time_cap,16,16,1,1,1,1,1,1,1,1,1
+World Cup 2022_3857262_9a59dba9-58e6-4189-9a63-80b1617e2bd6,1,clearance_then_shot,stopped_too_early_after_first_shot,ba77ab8f-5912-45d5-a265-c99a30ed9510,ba77ab8f-5912-45d5-a265-c99a30ed9510,4,4,1,1,1,1,1,1,1,1,1

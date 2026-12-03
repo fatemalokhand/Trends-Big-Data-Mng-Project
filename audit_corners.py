@@ -1,335 +1,217 @@
-"""Audit a reproducible sample of corner sequences against the raw StatsBomb events.
+"""Phase 1 sequence audit for P6-a.
 
-For each sampled corner this script re-reads the original match JSON and checks,
-using logic written independently of extract_corners.py:
+Part A checks the extractor against the team's manual audit
+(`manual_audit_sample_completed.csv`, 100 corners reviewed against the raw
+StatsBomb JSON). The reviewer's answers are the reference, so this is not the
+extractor checking itself. For every sampled corner it compares:
 
-  1. corner_found        the event ID exists in the raw file and is a corner pass
-  2. membership_ok       the extracted event IDs equal the raw events between the
-                         corner and the stopping point
-  3. order_ok            extracted events are in raw `index` order, no gaps
-  4. terminal_ok         the recorded terminal event / reason is what the raw data show
-  5. outcome_ok          the outcome label and the binary `shot` label are correct
-  6. cutoff_ok           elapsed time <= 15 s and on-ball actions <= 10, and when a
-                         cutoff fired, the next raw event really is past the limit
-  7. no_missed_shot      no attacking-team shot occurs in the same possession within
-                         15 s after the stopping point (flags labels the cutoff hides)
+  terminal_ok    terminal event ID (or "time cap, no event") matches the reviewer
+  count_ok       number of events after the corner matches the reviewer
+  shot_ok        shot within the primary 15 s sequence matches
+  window_ok      shot within the 10 / 20 / 60 s windows matches
+  goal_ok        goal within the sequence matches
+  contact_ok     first aerial-contest winner matches
+
+It also reports how many of the 100 ORIGINAL extractions were wrong, by error
+category, as recorded by the reviewer.
+
+Part B builds the hard-case addendum the professor asked for that the manual
+sample does not cover: corners that win another corner, penalties and own
+goals, plus short corners, second-phase shots after a clearance, fouls and
+multi-shot sequences from outside the sample. These rows need a human review.
 
 Outputs:
-  outputs/audit_sample.csv   the sampled corner IDs (fixed seed)
-  outputs/audit_results.csv  one row per audited corner with every check
-  outputs/audit_sheet.md     human-readable event listing for manual sign-off
-  outputs/audit_report.md    summary with 95% confidence intervals
+  outputs/audit_results.csv     Part A, one row per audited corner
+  outputs/audit_addendum.csv    Part B, hard cases with blank reviewer columns
+  outputs/audit_sheet.md        event listings for the Part B review
+  outputs/audit_report.md       summary
 
-Run:  python audit_corners.py [--sample-size 100]
+Run after extract_corners.py:  python audit_corners.py
 """
 
-import argparse
 import csv
 import json
 import math
 import random
-from collections import Counter, defaultdict
+from collections import Counter
 from pathlib import Path
 
 BASE_DIR = Path(__file__).resolve().parent
 OUT = BASE_DIR / "outputs"
+MANUAL = BASE_DIR / "manual_audit_sample_completed.csv"
 FOLDERS = {"World Cup 2022": BASE_DIR / "data" / "world_cup_2022" / "events",
            "Euro 2020": BASE_DIR / "data" / "euro_2020" / "events"}
 SEED = 42
-LIMIT_S, LIMIT_A = 15.0, 10
-BOOKKEEPING = {"Ball Receipt*", "Pressure", "Substitution", "Tactical Shift", "Injury Stoppage",
-               "Player Off", "Player On", "Bad Behaviour", "Starting XI", "Half Start"}
-RESTARTS = {"Goal Kick", "Throw-in", "Free Kick", "Corner", "Kick Off"}
+PER_CATEGORY = 5   # extra corners per hard-case category drawn from outside the manual sample
+CONTACT = {"attack": "attacking_team", "defence": "defending_team", "unknown": "unknown"}
+NO_TERMINAL = "not_applicable_15s_time_cap"
 
 
-def nm(d, *path):
-    for k in path:
-        d = d.get(k, {}) if isinstance(d, dict) else {}
-    return d.get("name", "") if isinstance(d, dict) else ""
-
-
-def secs(ts):
-    h, m, s = ts.split(":")
-    return int(h) * 3600 + int(m) * 60 + float(s)
+def read(path):
+    return list(csv.DictReader(open(path, encoding="utf-8")))
 
 
 def wilson(k, n, z=1.96):
     if n == 0:
-        return (0.0, 0.0)
+        return 0.0, 0.0
     p = k / n
     d = 1 + z * z / n
     c = (p + z * z / (2 * n)) / d
     h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
-    return (max(0, c - h), min(1, c + h))
+    return max(0.0, c - h), min(1.0, c + h)
 
 
-def expected(raw, ci):
-    """Independent re-derivation of the stopping point. Returns dict."""
-    c = raw[ci]
-    team, poss, per, t0 = nm(c, "team"), c["possession"], c["period"], secs(c["timestamp"])
-    ids, actions, j = [], 0, ci + 1
-    while j < len(raw):
-        e = raw[j]
-        k, et = nm(e, "type"), nm(e, "team")
-        ptype = nm(e, "pass", "type")
-        if e["period"] != per or k == "Half End":
-            return dict(ids=ids, reason="period_end", term=None, label="no_shot", stop=j)
-        if k == "Pass" and ptype in RESTARTS:
-            return dict(ids=ids, reason="restart", term=e, label="restart", stop=j)
-        if secs(e["timestamp"]) - t0 > LIMIT_S:
-            return dict(ids=ids, reason="time_cutoff", term=None, label="no_shot", stop=j)
-        ids.append(e["id"])
-        if k not in BOOKKEEPING:
-            actions += 1
-        label = None
-        if k == "Shot":
-            label = ("goal" if nm(e, "shot", "outcome") == "Goal" else "shot_no_goal") if et == team \
-                else "possession_loss"
-        elif k == "Own Goal For":
-            label = "own_goal" if et == team else "possession_loss"
-        elif k == "Own Goal Against":
-            label = "own_goal" if et != team else "possession_loss"
-        elif k == "Foul Committed":
-            label = "foul_by_attack" if et == team else "foul_by_defence"
-        elif k == "Offside" or nm(e, "pass", "outcome") == "Pass Offside":
-            label = "offside"
-        elif k == "Referee Ball-Drop":
-            label = "restart"
-        elif e["possession"] != poss:
-            label = "possession_loss"
-        if label:
-            return dict(ids=ids, reason=k, term=e, label=label, stop=j + 1)
-        if actions >= LIMIT_A:
-            return dict(ids=ids, reason="action_cutoff", term=None, label="no_shot", stop=j + 1)
-        j += 1
-    return dict(ids=ids, reason="end_of_file", term=None, label="no_shot", stop=j)
+def yes(v):
+    return v.strip().lower() == "yes"
 
 
-def missed_shot(raw, ci, stop):
-    """Attacking shot in the same possession within 15 s *after* the stopping point."""
-    c = raw[ci]
-    t_stop = secs(raw[stop - 1]["timestamp"]) if stop - 1 > ci else secs(c["timestamp"])
-    for e in raw[stop:]:
-        if e["period"] != c["period"] or e["possession"] != c["possession"]:
-            return ""
-        if secs(e["timestamp"]) - t_stop > LIMIT_S:
-            return ""
-        if nm(e, "type") == "Shot" and nm(e, "team") == nm(c, "team"):
-            return e["id"]
-    return ""
+def part_a(seqs):
+    manual = read(MANUAL)
+    rows = []
+    for m in manual:
+        s = seqs.get(m["corner_id"])
+        if s is None:
+            rows.append({"corner_id": m["corner_id"], "found": 0})
+            continue
+        term = s["terminal_event_id"] or NO_TERMINAL
+        checks = {
+            "terminal_ok": term == m["manual_terminal_event_id"],
+            "count_ok": int(s["sequence_event_count"]) == int(m["manual_sequence_event_count"]),
+            "shot_ok": int(s["shot"]) == yes(m["shot_within_15s"]),
+            "window_ok": all(int(s[f"shot_{w}s"]) == yes(m[f"shot_within_{w}s"]) for w in (10, 20, 60)),
+            "goal_ok": int(s["goal"]) == yes(m["goal_within_sequence"]),
+            "contact_ok": CONTACT[s["first_contact"]] == m["first_contact_winner"],
+        }
+        rows.append({"corner_id": m["corner_id"], "found": 1,
+                     "sampling_category": m["audit_sampling_category"],
+                     "original_error": m["error_category"],
+                     "reviewer_terminal_event": m["manual_terminal_event_id"],
+                     "extractor_terminal_event": term,
+                     "reviewer_event_count": m["manual_sequence_event_count"],
+                     "extractor_event_count": s["sequence_event_count"],
+                     "reviewer_shot_15s": int(yes(m["shot_within_15s"])),
+                     "extractor_shot": s["shot"],
+                     **{k: int(v) for k, v in checks.items()},
+                     "all_ok": int(all(checks.values()))})
+    return manual, rows
 
 
-TARGETED_QUOTAS = [  # case type, how many to sample (all if fewer exist)
-    ("direct_corner_shot", 2),
-    ("short_corner", 15),
-    ("second_phase_shot", 15),
-    ("wins_another_corner", 12),
-    ("penalty_awarded", 5),
-    ("foul_or_penalty", 10),
-]
-
-
-def case_types(seq, corner, events):
-    """All hard-case labels that apply to one corner."""
-    types = []
-    if seq["eligible"] == "0":
-        types.append("direct_corner_shot")
-    if corner.get("delivery_type") == "short":
-        types.append("short_corner")
-    if seq["shot"] == "1" and seq["eligible"] == "1":
-        team = seq["attacking_team"]
-        before_shot = [e for e in events[1:] if e["event_type"] != "Shot"]
-        if any(e["team"] != team and e["event_type"] in {"Clearance", "Block", "Interception", "Goal Keeper"}
-               for e in before_shot):
-            types.append("second_phase_shot")
-    if seq["terminal_reason"] == "restart_corner":
-        types.append("wins_another_corner")
-    if seq.get("penalty_awarded") == "1":
-        types.append("penalty_awarded")
-    if seq["outcome"] in {"foul_by_attack", "foul_by_defence"}:
-        types.append("foul_or_penalty")
-    return types
-
-
-def sample(seqs, corners, events, n):
-    """Targeted hard cases first, then a random fill to n (fixed seed, no duplicates)."""
+def part_b(seqs, sampled):
+    pool = [s for s in seqs.values() if s["eligible"] == "1" and s["corner_id"] not in sampled]
+    corners = {c["corner_id"]: c for c in read(OUT / "corners.csv")}
     rng = random.Random(SEED)
-    tagged = {s["corner_id"]: case_types(s, corners[s["corner_id"]], events[s["corner_id"]]) for s in seqs}
-    picked, used = [], set()
-    for case, quota in TARGETED_QUOTAS:
-        pool = sorted(s["corner_id"] for s in seqs if case in tagged[s["corner_id"]] and s["corner_id"] not in used)
-        for cid in rng.sample(pool, min(quota, len(pool))):
-            picked.append((cid, case))
-            used.add(cid)
-    rest = sorted(s["corner_id"] for s in seqs if s["corner_id"] not in used and s["eligible"] == "1")
-    for cid in rng.sample(rest, n - len(picked)):
-        picked.append((cid, "random"))
-    by_id = {s["corner_id"]: s for s in seqs}
-    return [(by_id[cid], case, tagged[cid]) for cid, case in picked]
+    cats = [
+        ("won_another_corner", lambda s: s["won_corner"] == "1", None),
+        ("penalty_awarded", lambda s: s["penalty_awarded"] == "1", None),
+        ("own_goal", lambda s: s["own_goal"] == "1", None),
+        ("short_corner", lambda s: corners[s["corner_id"]]["is_short"] == "1", PER_CATEGORY),
+        ("second_phase_shot_after_clearance", lambda s: s["second_phase_shot"] == "1", PER_CATEGORY),
+        ("foul_by_defence", lambda s: s["foul_by"] == "defence" and s["penalty_awarded"] == "0", PER_CATEGORY),
+        ("foul_by_attack", lambda s: s["foul_by"] == "attack", PER_CATEGORY),
+        ("multiple_shots", lambda s: int(s["shot_count"]) > 1, PER_CATEGORY),
+    ]
+    chosen, seen = [], set()
+    for cat, test, k in cats:
+        group = sorted((s for s in pool if test(s) and s["corner_id"] not in seen), key=lambda s: s["corner_id"])
+        if k is not None and len(group) > k:
+            group = rng.sample(group, k)
+        for s in group:
+            seen.add(s["corner_id"])
+            chosen.append({"corner_id": s["corner_id"], "hard_case": cat, "competition": s["competition"],
+                           "match_id": s["match_id"], "attacking_team": s["attacking_team"],
+                           "terminal_reason": s["terminal_reason"], "terminal_event_id": s["terminal_event_id"],
+                           "outcome": s["outcome"], "shot": s["shot"], "goal": s["goal"],
+                           "sequence_event_count": s["sequence_event_count"],
+                           "reviewer_ok": "", "reviewer": "", "notes": ""})
+    return chosen
 
 
-MANUAL_FIELDS = ["corner_id", "case_type", "reviewer", "events_ok", "terminal_ok", "outcome_ok",
-                 "first_contact_ok", "error_type", "fix_applied", "notes"]
+def sheet(chosen, seqs):
+    lines = ["# Hard-case audit sheet", "",
+             "For each corner, open the raw JSON and check the listed events against the rule in "
+             "METHODOLOGY.md. Then fill `reviewer_ok` (yes/no), `reviewer` and `notes` in "
+             "`outputs/audit_addendum.csv`.", ""]
+    cache = {}
+    for c in chosen:
+        path = FOLDERS[c["competition"]] / f"{c['match_id']}.json"
+        if path not in cache:
+            ev = json.load(open(path, encoding="utf-8"))
+            cache[path] = {e["id"]: e for e in ev}
+        by_id = cache[path]
+        corner_id = c["corner_id"].rsplit("_", 1)[-1]
+        ids = [corner_id] + [x for x in seqs[c["corner_id"]]["sequence_event_ids"].split(";") if x]
+        lines += [f"## {c['corner_id']}", "",
+                  f"- Hard case: {c['hard_case']}",
+                  f"- Attacking team: {c['attacking_team']}",
+                  f"- Extractor: ends on `{c['terminal_reason']}`, outcome `{c['outcome']}`, shot = {c['shot']}, "
+                  f"goal = {c['goal']}", "",
+                  "| # | Time | Type | Team | Possession | Detail |", "|---:|---|---|---|---:|---|"]
+        for n, i in enumerate(ids):
+            e = by_id[i]
+            t = e.get("type", {}).get("name", "")
+            detail = (e.get("shot", {}).get("outcome", {}).get("name", "") if t == "Shot"
+                      else e.get("pass", {}).get("type", {}).get("name", "") if t == "Pass"
+                      else e.get("duel", {}).get("type", {}).get("name", "") if t == "Duel"
+                      else "penalty" if e.get("foul_committed", {}).get("penalty") else "")
+            lines.append(f"| {n} | {e.get('timestamp', '')} | {t} | {e.get('team', {}).get('name', '')} | "
+                         f"{e.get('possession', '')} | {detail} |")
+        lines.append("")
+    (OUT / "audit_sheet.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
 
 
-def check_one(s, rows, raw, pos):
-    """Automated re-derivation for one corner. Returns a result dict."""
-    res = {"corner_id": s["corner_id"], "competition": s["competition"], "match_id": s["match_id"],
-           "extracted_outcome": s["outcome"], "extracted_reason": s["terminal_reason"]}
-    ci = pos.get(s["corner_id"].rsplit("_", 1)[1])
-    if ci is not None and s["eligible"] == "0":  # direct corner shot
-        e = raw[ci]
-        ok = nm(e, "type") == "Shot" and nm(e, "shot", "type") == "Corner"
-        lab = "goal" if nm(e, "shot", "outcome") == "Goal" else "shot_no_goal"
-        res.update(corner_found=int(ok), membership_ok=1, order_ok=1, expected_outcome=lab,
-                   outcome_ok=int(lab == s["outcome"]), shot_label_ok=int(s["shot"] == "1"),
-                   terminal_ok=int(s["terminal_event_id"] == e["id"]), cutoff_ok=1, missed_shot_event_id="")
-    elif ci is None or nm(raw[ci], "pass", "type") != "Corner":
-        res.update(corner_found=0, audit_status="FAIL", notes="corner not found")
-        return res, None
-    else:
-        res["corner_found"] = 1
-        exp = expected(raw, ci)
-        got = [r["event_id"] for r in rows[1:]]
-        idx = [pos.get(g, -1) for g in got]
-        res["membership_ok"] = int(got == exp["ids"])
-        res["order_ok"] = int(idx == list(range(ci + 1, ci + 1 + len(idx))))
-        res["expected_outcome"] = exp["label"]
-        res["outcome_ok"] = int(exp["label"] == s["outcome"])
-        res["shot_label_ok"] = int(int(exp["label"] in {"shot_no_goal", "goal"}) == int(s["shot"]))
-        res["terminal_ok"] = int((exp["term"]["id"] if exp["term"] else "") == s["terminal_event_id"])
-        el, n_act = float(s["elapsed_seconds"]), int(s["sequence_action_count"])
-        cut_ok = el <= LIMIT_S and n_act <= LIMIT_A
-        if s["terminal_reason"] == "time_cutoff":
-            nxt = raw[ci + 1 + len(got)] if ci + 1 + len(got) < len(raw) else None
-            cut_ok &= nxt is not None and secs(nxt["timestamp"]) - secs(raw[ci]["timestamp"]) > LIMIT_S
-        if s["terminal_reason"] == "action_cutoff":
-            cut_ok &= n_act == LIMIT_A
-        res["cutoff_ok"] = int(cut_ok)
-        res["missed_shot_event_id"] = missed_shot(raw, ci, exp["stop"]) if s["shot"] == "0" else ""
-    checks = ["corner_found", "membership_ok", "order_ok", "outcome_ok", "shot_label_ok", "terminal_ok", "cutoff_ok"]
-    res["audit_status"] = "PASS" if all(res[c] for c in checks) else "FAIL"
-    res["notes"] = "cutoff hides a later shot in same possession" if res.get("missed_shot_event_id") else ""
-    return res, ci
+def write(path, rows):
+    with open(path, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=rows[0].keys())
+        w.writeheader()
+        w.writerows(rows)
 
 
 def main():
-    ap = argparse.ArgumentParser()
-    ap.add_argument("--sample-size", type=int, default=100)
-    n = ap.parse_args().sample_size
+    seqs = {s["corner_id"]: s for s in read(OUT / "corner_sequences.csv")}
+    manual, rows = part_a(seqs)
+    write(OUT / "audit_results.csv", rows)
+    chosen = part_b(seqs, {m["corner_id"] for m in manual})
+    write(OUT / "audit_addendum.csv", chosen)
+    sheet(chosen, seqs)
 
-    seqs = list(csv.DictReader(open(OUT / "corner_sequences.csv", encoding="utf-8")))
-    corners = {c["corner_id"]: c for c in csv.DictReader(open(OUT / "corners.csv", encoding="utf-8"))}
-    events = defaultdict(list)
-    for r in csv.DictReader(open(OUT / "sequence_events_audit.csv", encoding="utf-8")):
-        events[r["corner_id"]].append(r)
-    for k in events:
-        events[k].sort(key=lambda r: int(r["event_number"]))
-    picked = sample(seqs, corners, events, n)
-
-    raw_cache, results = {}, []
-    sheet = ["# Corner audit sheet (manual review)", "",
-             "For each block, open the raw match JSON (or read the rows below, which come from it) and check: "
-             "(1) the listed events are exactly the raw events after the corner, in order; "
-             "(2) the sequence stops at the right event; (3) the outcome and `shot` label are right; "
-             "(4) first contact is right. Record your marks in `outputs/manual_audit.csv`.", ""]
-    for s, case, tags in picked:
-        key = (s["competition"], s["match_id"])
-        if key not in raw_cache:
-            raw = json.load(open(FOLDERS[s["competition"]] / f"{s['match_id']}.json", encoding="utf-8"))
-            raw.sort(key=lambda e: e["index"])
-            raw_cache[key] = (raw, {e["id"]: i for i, e in enumerate(raw)})
-        raw, pos = raw_cache[key]
-        rows = events[s["corner_id"]]
-        res, ci = check_one(s, rows, raw, pos)
-        res["case_type"] = case
-        res["all_case_tags"] = ";".join(tags)
-        results.append(res)
-
-        c = corners[s["corner_id"]]
-        sheet += [f"## {len(results)}. {s['corner_id']}", "",
-                  f"Case: **{case}** | team: {s['attacking_team']} | delivery: {c['delivery_type']} -> "
-                  f"{c['target_zone']} | outcome: `{s['outcome']}` | reason: `{s['terminal_reason']}` | "
-                  f"shot: {s['shot']} | first contact: {s['first_contact']} | "
-                  f"{float(s['elapsed_seconds']):.1f} s, {s['sequence_action_count']} actions", "",
-                  "| # | raw index | type | team | time | possession | detail |", "|---|---|---|---|---|---|---|"]
-        for r in rows:
-            sheet.append(f"| {r['event_number']} | {r['event_index']} | {r['event_type']} | {r['team']} | "
-                         f"{r['timestamp']} | {r['possession']} | {r['detail']} |")
-        if ci is not None:
-            start = ci + len(rows)
-            for k, e in enumerate(raw[start:start + 3], 1):
-                sheet.append(f"| next {k} (excluded) | {e['index']} | {nm(e, 'type')} | {nm(e, 'team')} | "
-                             f"{e['timestamp']} | {e['possession']} | "
-                             f"{nm(e, 'pass', 'type') or nm(e, 'shot', 'outcome')} |")
-        sheet.append("")
-
-    with open(OUT / "audit_sample.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.writer(f)
-        w.writerow(["corner_id", "case_type"])
-        w.writerows([[s["corner_id"], case] for s, case, _ in picked])
-    fields = list(dict.fromkeys(k for r in results for k in r))
-    with open(OUT / "audit_results.csv", "w", newline="", encoding="utf-8") as f:
-        w = csv.DictWriter(f, fieldnames=fields)
-        w.writeheader()
-        w.writerows(results)
-    (OUT / "audit_sheet.md").write_text("\n".join(sheet) + "\n", encoding="utf-8")
-
-    # Manual review file: created once, never overwritten, so reviewers' marks survive reruns.
-    manual = OUT / "manual_audit.csv"
-    if not manual.exists():
-        with open(manual, "w", newline="", encoding="utf-8") as f:
-            w = csv.DictWriter(f, fieldnames=MANUAL_FIELDS)
-            w.writeheader()
-            for s, case, _ in picked:
-                w.writerow({"corner_id": s["corner_id"], "case_type": case})
-
-    total = len(results)
-    lines = ["# Audit report", "",
-             f"Sample: {total} corners (seed {SEED}). Hard cases were sampled on purpose, then the rest at random.",
-             "", "## Sample composition", "", "| Case type | n |", "|---|---:|"]
-    lines += [f"| {k} | {v} |" for k, v in Counter(r["case_type"] for r in results).items()]
-    lines += ["", "## Automated cross-check", "",
-              "A second, independently written implementation re-derives each sequence from the raw JSON.", "",
-              "| Check | Passed | Rate | 95% CI (Wilson) |", "|---|---:|---:|---|"]
-    for c in ["corner_found", "membership_ok", "order_ok", "terminal_ok", "outcome_ok", "shot_label_ok",
-              "cutoff_ok"]:
-        k = sum(int(r.get(c, 0)) for r in results)
-        lo, hi = wilson(k, total)
-        lines.append(f"| {c} | {k}/{total} | {k / total:.1%} | {lo:.1%} - {hi:.1%} |")
-    k = sum(r["audit_status"] == "PASS" for r in results)
-    lo, hi = wilson(k, total)
-    lines.append(f"| **all checks** | {k}/{total} | {k / total:.1%} | {lo:.1%} - {hi:.1%} |")
-    fails = [r for r in results if r["audit_status"] != "PASS"]
-    lines += ["", "Failures: " + (", ".join(r["corner_id"] for r in fails) if fails else "none.")]
-    missed = [r for r in results if r.get("missed_shot_event_id")]
-    lines += ["", f"Cutoff sensitivity: {len(missed)} sampled `shot = 0` corners have an attacking shot in the same "
-              "possession shortly after the stopping point (correct under the rule)."]
-    lines += manual_summary(manual)
+    n = len(rows)
+    found = [r for r in rows if r["found"]]
+    orig = Counter(m["error_category"] for m in manual)
+    wrong = n - orig.get("correct", 0)
+    lines = ["# Phase 1 audit report", "",
+             "## Original extraction (before corrections)", "",
+             f"The team reviewed {n} corners by hand against the raw StatsBomb JSON, comparing event-ID sets. "
+             f"{wrong} of {n} original extractions were wrong.", "",
+             "| Error category | Cases |", "|---|---:|"]
+    lines += [f"| {k} | {v} |" for k, v in orig.most_common()]
+    lines += ["", "Corrections applied in `extract_corners.py`: no 10-action cap, shots do not end the sequence, "
+              "possession compared by number and team, explicit restart / foul / offside / stoppage / period "
+              "boundaries, direct corner shots kept as a separate category, first contact from the first "
+              "aerial duel only, and every sequence event ID stored.", "",
+              "## Corrected extraction against the manual audit", "",
+              f"Corners found in the new output: {len(found)} of {n}", "",
+              "| Check | Agree | Rate | 95% CI |", "|---|---:|---:|---|"]
+    for key, label in [("terminal_ok", "Terminal event"), ("count_ok", "Event count"),
+                       ("shot_ok", "Shot within 15 s"), ("window_ok", "Shot within 10 / 20 / 60 s"),
+                       ("goal_ok", "Goal"), ("contact_ok", "First aerial-contest winner"),
+                       ("all_ok", "All checks")]:
+        k = sum(r[key] for r in found)
+        lo, hi = wilson(k, len(found))
+        lines.append(f"| {label} | {k}/{len(found)} | {k / len(found):.0%} | {lo:.0%} - {hi:.0%} |")
+    bad = [r for r in found if not r["all_ok"]]
+    lines += ["", f"Disagreements: {len(bad)}. See `outputs/audit_results.csv`." if bad else
+              "", "The manual sample was stratified toward difficult cases (old cutoff, shot outcome, "
+              "clearance then shot, ground pass, foul or restart, missing technique), so its shot rate is "
+              "higher than the full-data rate.", "",
+              "## Hard cases still to review (Part B)", "",
+              "The manual sample contains no corner that wins another corner and no penalty. "
+              f"`outputs/audit_addendum.csv` lists {len(chosen)} corners from outside the sample:", "",
+              "| Hard case | Corners |", "|---|---:|"]
+    lines += [f"| {k} | {v} |" for k, v in Counter(c["hard_case"] for c in chosen).items()]
+    lines += ["", "Status: **pending human review**. Fill `reviewer_ok`, `reviewer` and `notes` using "
+              "`outputs/audit_sheet.md`, then report how many were wrong and what was fixed."]
     (OUT / "audit_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
-
-
-def manual_summary(path):
-    rows = [r for r in csv.DictReader(open(path, encoding="utf-8")) if r.get("reviewer")]
-    out = ["", "## Manual review", ""]
-    if not rows:
-        return out + ["Not yet filled in. Reviewers mark `events_ok`, `terminal_ok`, `outcome_ok`, "
-                      "`first_contact_ok` as 1/0 in `outputs/manual_audit.csv`, plus `error_type` and "
-                      "`fix_applied` for any 0."]
-    n = len(rows)
-    out += [f"Reviewed: {n} corners by {len({r['reviewer'] for r in rows})} reviewer(s).", "",
-            "| Check | Correct | Rate | 95% CI |", "|---|---:|---:|---|"]
-    for c in ["events_ok", "terminal_ok", "outcome_ok", "first_contact_ok"]:
-        k = sum(r[c].strip() == "1" for r in rows)
-        lo, hi = wilson(k, n)
-        out.append(f"| {c} | {k}/{n} | {k / n:.1%} | {lo:.1%} - {hi:.1%} |")
-    wrong = [r for r in rows if "0" in (r["events_ok"], r["terminal_ok"], r["outcome_ok"], r["first_contact_ok"])]
-    out += ["", f"Corners with at least one error: {len(wrong)}.", "", "| Error type | n | Fix |", "|---|---:|---|"]
-    for et, k in Counter(r["error_type"] or "(unspecified)" for r in wrong).items():
-        fix = next((r["fix_applied"] for r in wrong if (r["error_type"] or "(unspecified)") == et), "")
-        out.append(f"| {et} | {k} | {fix} |")
-    return out
 
 
 if __name__ == "__main__":

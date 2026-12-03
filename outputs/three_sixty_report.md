@@ -1,12 +1,12 @@
 # 360 availability and visible-area filter
 
-360 files: {'World Cup 2022': 64, 'Euro 2020': 51}. Corners: 1030. Corners with a freeze frame: 558 (54.2%).
+360 files: {'World Cup 2022': 64, 'Euro 2020': 51}. Corners: 1032. Corners with a freeze frame: 560 (54.3%).
 
 ## Availability by competition
 
 | Competition | Corners | With 360 | Pass filter |
 |---|---:|---:|---:|
-| World Cup 2022 | 569 | 300 | 294 |
+| World Cup 2022 | 571 | 302 | 296 |
 | Euro 2020 | 461 | 258 | 240 |
 
 ## Filter definition
@@ -17,11 +17,11 @@ A corner enters 360-based clustering only if it has a freeze frame and the frame
 
 | Threshold | Corners kept | Share of 360 corners |
 |---:|---:|---:|
-| 50% | 557 | 99.8% |
-| 60% | 554 | 99.3% |
-| 70% | 546 | 97.8% |
-| 80% | 534 | 95.7% |
-| 90% | 388 | 69.5% |
+| 50% | 559 | 99.8% |
+| 60% | 556 | 99.3% |
+| 70% | 548 | 97.9% |
+| 80% | 536 | 95.7% |
+| 90% | 390 | 69.6% |
 
 ## Kept frames (summary)
 

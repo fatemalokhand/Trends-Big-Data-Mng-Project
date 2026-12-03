@@ -2,22 +2,23 @@
 1. FILE SUMMARY
 ----------------------------------------
 Delivery feature records: 1030
-Corner sequence records:  1030
+Corner sequence records:  1032
 
 2. CORNER ID CHECK
 ----------------------------------------
 Delivery IDs: 1030
 Unique delivery IDs: 1030
 Duplicate delivery IDs: 0
-Sequence IDs: 1030
-Unique sequence IDs: 1030
+Sequence IDs: 1032
+Unique sequence IDs: 1032
 Duplicate sequence IDs: 0
 
 3. DELIVERY-TO-SEQUENCE JOIN CHECK
 ----------------------------------------
 Matching corner IDs: 1030
 Delivery IDs without a sequence: 0
-Sequence IDs without delivery features: 0
+Sequence IDs without delivery features: 2
+Example sequence-only IDs: ['World Cup 2022_3857264_530b01f6-fd0d-4c7d-96c6-2d4443005a6d', 'World Cup 2022_3857258_e51adb42-5138-49bc-a974-06f3acd44e75']
 
 4. MATCH AND COMPETITION CONSISTENCY
 ----------------------------------------
@@ -461,7 +462,7 @@ PASS: Expected delivery record count (1030)
 PASS: No duplicate delivery IDs
 PASS: No duplicate sequence IDs
 PASS: All delivery IDs have sequences
-PASS: All sequence IDs have delivery features
+REVIEW: All sequence IDs have delivery features
 PASS: No match/competition mismatches
 
 Important:
