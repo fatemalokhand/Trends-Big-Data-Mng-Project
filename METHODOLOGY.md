@@ -1,6 +1,6 @@
 # Methodology (P6-a)
 
-All rules are implemented in `extract_corners.py`. `audit_corners.py` checks the output against the team's manual audit (`manual_audit_sample_completed.csv`). Numbers come from `outputs/validation_report.md`, `outputs/audit_report.md`, `outputs/baseline_report.md`, `outputs/descriptive_tables.md` and `outputs/three_sixty_report.md`.
+All rules are implemented in `extract_corners.py`. `audit_corners.py` checks the output against the team's manual audit (`manual_audit_sample_completed.csv`) ) and builds the hard-case sample. Numbers come from `outputs/validation_report.md`, `outputs/audit_report.md`, `outputs/baseline_report.md`, `outputs/descriptive_tables.md` and `outputs/three_sixty_report.md`.
 
 ## Data
 
@@ -193,7 +193,44 @@ The 95% Wilson interval for 100/100 is 96% to 100%.
 
 ### Hard cases not in the manual sample
 
-The manual sample has no corner that wins another corner and no penalty. `audit_corners.py` therefore writes `outputs/audit_addendum.csv` and `outputs/audit_sheet.md` with 37 more corners: all 6 that win another corner, all 4 penalties, both own goals, and 5 each of short corners, second-phase shots after a clearance, fouls by the defence, fouls by the attack and multi-shot sequences. Reviewers fill `reviewer_ok`, `reviewer` and `notes`, and the count of errors is added here.
+The professor asked for the audit to deliberately include short corners, second-phase shots after a clearance, corners that win another corner, and fouls or penalties. The manual sample has no corner that wins another corner and no penalty, so audit_corners.py draws 37 more corners (seed 42) into outputs/audit_addendum.csv and outputs/audit_sheet.md:
+
+| Hard case                           | Corners |
+| ----------------------------------- | ------- |
+| Wins another corner (all)           | 6       |
+| Penalty awarded (all)               | 4       |
+| Own goal (all)                      | 2       |
+| Short corner                        | 5       |
+| Second-phase shot after a clearance | 5       |
+| Foul by the defence                 | 5       |
+| Foul by the attack                  | 5       |
+| More than one shot                  | 5       |
+
+How each corner was checked. For each row, a reviewer ran python show_corner.py <row>. It reads the raw match JSON and prints every event from the corner to 25 s after it, with time, type, team, possession ID and detail (shot outcome, foul, penalty, aerial duel). Events the extractor included are marked yes, excluded events are blank, so the reviewer sees where the sequence stopped and what came next. The reviewer then checked:
+
+The last included event is the first valid boundary (possession change, foul, offside, stoppage, new set piece, period end), or the sequence runs to 15 s if none occurs.
+
+No event before that boundary is missing, and nothing after it is included.
+
+shot, goal, shot_count, foul_by and penalty_awarded match the included events.
+
+The case-specific rule holds: a won corner ends at the new corner, a penalty ends at the foul with the penalty kick not counted, an own goal sets goal = 1, and a short corner is a ground pass with no technique label.
+
+The reviewer recorded reviewer_ok, reviewer and a one-line reason in audit_addendum_reviewed.csv. This copy is kept in the repo root because rerunning audit_corners.py overwrites outputs/audit_addendum.csv.
+
+Result: 0 of 37 were wrong, so no further fixes were needed (95% Wilson interval for 37/37: 91% to 100%). Together with the 100-corner audit, 137 sequences have been checked by hand against the raw event stream.
+
+Notes from the review:
+
+Possession follows StatsBomb's possession ID. In two cases (rows 24 and 32) the defence cleared, recovered and carried the ball for 2 to 3 s without StatsBomb starting a new possession, so the sequence correctly continued.
+
+After a goal or own goal, the kick-off comes more than 15 s later, so the terminal reason is time_cutoff. The goal label is still correct.
+
+Goals and shots after a second corner belong to that second corner and are correctly excluded from the first (rows 5 and 6).
+
+A penalty ends the sequence at the foul. If a shot came before the foul (rows 8 and 10), shot = 1.
+
+One audited short corner (row 13) is short under the technique rule but not under the 20 m rule (28.9 m). Both flags are kept; the technique rule is primary.
 
 ## Split and baselines
 
