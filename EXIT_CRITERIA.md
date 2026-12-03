@@ -19,7 +19,7 @@ Updated after applying the professor's feedback (Nov 30) and the manual-audit co
 | 13 | Context features: score state, minute, competition, home/away | Met | `outputs/corners.csv` |
 | 14 | Dataset counts documented and outputs regenerate from commands | Met | README.md, METHODOLOGY.md |
 
-## Remaining team action
+## What is done
 
 Data. StatsBomb Open Data 1.1.0 for World Cup 2022 (64 matches) and Euro 2020 (51 matches) was downloaded and checked with check_data.py.
 
