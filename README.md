@@ -11,28 +11,28 @@ Rules and definitions: [METHODOLOGY.md](METHODOLOGY.md). Phase 1 status: [EXIT_C
 ## Results at a glance
 
 - 115 matches (World Cup 2022: 64, Euro 2020: 51) and 1,032 corners. Of these, 1,030 are corner passes (eligible) and 2 are direct corner shots, kept as a separate category.
-- 331 of 1,030 eligible corners (**32.1%**, 95% CI 29.4% to 35.0%) produce an attacking shot within the sequence, and 24 produce a goal.
-- Sensitivity to the window, following the same StatsBomb possession:
+- 336 of 1,030 eligible corners (**32.6%**, 95% CI 29.8% to 35.5%) produce an attacking shot within the sequence, and 30 produce a goal (2 of them own goals).
+- Sensitivity to the time cap, with the same boundaries:
 
   | Window | Shot rate |
   |---|---:|
   | 10 s | 30.5% |
-  | 15 s | 32.6% |
-  | 20 s | 33.2% |
-  | 60 s | 35.3% |
+  | 15 s (primary) | 32.6% |
+  | 20 s | 33.1% |
+  | 60 s | 35.1% |
+  | old rule, 15 s + 10 actions | 32.1% |
 
-- First contact: when the attack touches the ball first (n = 464), 55.0% of corners produce a shot. When the defence touches it first (n = 529), 14.4% do.
-- Audit of 100 corners, sampled with hard cases on purpose:
-  - Automated cross-check: 100/100 pass (95% CI 96.3% to 100%).
-  - Manual review: pending in `outputs/manual_audit.csv`.
+- First aerial contest: when the attack wins it (n = 188), 74.5% of corners produce a shot. When the defence wins it (n = 171), 15.8% do. 671 corners have no recorded aerial winner (`unknown`).
+- Manual audit of 100 corners, stratified toward hard cases: 75 of 100 original extractions were wrong. After the corrections, the extractor agrees with the reviewer on 100/100 (terminal event, event count, shot, 10/20/60 s windows, goal, first contact; 95% CI 96% to 100%).
+- 37 extra hard cases (corners that win another corner, penalties, own goals, short corners, second-phase shots, fouls) are in `outputs/audit_addendum.csv`, pending human review.
 - Baselines (constant training shot rate):
 
   | Test set | Log loss | Brier |
   |---|---:|---:|
-  | Random-split test matches | 0.651 | 0.229 |
-  | Train Euro 2020, test World Cup 2022 | 0.614 | 0.211 |
+  | Random-split test matches | 0.650 | 0.229 |
+  | Train Euro 2020, test World Cup 2022 | 0.619 | 0.213 |
 
-- 360 freeze frames: 558 corners have one, and 534 pass the 80% penalty-area visibility filter.
+- 360 freeze frames: 560 corners have one, and 536 pass the 80% penalty-area visibility filter.
 - Every rate with n and a 95% CI: `outputs/descriptive_tables.md`. Corners per team: `outputs/team_corner_counts.csv`.
 
 ## Response to Dec 1 feedback
@@ -41,9 +41,9 @@ Rules and definitions: [METHODOLOGY.md](METHODOLOGY.md). Phase 1 status: [EXIT_C
 |---|---|
 | Precise start, end and outcome rules (not `play_pattern`) | METHODOLOGY.md, "Sequence extraction" |
 | Direct corner shots as a separate category | `corner_kind = direct_shot`, `eligible = 0` |
-| Goals and first contact recorded | `goal`, `first_contact` columns |
-| Sensitivity check at 10 / 15 / 20 / 60 s | `validation_report.md`, `shot_poss_*` columns |
-| ~100-sequence audit with hard cases | `audit_corners.py`, `audit_sheet.md`, `manual_audit.csv` |
+| Goals and first contact recorded | `goal`, `own_goal`, `first_contact` (first aerial-contest winner) |
+| Sensitivity check at 10 / 15 / 20 / 60 s and the old 10-action cap | `validation_report.md`, `shot_10s`, `shot_20s`, `shot_60s`, `shot_15s_10actions` |
+| ~100-sequence audit with hard cases | `manual_audit_sample_completed.csv`, `audit_corners.py`, `audit_report.md`, `audit_addendum.csv`, `audit_sheet.md` |
 | Errors found and how they were fixed | METHODOLOGY.md, "Errors found and fixed" |
 | Leakage list; post-kick fields removed | `model_features.csv` + `leakage_check.md` (automated checks), METHODOLOGY.md |
 | Models with and without end-location features | Plan below; Phase 2 |
@@ -58,36 +58,36 @@ Rules and definitions: [METHODOLOGY.md](METHODOLOGY.md). Phase 1 status: [EXIT_C
 
 Produced by `baseline.py`; full output in `outputs/baseline_report.md` and `outputs/baseline_metrics.csv`.
 
-**Target.** `shot = 1` if the attacking team takes at least one shot within the corner sequence (15 s / 10 on-ball actions, or earlier terminal event), else `0`. A goal counts as a shot. The 1,030 corner passes are eligible. The 2 direct corner shots are excluded.
+**Target.** `shot = 1` if the attacking team takes at least one shot within the corner sequence (up to the first possession change, stoppage, new set piece, end of period or 15 s), else `0`. A goal counts as a shot. The 1,030 corner passes are eligible. The 2 direct corner shots are excluded.
 
 **Split.** By match, not by corner, so corners from one game never appear in two splits. Matches are shuffled with seed 42 inside each competition and assigned 70 / 15 / 15. The assignment is saved in `outputs/match_split.csv` and the `split` column of `outputs/model_dataset.csv`.
 
 | Split | Matches | Corners | Shot rate |
 |---|---:|---:|---:|
-| train | 81 | 747 | 31.7% |
-| validation | 18 | 138 | 31.2% |
+| train | 81 | 747 | 32.3% |
+| validation | 18 | 138 | 31.9% |
 | test | 16 | 145 | 35.2% |
 
 **Baselines.** Both are fit on the training split only.
 
 - `majority_class`: always predict "no shot" (the training majority).
-- `training_shot_rate`: predict P(shot) = **0.3173** for every corner.
+- `training_shot_rate`: predict P(shot) = **0.3226** for every corner.
 
 | Split | Baseline | Accuracy | Balanced acc. | Log loss | Brier | ROC AUC |
 |---|---|---:|---:|---:|---:|---:|
-| validation | majority_class | 0.688 | 0.500 | 10.762 | 0.312 | 0.50 |
-| validation | training_shot_rate | 0.688 | 0.500 | 0.620 | 0.214 | 0.50 |
+| validation | majority_class | 0.681 | 0.500 | 11.012 | 0.319 | 0.50 |
+| validation | training_shot_rate | 0.681 | 0.500 | 0.626 | 0.217 | 0.50 |
 | test | majority_class | 0.648 | 0.500 | 12.148 | 0.352 | 0.50 |
-| test | training_shot_rate | 0.648 | 0.500 | **0.651** | **0.229** | 0.50 |
+| test | training_shot_rate | 0.648 | 0.500 | **0.650** | **0.229** | 0.50 |
 
 The majority-class log loss is huge because it gives probability 0 to every shot. It is only an accuracy floor. The number to beat is the `training_shot_rate` row.
 
-**Held-out competition.** The second scheme (`split_competition`) trains on Euro 2020 (461 corners, shot rate 35.4%) and tests on World Cup 2022 (569 corners, shot rate 29.5%). That holdout is a different competition and also later in time. Its baseline is log loss **0.614** and Brier **0.211**.
+**Held-out competition.** The second scheme (`split_competition`) trains on Euro 2020 (461 corners, shot rate 35.8%) and tests on World Cup 2022 (569 corners, shot rate 30.1%). That holdout is a different competition and also later in time. Its baseline is log loss **0.619** and Brier **0.213**.
 
 **Success bar for Phase 2.** A model adds value only if it beats the constant base rate on **both** test sets:
 
-- Random-split test: log loss below **0.651** and Brier below **0.229**.
-- World Cup 2022 holdout: log loss below **0.614** and Brier below **0.211**.
+- Random-split test: log loss below **0.650** and Brier below **0.229**.
+- World Cup 2022 holdout: log loss below **0.619** and Brier below **0.213**.
 - ROC AUC above 0.50 in both cases.
 
 Report a calibration plot and bootstrap 95% intervals as well. Accuracy alone is not enough: always guessing "no shot" already scores 65-69%.
@@ -168,7 +168,7 @@ These tables cover all eligible corners. The rates are associations: delivery ch
 
 - **Features.** One-hot `corner_side`, `delivery_type`, `pass_height` and `target_zone`, plus standardized `pass_length`, `end_x` and `end_y`. On the 360 subset, add the visible-player counts. Never include outcome columns.
 - **Setup features (360).** Visible attackers and defenders per box zone (six-yard box, penalty spot, far post, edge), using only frames whose visible area covers the box.
-- **Data.** Delivery-only clustering can use all 1,030 corners. 360 clustering uses only the 534 corners with `passes_filter = 1`.
+- **Data.** Delivery-only clustering can use all 1,030 corners. 360 clustering uses only the 536 corners with `passes_filter = 1`.
 - **Method.** K-Means as the main method. Use Gower distance with hierarchical clustering or PAM as a robustness check.
 - **Choosing k.** Try k = 2-10. Use silhouette (primary), Calinski-Harabasz, Davies-Bouldin and the elbow plot. Add bootstrap stability (adjusted Rand index across resamples), and require clusters to be tactically readable.
 - **After clustering.** Attach shot rates per cluster, with intervals.
@@ -177,17 +177,17 @@ These tables cover all eligible corners. The rates are associations: delivery ch
 
 A corner is used for 360 features only if its freeze frame exists and the `visible_area` polygon covers at least **80%** of the attacking penalty area (x >= 102, 18 <= y <= 62).
 
-- 558 of 1,030 corners have a frame, and 534 pass the filter.
+- 560 of 1,032 corners have a frame, and 536 pass the filter.
 - Counts include visible players only. Unseen players are unknown, not absent.
 - For sensitivity, the 90% threshold keeps 388 corners (see `outputs/three_sixty_report.md`).
 
 ### Known limitations to carry forward
 
 - About 52% of corners have usable 360 data, so any 360 result applies to that subset.
-- A defence foul in the box is labelled `shot = 0`. Penalties are flagged in `penalty_awarded` (2 cases).
-- The 15 s / 10-action window is a modelling choice. The shot rate moves from 30.5% at 10 s to 35.3% at 60 s.
+- A defence foul in the box is labelled `shot = 0`. Penalties are flagged in `penalty_awarded` (4 cases).
+- The 15 s cap is a modelling choice. The shot rate moves from 30.5% at 10 s to 35.1% at 60 s.
 - StatsBomb sometimes keeps the possession number through a brief opponent touch, so such a sequence continues.
-- The audit cross-check is automated. The manual review in `outputs/manual_audit.csv` still needs to be filled in.
+- The 37 hard cases in `outputs/audit_addendum.csv` still need a human review.
 - Open Data covers 2 tournaments and 115 matches, so team samples are small and results are associations, not causes.
 
 ## Repository layout
@@ -202,7 +202,7 @@ choosedataset.py               list StatsBomb competitions
 download_data.py               download events + 360 for a competition/season
 check_data.py                  count downloaded files
 extract_corners.py             corners, delivery features, sequences, validation report
-audit_corners.py               100-sequence audit against raw events
+audit_corners.py               checks the extractor against the 100-corner manual audit; builds the hard-case addendum
 baseline.py                    match-level split + baselines
 three_sixty.py                 360 availability + visible-area filter
 descriptives.py                rates with n and 95% CI, corners per team
@@ -341,31 +341,25 @@ Initial extraction logic:
 5. Stop the sequence according to the initial terminal-event and safety-cutoff rules.
 6. Assign an outcome and terminal reason.
 7. Write a corner-level dataset and an event-level audit file.
-Initial sequence-ending rules:
-- Shot: Stop at the first shot event, including a goal, saved shot, blocked shot, or off-target shot.
-- Foul: Stop when a foul terminates the attacking sequence.
-- Offside: Stop when an offside event terminates the sequence.
-- Restart: Stop at a relevant restart, such as a goal kick, throw-in, free kick, or another corner.
-- Possession loss: Stop when the defending team gains possession, subject to verification of the event fields used.
-- Safety cutoff: Stop after 15 seconds of game time or 10 subsequent events, whichever comes first.
-- No clear terminal outcome: Use this when the safety cutoff is reached without a clear terminal event.
+Final sequence-ending rules (see METHODOLOGY.md):
+- End of period or 15 s after the corner: stop before that event.
+- New set piece (corner, free kick, throw-in, goal kick, kick-off), foul, offside, stoppage or possession change: stop at that event.
+- Shots do not end the sequence. There is no action cap. `play_pattern` is not used.
 Expected output files:
 - outputs/corner_sequences.csv — one row per extracted corner sequence.
 - outputs/sequence_events_audit.csv — event-level records used to inspect reconstructed sequences.
-Important limitation: This is an initial implementation and must be tested against raw event JSON before it is treated as a validated extraction method. In particular, possession-loss detection, restart detection, event ordering, and cutoff handling require manual checks.
 
 
-6. audit_corners.py (planned/next script)
-Purpose: Support manual validation of extracted corner sequences.
+6. audit_corners.py
+Purpose: Check the corrected extraction against the team's 100-corner manual audit, and build the hard-case addendum.
 
-Expected workflow:
-1. Randomly select up to 100 extracted sequences.
-2. Create a review file containing the selected sequences.
-3. Add fields for the manually verified outcome, correctness, and notes.
-4. Compare each sequence against the original match event JSON.
-5. Record disagreements and correct the extraction logic.
-Expected output:
-- outputs/audit_sample_100.csv
+Workflow:
+1. Read `manual_audit_sample_completed.csv` (reviewer answers for 100 corners).
+2. Compare terminal event, event count, shot within 10/15/20/60 s, goal and first contact with `outputs/corner_sequences.csv`.
+3. List hard cases from outside the sample for human review.
+Outputs:
+- outputs/audit_results.csv, outputs/audit_report.md
+- outputs/audit_addendum.csv, outputs/audit_sheet.md
 The audit should verify both the events included in the sequence and the assigned terminal outcome.
 Phase 1 Deliverables
 The intended Phase 1 deliverables are:
@@ -389,10 +383,10 @@ Shot without goal	1
 No shot / possession loss	0
 Ball out without shot	0
 Foul or offside without shot	0
-No clear terminal outcome before cutoff	Review; define treatment explicitly
+Own goal for the attacking team	0 (goal = 1)
+Reached the 15 s cap without a shot	0
 
-
-The last category should not automatically be treated as a definite no-shot outcome without documenting the decision. It may be excluded from the initial binary analysis or handled according to a clearly stated rule.
+A sequence that reaches the 15 s cap without an attacking shot is a defined `no_shot`, not an unclear outcome.
 Baseline and Evaluation Plan
 Baseline calculations should be performed after sequence extraction, outcome labeling, and validation.
 
