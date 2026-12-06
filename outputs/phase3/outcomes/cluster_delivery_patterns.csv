@@ -1,0 +1,35 @@
+feature,category,cluster,cluster_name,count,percentage
+delivery_type,inswinging,0,Deep central,93,36.904761904761905
+delivery_type,outswinging,0,Deep central,121,48.01587301587302
+delivery_type,short,0,Deep central,29,11.507936507936508
+delivery_type,straight,0,Deep central,9,3.571428571428571
+delivery_type,inswinging,1,Goal-side central,142,54.406130268199234
+delivery_type,outswinging,1,Goal-side central,93,35.63218390804598
+delivery_type,short,1,Goal-side central,17,6.513409961685824
+delivery_type,straight,1,Goal-side central,9,3.4482758620689653
+pass_height,Ground Pass,0,Deep central,29,11.507936507936508
+pass_height,High Pass,0,Deep central,219,86.90476190476191
+pass_height,Low Pass,0,Deep central,4,1.5873015873015872
+pass_height,Ground Pass,1,Goal-side central,17,6.513409961685824
+pass_height,High Pass,1,Goal-side central,236,90.42145593869732
+pass_height,Low Pass,1,Goal-side central,8,3.065134099616858
+target_zone,central_six_yard,0,Deep central,24,9.523809523809524
+target_zone,edge_of_box,0,Deep central,3,1.1904761904761905
+target_zone,far_box_wide,0,Deep central,4,1.5873015873015872
+target_zone,far_post,0,Deep central,0,0.0
+target_zone,near_box_wide,0,Deep central,16,6.349206349206349
+target_zone,near_post,0,Deep central,35,13.88888888888889
+target_zone,outside_box,0,Deep central,35,13.88888888888889
+target_zone,penalty_spot_area,0,Deep central,135,53.57142857142857
+target_zone,central_six_yard,1,Goal-side central,47,18.007662835249043
+target_zone,edge_of_box,1,Goal-side central,3,1.1494252873563218
+target_zone,far_box_wide,1,Goal-side central,9,3.4482758620689653
+target_zone,far_post,1,Goal-side central,11,4.21455938697318
+target_zone,near_box_wide,1,Goal-side central,21,8.045977011494253
+target_zone,near_post,1,Goal-side central,61,23.371647509578544
+target_zone,outside_box,1,Goal-side central,16,6.130268199233716
+target_zone,penalty_spot_area,1,Goal-side central,93,35.63218390804598
+corner_side,left,0,Deep central,114,45.23809523809524
+corner_side,right,0,Deep central,138,54.761904761904766
+corner_side,left,1,Goal-side central,144,55.172413793103445
+corner_side,right,1,Goal-side central,117,44.827586206896555
