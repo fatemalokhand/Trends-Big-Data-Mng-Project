@@ -393,7 +393,7 @@ def main():
     )
 
     players.to_csv(
-        PHASE3_OUT / "corners_player_positions.csv",
+        PHASE3_OUT / "corner_player_positions.csv",
         index = False
     )
 
