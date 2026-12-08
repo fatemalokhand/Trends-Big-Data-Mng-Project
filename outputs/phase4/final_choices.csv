@@ -1,0 +1,4 @@
+tuned on,grouped_cv
+C per model,"{'M1': 100.0, 'M2': 1.0}"
+final fit on,train
+bootstrap,"2000 resamples by match, seed 42"
