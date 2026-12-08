@@ -9,7 +9,7 @@ from sklearn.compose import ColumnTransformer
 from sklearn.preprocessing import OneHotEncoder, StandardScaler
 from sklearn.linear_model import LogisticRegression
 from sklearn.model_selection import GroupKFold
-from sklearn.metrics import log_loss, brier_score_loss, roc_auc_score
+from sklearn.metrics import log_loss, brier_score_loss, roc_auc_score, roc_curve
 show_table = print
 pd.set_option('display.max_columns', 60)
 pd.set_option('display.width', 200)
@@ -190,3 +190,150 @@ for fit_indices, score_indices in cv_splits:
 print('Cross-validation folds also keep matches separate')
 show_table(dataset.groupby('split').agg(corners=(LABEL_COLUMN, 'size'), matches=('match_id', 'nunique'), shot_rate=(LABEL_COLUMN, 'mean')).round(3))
 
+#step6: Evaluate using log loss, Brier score, and ROC AUC. Log loss and Brier score are proper scoring rules that reward accurate probability estimates. ROC AUC measures the ability to rank corners by their likelihood of resulting in a shot, but does not evaluate the quality of the probability estimates themselves.
+print('Each model on the test split (point value, then 95% interval):')
+show_table(test_metric_table)
+
+def save_calibration_plot(actual_values, prediction_sets, chart_title, image_filename, number_of_bins=5):
+    # Save the figure rather than opening a window, then close it to free resources.
+    figure, (calibration_axis, histogram_axis) = plt.subplots(2, 1, figsize=(6.5, 7), height_ratios=[3, 1], sharex=True)
+    plot_limit = max(0.6, max((np.max(probabilities) for probabilities in prediction_sets.values())) + 0.05)
+    calibration_axis.plot([0, plot_limit], [0, plot_limit], ls='--', color='#aaaaaa', lw=1, label='Perfect calibration')
+    for model_name, probabilities in prediction_sets.items():
+        if model_name.startswith('M0'):
+            calibration_axis.axhline(np.mean(actual_values), color=PLOT_COLORS[model_name], lw=1, ls=':', label=f'Observed shot rate ({np.mean(actual_values):.2f})')
+            continue
+        probability_bins = pd.qcut(pd.Series(probabilities).rank(method='first'), number_of_bins, labels=False)
+        binned_data = pd.DataFrame({'y': np.asarray(actual_values), 'p': probabilities, 'bin': probability_bins}).groupby('bin')
+        calibration_axis.plot(binned_data['p'].mean(), binned_data['y'].mean(), marker='o', ms=7, lw=2, color=PLOT_COLORS[model_name], label=model_name)
+        histogram_axis.hist(probabilities, bins=24, range=(0, plot_limit), histtype='step', lw=2, color=PLOT_COLORS[model_name])
+    calibration_axis.set_xlim(0, plot_limit)
+    calibration_axis.set_ylim(0, plot_limit)
+    calibration_axis.set_ylabel('Observed shot rate')
+    calibration_axis.set_title(chart_title)
+    calibration_axis.legend(frameon=False, fontsize=9, loc='upper left')
+    histogram_axis.set_xlabel('Predicted probability of a shot')
+    histogram_axis.set_ylabel('Corners')
+    plt.tight_layout()
+    figure.savefig(os.path.join(OUTPUT_DIR, image_filename), dpi=150)
+    plt.close(figure)
+save_calibration_plot(test_data[LABEL_COLUMN], test_predictions, 'Calibration on the test split', 'calibration_test.png')
+
+def save_metric_comparison(metrics_table):
+    # Plot each test metric with its match-bootstrap 95% confidence interval.
+    metric_specs = [
+        ('log_loss', 'Log loss', 'Lower is better'),
+        ('brier', 'Brier score', 'Lower is better'),
+        ('roc_auc', 'ROC-AUC', 'Higher is better')
+    ]
+    model_names = metrics_table.index.tolist()
+    figure, axes = plt.subplots(1, 3, figsize=(13, 4))
+    for axis, (metric_name, title, direction) in zip(axes, metric_specs):
+        values = metrics_table[metric_name].to_numpy(dtype=float)
+        lower = metrics_table[f'{metric_name}_lo'].to_numpy(dtype=float)
+        upper = metrics_table[f'{metric_name}_hi'].to_numpy(dtype=float)
+        errors = np.vstack([values - lower, upper - values])
+        positions = np.arange(len(model_names))
+        axis.bar(positions, values, color=[PLOT_COLORS.get(name, '#888888') for name in model_names], alpha=0.85)
+        axis.errorbar(positions, values, yerr=errors, fmt='none', ecolor='#333333', capsize=4, linewidth=1)
+        axis.set_xticks(positions, model_names, rotation=25, ha='right')
+        axis.set_title(title)
+        axis.set_ylabel('Score')
+        axis.text(0.02, 0.97, direction, transform=axis.transAxes, va='top', fontsize=8, color='#555555')
+    figure.suptitle('Test-set model metrics with 95% match-bootstrap intervals')
+    figure.tight_layout()
+    figure.savefig(os.path.join(OUTPUT_DIR, 'test_metric_comparison.png'), dpi=150)
+    plt.close(figure)
+
+def save_roc_plot(actual_values, prediction_sets):
+    # Show how well each learned model separates shot and no-shot sequences.
+    figure, axis = plt.subplots(figsize=(6.5, 6))
+    axis.plot([0, 1], [0, 1], linestyle='--', color='#aaaaaa', label='Chance level')
+    if len(np.unique(actual_values)) == 2:
+        for model_name, probabilities in prediction_sets.items():
+            if model_name.startswith('M0'):
+                continue
+            false_positive_rate, true_positive_rate, _ = roc_curve(actual_values, probabilities)
+            area = roc_auc_score(actual_values, probabilities)
+            axis.plot(false_positive_rate, true_positive_rate, lw=2, color=PLOT_COLORS[model_name], label=f'{model_name} (AUC = {area:.3f})')
+        axis.set_xlabel('False positive rate')
+        axis.set_ylabel('True positive rate')
+        axis.set_title('ROC curves on the test split')
+        axis.legend(frameon=False, loc='lower right')
+    else:
+        axis.text(0.5, 0.5, 'ROC curve unavailable: test split contains only one outcome class', ha='center', va='center', wrap=True)
+        axis.set_title('ROC curves on the test split')
+    axis.set_xlim(0, 1)
+    axis.set_ylim(0, 1.02)
+    figure.tight_layout()
+    figure.savefig(os.path.join(OUTPUT_DIR, 'roc_curve_test.png'), dpi=150)
+    plt.close(figure)
+
+save_metric_comparison(test_metric_table)
+save_roc_plot(test_data[LABEL_COLUMN], test_predictions)
+
+#step7: compare models with and without destination, length, and angle features. This is a check that the model is not overfitting to the training data.
+show_table(test_difference_table.loc[['M2 - M1']])
+show_table(classify_comparisons(test_difference_table.loc[['M2 - M1']]))
+
+#Step8: test whether 360-degree setup features improve prediction
+SETUP_FEATURE_COLUMNS = ['attackers_z1', 'attackers_z2', 'attackers_z4', 'attackers_z5', 'defenders_z1', 'defenders_z2', 'defenders_z4', 'defenders_z5']
+VISIBILITY_COLUMNS = ['coverage_z1', 'coverage_z2', 'coverage_z4', 'coverage_z5']
+setup_data = pd.read_csv(SETUP_FILE)
+visible_setup_rows = setup_data[setup_data[VISIBILITY_COLUMNS].ge(0.95 - 1e-09).all(axis=1)]
+setup_dataset = dataset.merge(visible_setup_rows[['corner_id'] + SETUP_FEATURE_COLUMNS], on='corner_id', how='inner')
+assert len(setup_dataset) == len(visible_setup_rows), 'Some corner_ids did not match between the two files'
+print(f"Eligible corners (>= 95% visible): {len(setup_dataset)} in {setup_dataset['match_id'].nunique()} matches")
+show_table(setup_dataset.groupby('split').agg(corners=(LABEL_COLUMN, 'size'), matches=('match_id', 'nunique'), shot_rate=(LABEL_COLUMN, 'mean')).round(3))
+SETUP_MODELS = {'M2 subset': MODEL_FEATURES['M2'], 'M4': {'cat': MODEL_FEATURES['M2']['cat'], 'num': MODEL_FEATURES['M2']['num'] + SETUP_FEATURE_COLUMNS}}
+SETUP_REGULARIZATION = selected_values['M2']
+setup_comparisons = [('M4', 'M2 subset'), ('M4', 'M0 base rate'), ('M2 subset', 'M0 base rate')]
+setup_training_data = setup_dataset[setup_dataset['split'] == 'train'] if FINAL_TRAINING_SET == 'train' else setup_dataset[setup_dataset['split'].isin(['train', 'validation'])]
+setup_test_data = setup_dataset[setup_dataset['split'] == 'test'].reset_index(drop=True)
+# a) Evaluate on the held-out test corners with sufficient 360 coverage.
+setup_test_predictions = {'M0 base rate': np.full(len(setup_test_data), setup_training_data[LABEL_COLUMN].mean())}
+setup_test_predictions.update({n: shot_probabilities(build_classifier(feature_spec, SETUP_REGULARIZATION).fit(setup_training_data, setup_training_data[LABEL_COLUMN]), setup_test_data) for n, feature_spec in SETUP_MODELS.items()})
+setup_test_metrics, setup_test_differences = match_bootstrap(setup_test_data, setup_test_predictions, setup_comparisons)
+print(f"\n(1) Test split: {len(setup_test_data)} corners in {setup_test_data['match_id'].nunique()} matches")
+show_table(setup_test_metrics)
+show_table(setup_test_differences)
+show_table(classify_comparisons(setup_test_differences))
+# b) Generate grouped out-of-fold predictions for every eligible corner.
+out_of_fold_predictions = {n: np.zeros(len(setup_dataset)) for n in ['M0 base rate', 'M2 subset', 'M4']}
+for fit_indices, te_idx in GroupKFold(n_splits=5).split(setup_dataset, setup_dataset[LABEL_COLUMN], groups=setup_dataset['match_id']):
+    fit_frame, te = (setup_dataset.iloc[fit_indices], setup_dataset.iloc[te_idx])
+    out_of_fold_predictions['M0 base rate'][te_idx] = fit_frame[LABEL_COLUMN].mean()
+    for n, feature_spec in SETUP_MODELS.items():
+        out_of_fold_predictions[n][te_idx] = shot_probabilities(build_classifier(feature_spec, SETUP_REGULARIZATION).fit(fit_frame, fit_frame[LABEL_COLUMN]), te)
+setup_cv_metrics, setup_cv_differences = match_bootstrap(setup_dataset, out_of_fold_predictions, setup_comparisons)
+print(f"\n(2) Grouped 5-fold CV: {len(setup_dataset)} corners in {setup_dataset['match_id'].nunique()} matches")
+show_table(setup_cv_metrics)
+show_table(setup_cv_differences)
+show_table(classify_comparisons(setup_cv_differences))
+save_calibration_plot(setup_dataset[LABEL_COLUMN], out_of_fold_predictions, 'Calibration, 360 subset (grouped CV)', 'calibration_setup_cv.png')
+setup_test_metrics.to_csv(os.path.join(OUTPUT_DIR, 'setup_test_results.csv'))
+setup_test_differences.to_csv(os.path.join(OUTPUT_DIR, 'setup_test_differences.csv'))
+setup_cv_metrics.to_csv(os.path.join(OUTPUT_DIR, 'setup_cv_results.csv'))
+setup_cv_differences.to_csv(os.path.join(OUTPUT_DIR, 'setup_cv_differences.csv'))
+
+#step 9: evaluate transfer to later matches and a held out competition. This is a check that the model is not overfitting to the training data.
+HOLDOUT_SCHEMES = {'Group stage -> knockouts': (dataset['competition_stage'] == 'Group Stage', dataset['competition_stage'] != 'Group Stage'), 'Euro 2020 -> World Cup 2022': (dataset['split_competition'] == 'train_holdout', dataset['split_competition'] == 'test_holdout')}
+holdout_results = []
+for evaluation_name, (training_mask, testing_mask) in HOLDOUT_SCHEMES.items():
+    fit_frame, te = (dataset[training_mask].reset_index(drop=True), dataset[testing_mask].reset_index(drop=True))
+    prediction_sets = {'M0 base rate': np.full(len(te), fit_frame[LABEL_COLUMN].mean())}
+    prediction_sets.update({n: shot_probabilities(build_classifier(feature_spec, selected_values[n]).fit(fit_frame, fit_frame[LABEL_COLUMN]), te) for n, feature_spec in MODEL_FEATURES.items()})
+    result_table, difference_table = match_bootstrap(te, prediction_sets, [('M1', 'M0 base rate'), ('M2', 'M0 base rate'), ('M2', 'M1')])
+    print(f"\n{evaluation_name}: train {len(fit_frame)} corners (shot rate {fit_frame[LABEL_COLUMN].mean():.3f}), test {len(te)} corners in {te['match_id'].nunique()} matches (shot rate {te[LABEL_COLUMN].mean():.3f})")
+    show_table(result_table)
+    show_table(difference_table)
+    show_table(classify_comparisons(difference_table))
+    save_calibration_plot(te[LABEL_COLUMN], prediction_sets, f'Calibration: {evaluation_name}', 'calibration_' + evaluation_name.split(' ->')[0].lower().replace(' ', '_') + '_holdout.png')
+    holdout_results += [result_table.assign(scheme=evaluation_name), difference_table.assign(scheme=evaluation_name)]
+pd.concat(holdout_results).to_csv(os.path.join(OUTPUT_DIR, 'holdout_results.csv'))
+
+#step 10: combine the model comparison verdicts 
+comparison_summary = pd.concat([classify_comparisons(test_difference_table).assign(evaluation='Random test split'), classify_comparisons(setup_cv_differences).assign(evaluation='360 subset, grouped CV'), classify_comparisons(setup_test_differences).assign(evaluation='360 subset, test split')] + [classify_comparisons(counts.drop(columns='scheme')).assign(evaluation=counts['scheme'].iloc[0]) for counts in holdout_results[1::2]]).rename_axis('comparison').reset_index()[['evaluation', 'comparison', 'verdict']]
+comparison_summary.to_csv(os.path.join(OUTPUT_DIR, 'summary.csv'), index=False)
+show_table(comparison_summary)
+print('All outputs saved to', OUTPUT_DIR)
