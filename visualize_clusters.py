@@ -926,8 +926,11 @@ def plot_competition_distribution(assignments):
 #Cluster distribution by team
 def plot_team_distribution(assignments):
     counts = pd.crosstab(
-        assignments["attacking_team"],
-        assignments["cluster"]
+    [
+        assignments["competition"],
+        assignments["attacking_team"]
+    ],
+    assignments["cluster"]
     ).reindex(
         columns=[0, 1],
         fill_value=0
@@ -1003,8 +1006,8 @@ def plot_team_distribution(assignments):
     ax.set_yticks(positions)
 
     ax.set_yticklabels([
-        f"{team} (n={int(row['total_corners'])})"
-        for team, row in eligible.iterrows()
+        f"{team} – {competition} (n={int(row['total_corners'])})"
+        for (competition, team), row in eligible.iterrows()
     ])
 
     ax.set_xlim(0, 100)
