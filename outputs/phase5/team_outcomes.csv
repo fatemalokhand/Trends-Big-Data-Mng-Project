@@ -1,0 +1,67 @@
+team,competition,sample,group,outcome,n,count,rate,ci_lower,ci_upper
+Spain,Euro 2020,all_pass_corners,all,shot,47,14,0.2978723404255319,0.1865125050460484,0.4397767391904607
+Spain,Euro 2020,all_pass_corners,all,any_goal,47,3,0.06382978723404255,0.021945385205433238,0.17162614183124442
+Spain,Euro 2020,all_pass_corners,all,second_phase_shot,47,4,0.0851063829787234,0.033594123457925534,0.1993153778696459
+Spain,Euro 2020,spatial_corners,all,shot,26,11,0.4230769230769231,0.2554444331365656,0.6105138625340829
+Spain,Euro 2020,spatial_corners,all,any_goal,26,1,0.038461538461538464,0.006821984993543487,0.18892778903034763
+Spain,Euro 2020,spatial_corners,all,second_phase_shot,26,2,0.07692307692307693,0.0213550884722762,0.24141553771629065
+Spain,Euro 2020,delivery_type,inswinging,shot,16,6,0.375,0.1848123255886363,0.6135895945449727
+Spain,Euro 2020,delivery_type,inswinging,any_goal,16,1,0.0625,0.011119344764642547,0.28328737570298945
+Spain,Euro 2020,delivery_type,inswinging,second_phase_shot,16,1,0.0625,0.011119344764642547,0.28328737570298945
+Spain,Euro 2020,delivery_type,outswinging,shot,16,6,0.375,0.1848123255886363,0.6135895945449727
+Spain,Euro 2020,delivery_type,outswinging,any_goal,16,1,0.0625,0.011119344764642547,0.28328737570298945
+Spain,Euro 2020,delivery_type,outswinging,second_phase_shot,16,2,0.125,0.03497748774324044,0.36022827265758695
+Spain,Euro 2020,delivery_type,short,shot,15,2,0.13333333333333333,0.03736125910306534,0.3788198283232237
+Spain,Euro 2020,delivery_type,short,any_goal,15,1,0.06666666666666667,0.011866895493268553,0.2981652987378003
+Spain,Euro 2020,delivery_type,short,second_phase_shot,15,1,0.06666666666666667,0.011866895493268553,0.2981652987378003
+Spain,Euro 2020,spatial_cluster,Deep central,shot,13,6,0.46153846153846156,0.23206067809538303,0.70856204285494
+Spain,Euro 2020,spatial_cluster,Deep central,any_goal,13,0,0.0,0.0,0.22809537235419847
+Spain,Euro 2020,spatial_cluster,Deep central,second_phase_shot,13,1,0.07692307692307693,0.013710421242556586,0.333139509210996
+Spain,Euro 2020,spatial_cluster,Goal-side central,shot,13,5,0.38461538461538464,0.17709707797762567,0.6447710848733432
+Spain,Euro 2020,spatial_cluster,Goal-side central,any_goal,13,1,0.07692307692307693,0.013710421242556586,0.333139509210996
+Spain,Euro 2020,spatial_cluster,Goal-side central,second_phase_shot,13,1,0.07692307692307693,0.013710421242556586,0.333139509210996
+Argentina,World Cup 2022,all_pass_corners,all,shot,38,12,0.3157894736842105,0.19084603675596176,0.4745575989060954
+Argentina,World Cup 2022,all_pass_corners,all,any_goal,38,1,0.02631578947368421,0.004660587685768797,0.13494876115952134
+Argentina,World Cup 2022,all_pass_corners,all,second_phase_shot,38,2,0.05263157894736842,0.014554208147292413,0.17285462131770382
+Argentina,World Cup 2022,spatial_corners,all,shot,14,2,0.14285714285714285,0.04009392127146488,0.39941379496970353
+Argentina,World Cup 2022,spatial_corners,all,any_goal,14,0,0.0,2.7755575615628914e-17,0.21531080273763586
+Argentina,World Cup 2022,spatial_corners,all,second_phase_shot,14,0,0.0,2.7755575615628914e-17,0.21531080273763586
+Argentina,World Cup 2022,delivery_type,inswinging,shot,10,0,0.0,0.0,0.27753279986288926
+Argentina,World Cup 2022,delivery_type,inswinging,any_goal,10,0,0.0,0.0,0.27753279986288926
+Argentina,World Cup 2022,delivery_type,inswinging,second_phase_shot,10,0,0.0,0.0,0.27753279986288926
+Argentina,World Cup 2022,delivery_type,outswinging,shot,17,7,0.4117647058823529,0.2161105679021481,0.6399455735700021
+Argentina,World Cup 2022,delivery_type,outswinging,any_goal,17,0,0.0,0.0,0.18431813500885186
+Argentina,World Cup 2022,delivery_type,outswinging,second_phase_shot,17,2,0.11764705882352941,0.03287977376379267,0.3433635059488588
+Argentina,World Cup 2022,delivery_type,short,shot,11,5,0.45454545454545453,0.2127127162245977,0.719908462590678
+Argentina,World Cup 2022,delivery_type,short,any_goal,11,1,0.09090909090909091,0.016232172885884855,0.3773584364515957
+Argentina,World Cup 2022,delivery_type,short,second_phase_shot,11,0,0.0,0.0,0.2588329669680318
+Argentina,World Cup 2022,spatial_cluster,Deep central,shot,5,1,0.2,0.036224108632430196,0.6244653702374748
+Argentina,World Cup 2022,spatial_cluster,Deep central,any_goal,5,0,0.0,0.0,0.43448246478317487
+Argentina,World Cup 2022,spatial_cluster,Deep central,second_phase_shot,5,0,0.0,0.0,0.43448246478317487
+Argentina,World Cup 2022,spatial_cluster,Goal-side central,shot,9,1,0.1111111111111111,0.019890887638544935,0.4349997055766561
+Argentina,World Cup 2022,spatial_cluster,Goal-side central,any_goal,9,0,0.0,2.7755575615628914e-17,0.29914504841954415
+Argentina,World Cup 2022,spatial_cluster,Goal-side central,second_phase_shot,9,0,0.0,2.7755575615628914e-17,0.29914504841954415
+France,World Cup 2022,all_pass_corners,all,shot,38,19,0.5,0.348499283643951,0.651500716356049
+France,World Cup 2022,all_pass_corners,all,any_goal,38,2,0.05263157894736842,0.014554208147292413,0.17285462131770382
+France,World Cup 2022,all_pass_corners,all,second_phase_shot,38,8,0.21052631578947367,0.11074791842995876,0.363457794753274
+France,World Cup 2022,spatial_corners,all,shot,14,7,0.5,0.26799202452413634,0.7320079754758637
+France,World Cup 2022,spatial_corners,all,any_goal,14,0,0.0,2.7755575615628914e-17,0.21531080273763586
+France,World Cup 2022,spatial_corners,all,second_phase_shot,14,2,0.14285714285714285,0.04009392127146488,0.39941379496970353
+France,World Cup 2022,delivery_type,inswinging,shot,18,10,0.5555555555555556,0.33716415642042774,0.7544048187299437
+France,World Cup 2022,delivery_type,inswinging,any_goal,18,1,0.05555555555555555,0.009875190978303083,0.257573007818726
+France,World Cup 2022,delivery_type,inswinging,second_phase_shot,18,4,0.2222222222222222,0.09000928108601691,0.45214584316212625
+France,World Cup 2022,delivery_type,outswinging,shot,14,9,0.6428571428571429,0.38764423103907397,0.8365526824644587
+France,World Cup 2022,delivery_type,outswinging,any_goal,14,1,0.07142857142857142,0.012722215247890939,0.3146870442415113
+France,World Cup 2022,delivery_type,outswinging,second_phase_shot,14,4,0.2857142857142857,0.11721378644576921,0.5464908432989319
+France,World Cup 2022,delivery_type,short,shot,5,0,0.0,0.0,0.43448246478317487
+France,World Cup 2022,delivery_type,short,any_goal,5,0,0.0,0.0,0.43448246478317487
+France,World Cup 2022,delivery_type,short,second_phase_shot,5,0,0.0,0.0,0.43448246478317487
+France,World Cup 2022,delivery_type,straight,shot,1,0,0.0,0.0,0.7934506856227627
+France,World Cup 2022,delivery_type,straight,any_goal,1,0,0.0,0.0,0.7934506856227627
+France,World Cup 2022,delivery_type,straight,second_phase_shot,1,0,0.0,0.0,0.7934506856227627
+France,World Cup 2022,spatial_cluster,Deep central,shot,10,5,0.5,0.23659309051256394,0.7634069094874361
+France,World Cup 2022,spatial_cluster,Deep central,any_goal,10,0,0.0,0.0,0.27753279986288926
+France,World Cup 2022,spatial_cluster,Deep central,second_phase_shot,10,1,0.1,0.017876213095072924,0.40415002679523854
+France,World Cup 2022,spatial_cluster,Goal-side central,shot,4,2,0.5,0.15003898915214947,0.8499610108478506
+France,World Cup 2022,spatial_cluster,Goal-side central,any_goal,4,0,0.0,0.0,0.4898908364545974
+France,World Cup 2022,spatial_cluster,Goal-side central,second_phase_shot,4,1,0.25,0.0455872608097006,0.6993581574175982

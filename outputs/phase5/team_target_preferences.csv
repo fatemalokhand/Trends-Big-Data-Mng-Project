@@ -1,0 +1,19 @@
+team,competition,target_zone,count,percentage,sample_size
+Spain,Euro 2020,penalty_spot_area,17,36.17021276595745,47
+Spain,Euro 2020,outside_box,12,25.53191489361702,47
+Spain,Euro 2020,near_post,6,12.76595744680851,47
+Spain,Euro 2020,near_box_wide,5,10.638297872340425,47
+Spain,Euro 2020,central_six_yard,3,6.382978723404255,47
+Spain,Euro 2020,edge_of_box,2,4.25531914893617,47
+Spain,Euro 2020,far_box_wide,1,2.127659574468085,47
+Spain,Euro 2020,far_post,1,2.127659574468085,47
+Argentina,World Cup 2022,outside_box,12,31.57894736842105,38
+Argentina,World Cup 2022,penalty_spot_area,12,31.57894736842105,38
+Argentina,World Cup 2022,near_post,9,23.684210526315788,38
+Argentina,World Cup 2022,central_six_yard,3,7.894736842105263,38
+Argentina,World Cup 2022,near_box_wide,2,5.263157894736842,38
+France,World Cup 2022,penalty_spot_area,20,52.63157894736842,38
+France,World Cup 2022,near_post,7,18.421052631578945,38
+France,World Cup 2022,outside_box,6,15.789473684210526,38
+France,World Cup 2022,near_box_wide,3,7.894736842105263,38
+France,World Cup 2022,central_six_yard,2,5.263157894736842,38
