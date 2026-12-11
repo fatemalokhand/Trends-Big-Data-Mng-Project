@@ -342,3 +342,133 @@ Phase 3 identified two reproducible and interpretable spatial corner setups usin
 Deep central and goal-side central setups exhibit consistent differences in delivery technique and target location. However, neither setup demonstrates a statistically significant advantage in shot production within the analyzed dataset.
 
 The findings provide a structured spatial representation of corner setups and a foundation for evaluating the incremental predictive value of spatial features in Phase 4.
+
+
+## Spatial Sample Selection and Potential Selection Bias
+
+To assess whether the spatial clustering sample is representative of the overall corner dataset, we compared delivery-type distributions between corners included in and excluded from the primary clustering analysis.
+
+Of the 1,032 detected corners, 1,030 were pass-type corners, 558 had available StatsBomb 360 freeze frames, 534 satisfied the overall visibility requirement, and 513 satisfied the final zone-level visibility requirements.
+
+| Delivery type | Total corners | Included | Excluded | Retention rate |
+|---|---:|---:|---:|---:|
+| Inswinging | 426 | 235 | 191 | 55.16% |
+| Outswinging | 379 | 214 | 165 | 56.46% |
+| Short | 192 | 46 | 146 | 23.96% |
+| Straight | 33 | 18 | 15 | 54.55% |
+| Total | 1,030 | 513 | 517 | 49.81% |
+
+Short and straight deliveries collectively accounted for 21.84% of all pass-type corners but only 12.48% of the primary clustering sample. Further examination revealed that this difference was primarily driven by short corners, which had a substantially lower retention rate of 23.96%, compared with approximately 55–56% for other delivery types.
+
+An exploratory chi-square test of independence indicated a statistically significant association between delivery type and inclusion in the clustering sample (p = 1.204 × 10⁻¹³, Cramér's V = 0.248). This test does not account for within-match dependence.
+
+These findings indicate that the primary spatial clustering sample is more representative of conventional inswinging and outswinging deliveries than short-corner routines. Consequently, the identified spatial setups and their associated outcomes should not be generalized to all corner deliveries without acknowledging this limitation. The analysis does not establish the specific cause of the lower retention rate for short corners.
+
+### Generated Outputs
+
+- `outputs/phase3/selection_bias/sample_flow.csv`
+- `outputs/phase3/selection_bias/delivery_counts_by_stage.csv`
+- `outputs/phase3/selection_bias/delivery_percentages_by_stage.csv`
+- `outputs/phase3/selection_bias/included_vs_excluded.csv`
+- `outputs/phase3/selection_bias/selection_association.csv`
+- `outputs/phase3/selection_bias/delivery_composition.png`
+
+### Reproduction
+
+```bash
+python3 analyze_360_selection.py
+```
+
+
+## Combined Spatial Setup and Delivery Analysis
+
+To investigate whether combining spatial setups with delivery characteristics reveals additional tactical patterns, we examined four corner routines formed by combining the two identified spatial clusters (Deep central and Goal-side central) with inswinging and outswinging deliveries.
+
+The analysis included 449 of the 513 clustered corners (87.52%). Short and straight deliveries were excluded from this comparison.
+
+| Spatial setup | Delivery type | Corners | Shots | Shot rate | 95% Wilson CI |
+|---|---|---:|---:|---:|---:|
+| Deep central | Inswinging | 93 | 28 | 30.11% | 21.73–40.07% |
+| Deep central | Outswinging | 121 | 42 | 34.71% | 26.82–43.55% |
+| Goal-side central | Inswinging | 142 | 39 | 27.46% | 20.79–35.33% |
+| Goal-side central | Outswinging | 93 | 34 | 36.56% | 27.49–46.70% |
+
+Outswinging deliveries exhibited higher observed shot rates within both spatial clusters. The difference between outswinging and inswinging deliveries was approximately 4.60 percentage points within the Deep central cluster and 9.09 percentage points within the Goal-side central cluster.
+
+The Goal-side central outswinging routine produced the highest observed shot rate (36.56%), whereas the Goal-side central inswinging routine produced the lowest (27.46%). However, the latter recorded the highest mean expected goals per corner (0.0402), illustrating that shot frequency and expected attacking threat do not necessarily follow the same pattern.
+
+These findings suggest that combining spatial positioning and delivery characteristics provides a more detailed description of corner routines. Nevertheless, the wide confidence intervals and relatively small subgroup sample sizes prevent strong conclusions about the superiority of individual routines. The analysis is exploratory and does not formally test an interaction between spatial setup and delivery type. Furthermore, the Wilson confidence intervals do not account for within-match dependence.
+
+The results provide additional descriptive information that can support the team-specific scouting dossiers.
+
+### Generated Outputs
+
+- `outputs/phase3/outcomes/combined_corner_routines.csv`
+- `outputs/phase3/outcomes/combined_corner_routines.png`
+
+### Reproduction
+
+```bash
+python3 analyze_corner_routines.py
+```
+
+
+## Interpretation of Outcome Effect Size and Uncertainty
+
+The match-clustered logistic regression produced an adjusted odds ratio of 1.024 (95% CI: 0.677–1.548, p = 0.911) for the association between spatial cluster membership and shot production.
+
+To provide a more interpretable measure of the uncertainty, the odds ratio and its confidence bounds were converted into illustrative differences in shot probability using the observed Deep central shot rate of 31.35% as a fixed reference probability.
+
+| Metric | Value |
+|---|---:|
+| Reference shot probability | 31.35% |
+| Adjusted odds ratio | 1.024 |
+| 95% odds ratio confidence interval | 0.677–1.548 |
+| Illustrative shot-rate difference | +0.51 percentage points |
+| Illustrative lower confidence bound | −7.72 percentage points |
+| Illustrative upper confidence bound | +10.06 percentage points |
+
+Although the estimated difference is close to zero, the confidence interval remains compatible with potentially meaningful differences in shot probability. Therefore, the absence of a statistically significant association should not be interpreted as evidence that the two spatial setups are equally effective.
+
+The available sample does not provide sufficient precision to rule out smaller or moderately sized associations between spatial positioning and shot production.
+
+This probability conversion is illustrative and conditional on the selected reference probability. It should not be interpreted as a directly estimated marginal or causal effect.
+
+### Generated Output
+
+- `outputs/phase3/outcomes/cluster_effect_interpretation.csv`
+
+### Reproduction
+
+```bash
+python3 interpret_cluster_effect.py
+```
+
+## Team-Tournament Spatial Setup Analysis
+
+To avoid pooling tactical behaviours across different competitions, team-level spatial cluster distributions were calculated separately for each team-tournament combination. This accounts for potential changes in personnel, coaching strategies, and tactical approaches between tournaments.
+
+The primary clustering dataset contained 513 corners distributed across 55 team-tournament combinations. Of these, 22 combinations had at least 10 eligible spatial corners and were included in the team-level cluster distribution visualization.
+
+All team-tournament combinations were retained in the accompanying CSV, including those below the visualization threshold.
+
+The results reveal variation in spatial setup preferences across teams. For example, at Euro 2020:
+
+- England used the Deep central setup in 18 of 19 eligible corners (94.74%).
+- Belgium used the Goal-side central setup in 10 of 12 eligible corners (83.33%).
+- Denmark used the Goal-side central setup in 15 of 19 eligible corners (78.95%).
+
+These differences demonstrate the potential descriptive and scouting value of spatial clustering, even in the absence of a statistically significant association between cluster membership and shot production.
+
+The minimum threshold of 10 eligible corners was retained for visualization purposes to reduce the influence of very small samples. This threshold is not a statistical guarantee of reliable tactical preferences. Team-level distributions should therefore be interpreted descriptively, with consideration of sample size and spatial sample selection bias.
+
+### Generated Outputs
+
+- `outputs/phase3/visualizations/team_cluster_distribution.csv`
+- `outputs/phase3/visualizations/07_cluster_distribution_team.png`
+
+### Reproduction
+
+```bash
+python3 visualize_clusters.py
+```
