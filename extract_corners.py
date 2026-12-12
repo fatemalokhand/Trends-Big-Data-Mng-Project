@@ -264,6 +264,8 @@ def first_contact(seq, team):
         t = name(e.get("type"))
         if t in NOT_ON_BALL:
             continue
+        if t == "Ball Receipt*" and name(e.get("ball_receipt", {}).get("outcome")) == "Incomplete":
+            continue
         if t in {"Foul Committed", "Offside"}:
             return "none", t
         return ("attack" if name(e.get("team")) == team else "defence"), t

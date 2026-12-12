@@ -126,21 +126,22 @@ A penalty is a new set piece, so the corner sequence ends at the foul and the pe
 
 | Side | n | Shots | Rate | 95% CI |
 |---|---:|---:|---:|---|
-| attack | 643 | 284 | 44.2% | 40.4% - 48.0% |
-| defence | 360 | 52 | 14.4% | 11.2% - 18.5% |
-| none | 27 | 0 | 0.0% | 0.0% - 12.5% |
+| attack | 597 | 275 | 46.1% | 42.1% - 50.1% |
+| defence | 397 | 61 | 15.4% | 12.2% - 19.2% |
+| none | 36 | 0 | 0.0% | 0.0% - 9.6% |
 
 | First action type | n |
 |---|---:|
-| Ball Receipt* | 602 |
-| Clearance | 275 |
-| Goal Keeper | 70 |
-| Duel | 41 |
-| Foul Committed | 14 |
-| (none) | 13 |
-| Ball Recovery | 9 |
-| Block | 5 |
-| Interception | 1 |
+| Ball Receipt* | 463 |
+| Clearance | 303 |
+| Duel | 133 |
+| Goal Keeper | 76 |
+| Foul Committed | 22 |
+| (none) | 14 |
+| Ball Recovery | 10 |
+| Block | 6 |
+| Interception | 2 |
+| Pass | 1 |
 
 `first_contact` is the team of the first on-ball action after the kick (clearance, duel, ball receipt, shot, goalkeeper action, interception and similar). `none` means a foul, offside or boundary came before any on-ball action. It happens after the kick, so it is descriptive only and never a model input.
 
