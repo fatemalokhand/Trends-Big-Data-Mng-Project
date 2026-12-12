@@ -10,7 +10,10 @@ extractor checking itself. For every sampled corner it compares:
   shot_ok        shot within the primary 15 s sequence matches
   window_ok      shot within the 10 / 20 / 60 s windows matches
   goal_ok        goal within the sequence matches
-  contact_ok     first aerial-contest winner matches
+
+These 100 corners were used to find and fix the original errors, so agreement here is a
+regression check, not an independent accuracy estimate. Independent accuracy and first
+contact (first on-ball action after the kick) are audited in `audit_fresh.py`.
 
 It also reports how many of the 100 ORIGINAL extractions were wrong, by error
 category, as recorded by the reviewer.
@@ -39,11 +42,11 @@ from pathlib import Path
 BASE_DIR = Path(__file__).resolve().parent
 OUT = BASE_DIR / "outputs"
 MANUAL = BASE_DIR / "manual_audit_sample_completed.csv"
+REVIEWED = BASE_DIR / "audit_addendum_reviewed.csv"
 FOLDERS = {"World Cup 2022": BASE_DIR / "data" / "world_cup_2022" / "events",
            "Euro 2020": BASE_DIR / "data" / "euro_2020" / "events"}
 SEED = 42
 PER_CATEGORY = 5   # extra corners per hard-case category drawn from outside the manual sample
-CONTACT = {"attack": "attacking_team", "defence": "defending_team", "unknown": "unknown"}
 NO_TERMINAL = "not_applicable_15s_time_cap"
 
 
@@ -80,7 +83,6 @@ def part_a(seqs):
             "shot_ok": int(s["shot"]) == yes(m["shot_within_15s"]),
             "window_ok": all(int(s[f"shot_{w}s"]) == yes(m[f"shot_within_{w}s"]) for w in (10, 20, 60)),
             "goal_ok": int(s["goal"]) == yes(m["goal_within_sequence"]),
-            "contact_ok": CONTACT[s["first_contact"]] == m["first_contact_winner"],
         }
         rows.append({"corner_id": m["corner_id"], "found": 1,
                      "sampling_category": m["audit_sampling_category"],
@@ -186,14 +188,16 @@ def main():
     lines += [f"| {k} | {v} |" for k, v in orig.most_common()]
     lines += ["", "Corrections applied in `extract_corners.py`: no 10-action cap, shots do not end the sequence, "
               "possession compared by number and team, explicit restart / foul / offside / stoppage / period "
-              "boundaries, direct corner shots kept as a separate category, first contact from the first "
-              "aerial duel only, and every sequence event ID stored.", "",
-              "## Corrected extraction against the manual audit", "",
+              "boundaries, direct corner shots kept as a separate category, first contact as the first on-ball "
+              "action after the kick, and every sequence event ID stored.", "",
+              "## Corrected extraction against the manual audit (regression check, not independent)", "",
+              "These 100 corners were used to find and fix the errors, so agreement here does not estimate "
+              "accuracy. See `audit_fresh.py` for the independent audit.", "",
               f"Corners found in the new output: {len(found)} of {n}", "",
               "| Check | Agree | Rate | 95% CI |", "|---|---:|---:|---|"]
     for key, label in [("terminal_ok", "Terminal event"), ("count_ok", "Event count"),
                        ("shot_ok", "Shot within 15 s"), ("window_ok", "Shot within 10 / 20 / 60 s"),
-                       ("goal_ok", "Goal"), ("contact_ok", "First aerial-contest winner"),
+                       ("goal_ok", "Goal"),
                        ("all_ok", "All checks")]:
         k = sum(r[key] for r in found)
         lo, hi = wilson(k, len(found))
@@ -203,13 +207,20 @@ def main():
               "", "The manual sample was stratified toward difficult cases (old cutoff, shot outcome, "
               "clearance then shot, ground pass, foul or restart, missing technique), so its shot rate is "
               "higher than the full-data rate.", "",
-              "## Hard cases still to review (Part B)", "",
+              "## Hard cases (Part B)", "",
               "The manual sample contains no corner that wins another corner and no penalty. "
               f"`outputs/audit_addendum.csv` lists {len(chosen)} corners from outside the sample:", "",
               "| Hard case | Corners |", "|---|---:|"]
     lines += [f"| {k} | {v} |" for k, v in Counter(c["hard_case"] for c in chosen).items()]
-    lines += ["", "Status: **pending human review**. Fill `reviewer_ok`, `reviewer` and `notes` using "
-              "`outputs/audit_sheet.md`, then report how many were wrong and what was fixed."]
+    if REVIEWED.exists():
+        rev = read(REVIEWED)
+        done = [r for r in rev if r["reviewer_ok"].strip()]
+        n_bad = sum(1 for r in done if not yes(r["reviewer_ok"]))
+        lines += ["", f"Status: reviewed {len(done)} of {len(rev)} in `audit_addendum_reviewed.csv`; {n_bad} wrong."]
+    else:
+        lines += ["", "Status: **pending human review**. Fill `reviewer_ok`, `reviewer` and `notes` using "
+                  "`outputs/audit_sheet.md`, save the result as `audit_addendum_reviewed.csv` in the repo root "
+                  "(rerunning this script overwrites `outputs/audit_addendum.csv`), then rerun."]
     (OUT / "audit_report.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
     print("\n".join(lines))
 

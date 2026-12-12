@@ -215,8 +215,10 @@ def find_sequence(events, i, max_seconds=MAX_SECONDS, max_actions=MAX_ACTIONS):
 
 # Context, first contact, sensitivity windows
 
-TOUCH_SKIP = {"Pressure", "Duel", "Substitution", "Tactical Shift", "Injury Stoppage",
-              "Player Off", "Player On", "Bad Behaviour", "Foul Won"}
+# Records that are not an on-ball action. Everything else counts as a touch of the ball.
+NOT_ON_BALL = {"Pressure", "Substitution", "Tactical Shift", "Injury Stoppage", "Player Off",
+               "Player On", "Bad Behaviour", "Starting XI", "Half Start", "Half End",
+               "Foul Won", "Camera On", "Camera off", "Referee Ball-Drop"}
 
 
 def is_direct_corner_shot(e):
@@ -251,18 +253,21 @@ def score_before(events, i, team):
 
 
 def first_contact(seq, team):
-    """Winner of the first recorded aerial contest (manual-audit correction 7).
+    """First on-ball action after the kick, by either team (Dec 2026 feedback).
 
-    StatsBomb does not record the literal first touch. We use the first Duel in
-    the sequence: if it is "Aerial Lost", the other team won it. Otherwise, or
-    if there is no duel, the winner is "unknown". Descriptive only, not a feature.
+    Returns (side, event type). Side is "attack" or "defence" (the team on the event),
+    or "none" when a foul or offside comes before any on-ball action, or the sequence
+    is empty. For a duel, the team is the one logged on the duel event. This happens
+    after the kick, so it is descriptive only and never a model input.
     """
     for e in seq:
-        if name(e.get("type")) == "Duel":
-            if name(e.get("duel", {}).get("type")) == "Aerial Lost":
-                return "defence" if name(e.get("team")) == team else "attack"
-            return "unknown"
-    return "unknown"
+        t = name(e.get("type"))
+        if t in NOT_ON_BALL:
+            continue
+        if t in {"Foul Committed", "Offside"}:
+            return "none", t
+        return ("attack" if name(e.get("team")) == team else "defence"), t
+    return "none", ""
 
 
 def sensitivity_labels(events, i):
@@ -349,6 +354,7 @@ def main():
                 outcome = ("goal" if shot_goal else "own_goal" if s["own_goal"]
                            else "shot_no_goal" if shot else "no_shot")
                 xg = [sh.get("shot", {}).get("statsbomb_xg") or 0 for sh in shots]
+                fc, fc_type = ("attack", "Shot") if direct else first_contact(seq, team)
                 sequences.append({
                     "corner_id": cid,
                     "competition": competition,
@@ -373,7 +379,8 @@ def main():
                     "won_corner": int(s["reason"] == "restart_corner"),
                     "foul_by": "" if direct else foul_by(seq, team),
                     "penalty_awarded": 0 if direct else penalty_awarded(seq, team),
-                    "first_contact": "attack" if direct else first_contact(seq, team),
+                    "first_contact": fc,
+                    "first_contact_type": fc_type,
                     **sens,
                     # Direct corner shots are a separate category, kept out of the model.
                     "eligible": 0 if direct else 1,
@@ -451,13 +458,17 @@ def sensitivity_and_leakage(corners, sequences):
             f"| Penalty awarded | {sum(s['penalty_awarded'] for s in elig)} |",
             "", "A penalty is a new set piece, so the corner sequence ends at the foul and the penalty kick "
             "is not counted as a shot from the corner. Penalties are flagged in `penalty_awarded`."]
-    out += ["", "## First contact (first recorded aerial duel)", "",
-            "| Winner | n | Shots | Rate | 95% CI |", "|---|---:|---:|---:|---|"]
-    for side in ["attack", "defence", "unknown"]:
+    out += ["", "## First contact (first on-ball action after the kick)", "",
+            "| Side | n | Shots | Rate | 95% CI |", "|---|---:|---:|---:|---|"]
+    for side in ["attack", "defence", "none"]:
         g = [s for s in elig if s["first_contact"] == side]
         out.append(rate_row(side, sum(s["shot"] for s in g), len(g)))
-    out += ["", "StatsBomb does not record the literal first touch. `first_contact` is the winner of the first "
-            "recorded aerial duel, `unknown` otherwise. It happens after the kick, so it is descriptive only "
+    out += ["", "| First action type | n |", "|---|---:|"]
+    out += [f"| {t or '(none)'} | {k} |" for t, k in
+            Counter(s["first_contact_type"] for s in elig).most_common()]
+    out += ["", "`first_contact` is the team of the first on-ball action after the kick (clearance, duel, ball "
+            "receipt, shot, goalkeeper action, interception and similar). `none` means a foul, offside or "
+            "boundary came before any on-ball action. It happens after the kick, so it is descriptive only "
             "and never a model input.", "",
             "## Technique coding by data version", "", "| Data version | Raw technique | Coded as | n |",
             "|---|---|---|---:|"]
@@ -485,6 +496,7 @@ def write_validation_report(match_files, corners, sequences, audit):
     seq_ids = {s["corner_id"] for s in sequences}
     by_comp = Counter(c["competition"] for c in corners)
     matches_with_corners = len({(c["competition"], c["match_id"]) for c in corners})
+    n_elig = sum(s["eligible"] for s in sequences)
     checks = [
         ("Corner IDs unique", len(ids) == len(set(ids))),
         ("Every corner has exactly one delivery record", len(corners) == len(set(ids))),
@@ -501,6 +513,8 @@ def write_validation_report(match_files, corners, sequences, audit):
         ("Stored event IDs match the sequence event count",
          all(len(s["sequence_event_ids"].split(";")) == s["sequence_event_count"]
              if s["sequence_event_ids"] else s["sequence_event_count"] == 0 for s in sequences)),
+        ("First contact defined for nearly every eligible corner (none < 5%)",
+         sum(1 for s in sequences if s["eligible"] == 1 and s["first_contact"] == "none") < 0.05 * n_elig),
         ("Every corner has a label", all(s["outcome"] for s in sequences)),
     ]
     lines = ["# Phase 1 validation report", "",
