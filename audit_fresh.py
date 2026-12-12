@@ -1,0 +1,132 @@
+"""Independent audit: 50 random corners never used in the fixes, plus a second reviewer.
+
+Usage (repo root, after extract_corners.py and audit_corners.py):
+    python audit_fresh.py make    # draw the sample, write blind sheet and blank reviewer files
+    python audit_fresh.py score   # after reviewers fill in their CSVs
+
+Reviewers must not look at outputs/corner_sequences.csv. Do not edit the extractor to fix a
+disagreement in this sample; log it, and if a fix is needed draw a new sample with a new SEED.
+"""
+import csv
+import json
+import math
+import random
+import sys
+from pathlib import Path
+
+BASE = Path(__file__).resolve().parent
+OUT = BASE / "outputs"
+FOLDERS = {"World Cup 2022": BASE / "data" / "world_cup_2022" / "events",
+           "Euro 2020": BASE / "data" / "euro_2020" / "events"}
+SEED, N, N_SECOND = 2026, 50, 25
+FIELDS = ["last_event_id", "shot_15s", "goal", "first_contact", "notes"]
+
+
+def read(p):
+    return list(csv.DictReader(open(p, encoding="utf-8")))
+
+
+def write(p, rows):
+    with open(p, "w", newline="", encoding="utf-8") as f:
+        w = csv.DictWriter(f, fieldnames=rows[0].keys())
+        w.writeheader()
+        w.writerows(rows)
+
+
+def wilson(k, n, z=1.96):
+    p = k / n
+    d = 1 + z * z / n
+    c = (p + z * z / (2 * n)) / d
+    h = z * math.sqrt(p * (1 - p) / n + z * z / (4 * n * n)) / d
+    return max(0, c - h), min(1, c + h)
+
+
+def kappa(a, b):
+    n = len(a)
+    po = sum(x == y for x, y in zip(a, b)) / n
+    pe = sum((a.count(c) / n) * (b.count(c) / n) for c in set(a) | set(b))
+    return (po - pe) / (1 - pe) if pe < 1 else 1.0
+
+
+def sec(ts):
+    h, m, s = ts.split(":")
+    return int(h) * 3600 + int(m) * 60 + float(s)
+
+
+def make():
+    seqs = read(OUT / "corner_sequences.csv")
+    used = {r["corner_id"] for r in read(BASE / "manual_audit_sample_completed.csv")}
+    used |= {r["corner_id"] for r in read(OUT / "audit_addendum.csv")}
+    pool = sorted(s["corner_id"] for s in seqs if s["eligible"] == "1" and s["corner_id"] not in used)
+    rng = random.Random(SEED)
+    pick = rng.sample(pool, N)
+    second = set(rng.sample(pick, N_SECOND))
+    write(OUT / "audit_fresh_sample.csv", [{"corner_id": c, "second_reviewer": int(c in second)} for c in pick])
+    blank = lambda c: {"corner_id": c, **{f: "" for f in FIELDS}}
+    write(OUT / "audit_fresh_reviewer1.csv", [blank(c) for c in pick])
+    write(OUT / "audit_fresh_reviewer2.csv", [blank(c) for c in pick if c in second])
+    lines = ["# Blind audit sheet", "",
+             "No extractor labels are shown. For each corner, apply the rule in METHODOLOGY.md and record: "
+             "`last_event_id` (last event inside the sequence, or `none`), `shot_15s` (yes/no), `goal` (yes/no), "
+             "`first_contact` (attack/defence/none: first on-ball action after the kick).", ""]
+    cache = {}
+    for cid in pick:
+        comp = next(c for c in FOLDERS if cid.startswith(c + "_"))
+        match_id, eid = cid[len(comp) + 1:].split("_", 1)
+        if (comp, match_id) not in cache:
+            ev = json.load(open(FOLDERS[comp] / f"{match_id}.json", encoding="utf-8"))
+            cache[(comp, match_id)] = sorted(ev, key=lambda e: e.get("index", 0))
+        ev = cache[(comp, match_id)]
+        i = next(k for k, e in enumerate(ev) if e["id"] == eid)
+        t0 = sec(ev[i]["timestamp"])
+        lines += [f"## {cid}", f"Attacking team: {ev[i]['team']['name']}, period {ev[i]['period']}", "",
+                  "| # | +sec | Event ID | Type | Team | Poss | Poss team | Detail |", "|---:|---:|---|---|---|---:|---|---|"]
+        for n, e in enumerate(ev[i + 1:i + 60], 1):
+            if e["period"] != ev[i]["period"] or sec(e["timestamp"]) - t0 > 20:
+                break
+            ty = e["type"]["name"]
+            d = (e.get("shot", {}).get("outcome", {}).get("name", "") if ty == "Shot"
+                 else e.get("pass", {}).get("type", {}).get("name", "") if ty == "Pass"
+                 else e.get("duel", {}).get("type", {}).get("name", "") if ty == "Duel" else "")
+            lines.append(f"| {n} | {sec(e['timestamp']) - t0:.1f} | {e['id']} | {ty} | {e['team']['name']} | "
+                         f"{e.get('possession', '')} | {e.get('possession_team', {}).get('name', '')} | {d} |")
+        lines.append("")
+    (OUT / "audit_fresh_sheet.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+
+
+def score():
+    seqs = {s["corner_id"]: s for s in read(OUT / "corner_sequences.csv")}
+    r1 = {r["corner_id"]: r for r in read(OUT / "audit_fresh_reviewer1.csv")}
+    r2 = {r["corner_id"]: r for r in read(OUT / "audit_fresh_reviewer2.csv") if r["last_event_id"].strip()}
+    rows = []
+    for cid, r in r1.items():
+        s = seqs[cid]
+        ids = [x for x in s["sequence_event_ids"].split(";") if x]
+        ck = {"event_set": (ids[-1] if ids else "none") == (r["last_event_id"].strip() or "none"),
+              "shot": int(s["shot"]) == (r["shot_15s"].strip().lower() == "yes"),
+              "goal": int(s["goal"]) == (r["goal"].strip().lower() == "yes"),
+              "first_contact": s["first_contact"] == r["first_contact"].strip().lower()}
+        ck["all"] = all(ck.values())
+        rows.append({"corner_id": cid, **{k: int(v) for k, v in ck.items()}})
+    write(OUT / "audit_fresh_results.csv", rows)
+    n = len(rows)
+    L = ["# Independent audit (fresh random sample)", "", f"Corners: {n}. Reviewer 1 vs extractor.", "",
+         "| Check | Agree | Accuracy | 95% CI (Wilson) |", "|---|---:|---:|---|"]
+    for k in ("event_set", "shot", "goal", "first_contact", "all"):
+        p = sum(r[k] for r in rows)
+        lo, hi = wilson(p, n)
+        L.append(f"| {k} | {p}/{n} | {p / n:.1%} | {lo:.1%} - {hi:.1%} |")
+    if r2:
+        L += ["", f"## Inter-reviewer agreement (n = {len(r2)})", "", "| Field | Agreement | Cohen's kappa |", "|---|---:|---:|"]
+        for f in ("last_event_id", "shot_15s", "goal", "first_contact"):
+            a = [r1[c][f].strip().lower() for c in r2]
+            b = [r2[c][f].strip().lower() for c in r2]
+            L.append(f"| {f} | {sum(x == y for x, y in zip(a, b)) / len(a):.1%} | {kappa(a, b):.2f} |")
+    bad = [r["corner_id"] for r in rows if not r["all"]]
+    L += ["", f"Disagreements with the extractor: {len(bad)}"] + [f"- {b}" for b in bad]
+    (OUT / "audit_fresh_report.md").write_text("\n".join(L) + "\n", encoding="utf-8")
+    print("\n".join(L))
+
+
+if __name__ == "__main__":
+    {"make": make, "score": score}[sys.argv[1]]()
