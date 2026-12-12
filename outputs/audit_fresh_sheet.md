@@ -1,6 +1,10 @@
 # Blind audit sheet
 
-No extractor labels are shown. For each corner, apply the rule in METHODOLOGY.md and record: `last_event_id` (last event inside the sequence, or `none`), `shot_15s` (yes/no), `goal` (yes/no), `first_contact` (attack/defence/none: first on-ball action after the kick).
+No extractor labels are shown. For each corner record `last_event_id` (last event inside the sequence, or `none`), `shot_15s` (yes/no), `goal` (yes/no) and `first_contact` (attack/defence/none).
+
+Sequence rule. Read events in order. The sequence stops at the FIRST of: an event more than 15.0 s after the kick (excluded); a Half End or a new period (excluded); a restart pass, Foul Committed, Offside or a change of possession number or possession team (the event itself is INCLUDED). Foul Won is not included. Shots do not stop the sequence.
+
+First contact. Take the first on-ball action. Skip Pressure, Foul Won and similar off-ball records, and skip a Ball Receipt* whose Detail says Incomplete. `attack` if that event's Team is the attacking team, `defence` otherwise, `none` if a foul or offside comes first.
 
 ## Euro 2020_3788759_58ce3d6a-9c75-4ffc-a88c-09a9981fab29
 Attacking team: England, period 1
