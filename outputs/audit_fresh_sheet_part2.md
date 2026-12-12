@@ -2,7 +2,7 @@
 
 No extractor labels are shown. For each corner record `last_event_id` (last event inside the sequence, or `none`), `shot_15s` (yes/no), `goal` (yes/no) and `first_contact` (attack/defence/none).
 
-Sequence rule. Read events in order. The sequence stops at the FIRST of: an event more than 15.0 s after the kick (excluded); a Half End or a new period (excluded); a restart pass, Foul Committed, Offside or a change of possession number or possession team (the event itself is INCLUDED). Foul Won is not included. Shots do not stop the sequence.
+Sequence rule. Read events in order. The sequence stops at the FIRST of: an event more than 15.0 s after the kick (excluded); a Half End or a new period (excluded); or any of the following, where the event itself is INCLUDED: a restart pass (throw-in, goal kick, corner), a Foul Committed, an Offside (or a Pass with an offside outcome), an Injury Stoppage, a change of possession number or possession team, or a Shot taken directly from the corner kick. Foul Won is not included. Other shots do not stop the sequence.
 
 First contact. Take the first on-ball action. Skip Pressure, Foul Won and similar off-ball records, and skip a Ball Receipt* whose Detail says Incomplete. `attack` if that event's Team is the attacking team, `defence` otherwise, `none` if a foul or offside comes first.
 
