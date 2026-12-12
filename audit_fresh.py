@@ -1,7 +1,7 @@
 """Independent audit: 50 random corners never used in the fixes, plus a second reviewer.
 
 Usage (repo root, after extract_corners.py and audit_corners.py):
-    python audit_fresh.py make    # draw the sample, write blind sheet and blank reviewer files
+    python audit_fresh.py make    # draw the sample, write blind sheets and blank reviewer files
     python audit_fresh.py score   # after reviewers fill in their CSVs
 
 Reviewers must not look at outputs/corner_sequences.csv. Do not edit the extractor to fix a
@@ -20,6 +20,17 @@ FOLDERS = {"World Cup 2022": BASE / "data" / "world_cup_2022" / "events",
            "Euro 2020": BASE / "data" / "euro_2020" / "events"}
 SEED, N, N_SECOND = 2026, 50, 25
 FIELDS = ["last_event_id", "shot_15s", "goal", "first_contact", "notes"]
+HEADER = [
+    "# Blind audit sheet", "",
+    "No extractor labels are shown. For each corner record `last_event_id` (last event inside the "
+    "sequence, or `none`), `shot_15s` (yes/no), `goal` (yes/no) and `first_contact` (attack/defence/none).", "",
+    "Sequence rule. Read events in order. The sequence stops at the FIRST of: an event more than 15.0 s "
+    "after the kick (excluded); a Half End or a new period (excluded); a restart pass, Foul Committed, "
+    "Offside or a change of possession number or possession team (the event itself is INCLUDED). "
+    "Foul Won is not included. Shots do not stop the sequence.", "",
+    "First contact. Take the first on-ball action. Skip Pressure, Foul Won and similar off-ball records, and "
+    "skip a Ball Receipt* whose Detail says Incomplete. `attack` if that event's Team is the attacking "
+    "team, `defence` otherwise, `none` if a foul or offside comes first.", ""]
 
 
 def read(p):
@@ -65,10 +76,7 @@ def make():
     blank = lambda c: {"corner_id": c, **{f: "" for f in FIELDS}}
     write(OUT / "audit_fresh_reviewer1.csv", [blank(c) for c in pick])
     write(OUT / "audit_fresh_reviewer2.csv", [blank(c) for c in pick if c in second])
-    lines = ["# Blind audit sheet", "",
-             "No extractor labels are shown. For each corner, apply the rule in METHODOLOGY.md and record: "
-             "`last_event_id` (last event inside the sequence, or `none`), `shot_15s` (yes/no), `goal` (yes/no), "
-             "`first_contact` (attack/defence/none: first on-ball action after the kick).", ""]
+    blocks = []
     cache = {}
     for cid in pick:
         comp = next(c for c in FOLDERS if cid.startswith(c + "_"))
@@ -79,8 +87,8 @@ def make():
         ev = cache[(comp, match_id)]
         i = next(k for k, e in enumerate(ev) if e["id"] == eid)
         t0 = sec(ev[i]["timestamp"])
-        lines += [f"## {cid}", f"Attacking team: {ev[i]['team']['name']}, period {ev[i]['period']}", "",
-                  "| # | +sec | Event ID | Type | Team | Poss | Poss team | Detail |", "|---:|---:|---|---|---|---:|---|---|"]
+        blk = [f"## {cid}", f"Attacking team: {ev[i]['team']['name']}, period {ev[i]['period']}", "",
+               "| # | +sec | Event ID | Type | Team | Poss | Poss team | Detail |", "|---:|---:|---|---|---|---:|---|---|"]
         for n, e in enumerate(ev[i + 1:i + 60], 1):
             if e["period"] != ev[i]["period"] or sec(e["timestamp"]) - t0 > 20:
                 break
@@ -90,10 +98,14 @@ def make():
                  else e.get("duel", {}).get("type", {}).get("name", "") if ty == "Duel"
                  else e.get("ball_receipt", {}).get("outcome", {}).get("name", "") if ty == "Ball Receipt*"
                  else "")
-            lines.append(f"| {n} | {sec(e['timestamp']) - t0:.1f} | {e['id']} | {ty} | {e['team']['name']} | "
-                         f"{e.get('possession', '')} | {e.get('possession_team', {}).get('name', '')} | {d} |")
-        lines.append("")
-    (OUT / "audit_fresh_sheet.md").write_text("\n".join(lines) + "\n", encoding="utf-8")
+            blk.append(f"| {n} | {sec(e['timestamp']) - t0:.1f} | {e['id']} | {ty} | {e['team']['name']} | "
+                       f"{e.get('possession', '')} | {e.get('possession_team', {}).get('name', '')} | {d} |")
+        blk.append("")
+        blocks.append(blk)
+    flat = lambda bs: [line for b in bs for line in b]
+    (OUT / "audit_fresh_sheet.md").write_text("\n".join(HEADER + flat(blocks)) + "\n", encoding="utf-8")
+    for k, part in enumerate((blocks[:25], blocks[25:]), 1):
+        (OUT / f"audit_fresh_sheet_part{k}.md").write_text("\n".join(HEADER + flat(part)) + "\n", encoding="utf-8")
 
 
 def score():
