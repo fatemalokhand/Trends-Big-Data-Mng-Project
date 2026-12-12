@@ -29,7 +29,7 @@ Attacking team: Italy, period 1
 
 | # | +sec | Event ID | Type | Team | Poss | Poss team | Detail |
 |---:|---:|---|---|---|---:|---|---|
-| 1 | 1.0 | 6748d018-e824-4431-8197-d989926148e0 | Ball Receipt* | Italy | 53 | Italy |  |
+| 1 | 1.0 | 6748d018-e824-4431-8197-d989926148e0 | Ball Receipt* | Italy | 53 | Italy | Incomplete |
 | 2 | 1.0 | a91de75a-5e4c-46fc-8b73-ebae6eb0c99f | Duel | Italy | 53 | Italy | Aerial Lost |
 | 3 | 1.0 | 7c2883c1-a125-4332-a36e-cc07ca2be51d | Clearance | Belgium | 53 | Italy |  |
 
@@ -48,7 +48,7 @@ Attacking team: Brazil, period 1
 | 8 | 5.7 | bf5ab0da-6afc-4fe5-a893-dcf3fd3dd14d | Carry | Brazil | 67 | Brazil |  |
 | 9 | 8.2 | 40caab94-3d3a-49e3-bd80-dc3cc7bea2b0 | Pressure | Switzerland | 67 | Brazil |  |
 | 10 | 10.4 | 00207d72-2604-4d16-84f2-025966f7c9bc | Pass | Brazil | 67 | Brazil |  |
-| 11 | 11.9 | e7bf9eab-fbce-4f8f-a147-bc430ecc7960 | Ball Receipt* | Brazil | 67 | Brazil |  |
+| 11 | 11.9 | e7bf9eab-fbce-4f8f-a147-bc430ecc7960 | Ball Receipt* | Brazil | 67 | Brazil | Incomplete |
 | 12 | 11.9 | 083a99b3-9ab6-42f2-8fa2-9da87407ae59 | Goal Keeper | Switzerland | 68 | Switzerland |  |
 | 13 | 11.9 | ed046b0b-e686-41aa-b838-15744f8181b4 | Carry | Switzerland | 68 | Switzerland |  |
 | 14 | 16.6 | 455a09b4-4e24-47c4-8d47-6048523ea0d8 | Pass | Switzerland | 68 | Switzerland |  |
@@ -60,7 +60,7 @@ Attacking team: England, period 2
 
 | # | +sec | Event ID | Type | Team | Poss | Poss team | Detail |
 |---:|---:|---|---|---|---:|---|---|
-| 1 | 1.8 | b1e36936-303c-420f-8a1b-fee7e95bbd90 | Ball Receipt* | England | 122 | England |  |
+| 1 | 1.8 | b1e36936-303c-420f-8a1b-fee7e95bbd90 | Ball Receipt* | England | 122 | England | Incomplete |
 | 2 | 1.8 | 2fbaf3d9-517f-4777-8f0d-67270783d828 | Foul Committed | England | 122 | England |  |
 | 3 | 1.8 | 75ca9785-3d37-403b-b3a6-3a0b6b12e082 | Foul Won | Iran | 122 | England |  |
 
@@ -69,7 +69,7 @@ Attacking team: Tunisia, period 1
 
 | # | +sec | Event ID | Type | Team | Poss | Poss team | Detail |
 |---:|---:|---|---|---|---:|---|---|
-| 1 | 1.6 | 8c70027b-baca-460c-b146-06b30841d641 | Ball Receipt* | Tunisia | 77 | Tunisia |  |
+| 1 | 1.6 | 8c70027b-baca-460c-b146-06b30841d641 | Ball Receipt* | Tunisia | 77 | Tunisia | Incomplete |
 | 2 | 1.6 | 45c4376a-c103-47d1-97aa-fcf4b707bca2 | Duel | Tunisia | 77 | Tunisia | Aerial Lost |
 | 3 | 1.6 | a433b5ba-1dc5-42ca-baaf-d60e03dc37fb | Clearance | Australia | 77 | Tunisia |  |
 | 4 | 3.0 | 055b66d0-ee86-4584-a3c6-18df2941ce32 | Clearance | Australia | 77 | Tunisia |  |
@@ -79,7 +79,7 @@ Attacking team: Tunisia, period 1
 | 8 | 9.7 | 9f22882e-d086-4867-b744-e38941986696 | Ball Receipt* | Tunisia | 77 | Tunisia |  |
 | 9 | 9.7 | 43507cd7-9225-4ce3-bc91-6b474845160f | Carry | Tunisia | 77 | Tunisia |  |
 | 10 | 13.7 | 2bbd5895-1961-4d5a-b155-6cab435c9b16 | Pass | Tunisia | 77 | Tunisia |  |
-| 11 | 15.8 | 3d6314f7-dc91-4096-8b08-d2a14d090e9d | Ball Receipt* | Tunisia | 77 | Tunisia |  |
+| 11 | 15.8 | 3d6314f7-dc91-4096-8b08-d2a14d090e9d | Ball Receipt* | Tunisia | 77 | Tunisia | Incomplete |
 | 12 | 15.8 | eac38b6f-664e-4de4-96bc-b4f50f3ee85b | Foul Committed | Tunisia | 77 | Tunisia |  |
 | 13 | 15.8 | e4600fda-dd59-4c19-b254-c3a0e696634a | Foul Won | Australia | 77 | Tunisia |  |
 
@@ -136,7 +136,7 @@ Attacking team: Belgium, period 1
 
 | # | +sec | Event ID | Type | Team | Poss | Poss team | Detail |
 |---:|---:|---|---|---|---:|---|---|
-| 1 | 1.4 | d1ad70d2-ccb1-4da4-b76c-4d41f2a81c80 | Ball Receipt* | Belgium | 10 | Belgium |  |
+| 1 | 1.4 | d1ad70d2-ccb1-4da4-b76c-4d41f2a81c80 | Ball Receipt* | Belgium | 10 | Belgium | Incomplete |
 | 2 | 1.4 | abad4412-6fee-45c7-9dee-64a92bdabafb | Duel | Belgium | 10 | Belgium | Aerial Lost |
 | 3 | 1.4 | b236d0e4-7bdc-405b-bfaa-efcf83b3edda | Clearance | Morocco | 10 | Belgium |  |
 | 4 | 3.2 | e894f5f7-bec7-4fa4-b781-5f4a592ca764 | Pass | Belgium | 10 | Belgium | Recovery |
@@ -250,7 +250,7 @@ Attacking team: South Korea, period 2
 | 6 | 6.4 | 897a8445-b0a7-4c60-beae-18892a08a23c | Ball Receipt* | South Korea | 154 | South Korea |  |
 | 7 | 6.4 | ec961242-97c4-4a18-b217-28d329d556e0 | Carry | South Korea | 154 | South Korea |  |
 | 8 | 7.5 | 4eeae736-df43-4324-9b93-05a83dbb6aa7 | Pass | South Korea | 154 | South Korea |  |
-| 9 | 9.4 | 103fc78b-6fae-4770-92c9-843f22496d96 | Ball Receipt* | South Korea | 154 | South Korea |  |
+| 9 | 9.4 | 103fc78b-6fae-4770-92c9-843f22496d96 | Ball Receipt* | South Korea | 154 | South Korea | Incomplete |
 | 10 | 9.4 | db6613ad-b9ab-4393-ae45-c24f2960009e | Clearance | Ghana | 154 | South Korea |  |
 | 11 | 17.7 | 778b8e85-9350-4be6-9ec1-93069ab6091e | Pass | South Korea | 155 | South Korea | Throw-in |
 | 12 | 18.4 | ac51151a-19e9-44bf-b94f-bcf4665c5ccd | Pressure | Ghana | 155 | South Korea |  |
@@ -264,11 +264,11 @@ Attacking team: Croatia, period 2
 
 | # | +sec | Event ID | Type | Team | Poss | Poss team | Detail |
 |---:|---:|---|---|---|---:|---|---|
-| 1 | 1.2 | 9fe46fcf-7ea2-4406-ad84-f9db18e79b1a | Ball Receipt* | Croatia | 128 | Croatia |  |
+| 1 | 1.2 | 9fe46fcf-7ea2-4406-ad84-f9db18e79b1a | Ball Receipt* | Croatia | 128 | Croatia | Incomplete |
 | 2 | 1.2 | 64d56b6a-f8c6-4527-868b-1d8171f6b33c | Duel | Croatia | 128 | Croatia | Aerial Lost |
 | 3 | 1.2 | 8c627be1-c9c4-4693-aa0f-7fbeb6ac3800 | Clearance | Japan | 128 | Croatia |  |
 | 4 | 3.1 | 4081f8c7-c323-440d-b9cf-83016e896db4 | Pass | Croatia | 128 | Croatia | Recovery |
-| 5 | 4.3 | bbe5370e-aff6-44f3-90da-aaa9134f29f7 | Ball Receipt* | Croatia | 128 | Croatia |  |
+| 5 | 4.3 | bbe5370e-aff6-44f3-90da-aaa9134f29f7 | Ball Receipt* | Croatia | 128 | Croatia | Incomplete |
 | 6 | 4.3 | 6b15c72d-9f7a-4d56-b9b7-e2e643a85b35 | Interception | Japan | 128 | Croatia |  |
 | 7 | 4.9 | 5f2fea87-2f09-43a4-a48b-97473a1dfc06 | Foul Committed | Croatia | 128 | Croatia |  |
 | 8 | 4.9 | 3b212dd2-1660-42ce-8472-31816f7135ab | Foul Won | Japan | 128 | Croatia |  |
@@ -355,7 +355,7 @@ Attacking team: Spain, period 1
 
 | # | +sec | Event ID | Type | Team | Poss | Poss team | Detail |
 |---:|---:|---|---|---|---:|---|---|
-| 1 | 1.5 | 4cda9cb7-f5e7-41a6-ade3-459fe8dceee1 | Ball Receipt* | Spain | 51 | Spain |  |
+| 1 | 1.5 | 4cda9cb7-f5e7-41a6-ade3-459fe8dceee1 | Ball Receipt* | Spain | 51 | Spain | Incomplete |
 | 2 | 1.5 | 3179b678-9ce2-4608-a862-254dd6732b19 | Duel | Spain | 51 | Spain | Aerial Lost |
 | 3 | 1.5 | 51f59054-8c38-47a1-8624-e34a60d00bbb | Clearance | Slovakia | 51 | Spain |  |
 
@@ -364,7 +364,7 @@ Attacking team: Italy, period 2
 
 | # | +sec | Event ID | Type | Team | Poss | Poss team | Detail |
 |---:|---:|---|---|---|---:|---|---|
-| 1 | 1.4 | ce963750-05b6-44b9-9849-cf838fffbbdf | Ball Receipt* | Italy | 172 | Italy |  |
+| 1 | 1.4 | ce963750-05b6-44b9-9849-cf838fffbbdf | Ball Receipt* | Italy | 172 | Italy | Incomplete |
 | 2 | 1.4 | 8052e03f-574c-4fe8-84f7-a969bcc3b76f | Foul Committed | Italy | 172 | Italy |  |
 | 3 | 1.4 | 62e7b2e7-3da2-4574-878e-3131d046c200 | Foul Won | Turkey | 172 | Italy |  |
 | 4 | 13.8 | b5073b16-d91c-459d-820c-0c3601fdf3ab | Pass | Turkey | 173 | Turkey | Free Kick |
@@ -399,7 +399,7 @@ Attacking team: Italy, period 1
 
 | # | +sec | Event ID | Type | Team | Poss | Poss team | Detail |
 |---:|---:|---|---|---|---:|---|---|
-| 1 | 1.4 | 5323c575-730e-4064-8902-613db477f01e | Ball Receipt* | Italy | 68 | Italy |  |
+| 1 | 1.4 | 5323c575-730e-4064-8902-613db477f01e | Ball Receipt* | Italy | 68 | Italy | Incomplete |
 | 2 | 1.4 | e608df81-0f55-4e20-8938-c768b9ca2fba | Duel | Italy | 68 | Italy | Aerial Lost |
 | 3 | 1.4 | 0833f08e-75b4-4bdd-af99-32728552a3c5 | Clearance | Switzerland | 68 | Italy |  |
 | 4 | 3.5 | b39c55e4-5772-4929-a95c-9f93c51a695a | Clearance | Switzerland | 68 | Italy |  |
@@ -452,12 +452,12 @@ Attacking team: Netherlands, period 1
 
 | # | +sec | Event ID | Type | Team | Poss | Poss team | Detail |
 |---:|---:|---|---|---|---:|---|---|
-| 1 | 1.8 | 22d40490-8642-4306-ae81-6c118cb43cd8 | Ball Receipt* | Netherlands | 27 | Netherlands |  |
+| 1 | 1.8 | 22d40490-8642-4306-ae81-6c118cb43cd8 | Ball Receipt* | Netherlands | 27 | Netherlands | Incomplete |
 | 2 | 1.8 | ea1bb7e5-1115-4b65-a18a-7a2e431cf4bd | Duel | Netherlands | 27 | Netherlands | Aerial Lost |
 | 3 | 1.8 | 485a0168-f2f0-47c2-b101-36b140eb93b2 | Clearance | Czech Republic | 27 | Netherlands |  |
 | 4 | 4.4 | 5da876a0-5a90-4db0-af9a-d82a43700c5b | Duel | Czech Republic | 27 | Netherlands | Aerial Lost |
 | 5 | 4.4 | 70fdd350-de12-4885-b7c4-a87ae232a4f5 | Pass | Netherlands | 27 | Netherlands | Recovery |
-| 6 | 7.1 | 757aec64-abac-4ca6-a8c1-e3395fd2ec3c | Ball Receipt* | Netherlands | 27 | Netherlands |  |
+| 6 | 7.1 | 757aec64-abac-4ca6-a8c1-e3395fd2ec3c | Ball Receipt* | Netherlands | 27 | Netherlands | Incomplete |
 
 ## World Cup 2022_3869354_0e61ea7e-84cc-4f16-8268-33243d7a0e7e
 Attacking team: England, period 2
@@ -475,7 +475,7 @@ Attacking team: Austria, period 2
 
 | # | +sec | Event ID | Type | Team | Poss | Poss team | Detail |
 |---:|---:|---|---|---|---:|---|---|
-| 1 | 2.5 | 9ef74279-b3a4-4477-bd9c-d91d961721d7 | Ball Receipt* | Austria | 156 | Austria |  |
+| 1 | 2.5 | 9ef74279-b3a4-4477-bd9c-d91d961721d7 | Ball Receipt* | Austria | 156 | Austria | Incomplete |
 | 2 | 2.5 | 911edcc2-af60-4450-8ef5-59afa686cbc1 | Duel | Austria | 156 | Austria | Aerial Lost |
 | 3 | 2.5 | 65b448a5-a2fe-496b-8533-4755d65f36a0 | Clearance | Netherlands | 156 | Austria |  |
 | 4 | 15.7 | ad63f2d8-002c-4082-b60c-df0e061c2d0d | Pressure | Netherlands | 156 | Austria |  |
@@ -544,7 +544,7 @@ Attacking team: Netherlands, period 1
 | 15 | 11.6 | dade640e-714f-4f36-a0bd-5acf07e8bd75 | Pass | Netherlands | 33 | Netherlands |  |
 | 16 | 12.3 | 0fa83410-a1d4-4ad5-b814-218d795c4741 | Ball Receipt* | Netherlands | 33 | Netherlands |  |
 | 17 | 12.3 | f970b362-9faf-4f97-9227-34dceaeb6bf0 | Pass | Netherlands | 33 | Netherlands |  |
-| 18 | 13.6 | a236e092-800f-423c-8a5e-8088edf3c59c | Ball Receipt* | Netherlands | 33 | Netherlands |  |
+| 18 | 13.6 | a236e092-800f-423c-8a5e-8088edf3c59c | Ball Receipt* | Netherlands | 33 | Netherlands | Incomplete |
 | 19 | 13.6 | c63e38ed-0866-4095-9cff-e0e773a1013f | Interception | Argentina | 34 | Argentina |  |
 | 20 | 13.6 | 5f58dece-99b7-4fb8-b35a-cf79d0b72696 | Carry | Argentina | 34 | Argentina |  |
 | 21 | 15.2 | 0732732e-d008-4608-8a87-0dd579aea355 | Pressure | Netherlands | 34 | Argentina |  |
@@ -552,7 +552,7 @@ Attacking team: Netherlands, period 1
 | 23 | 17.1 | 5e45b612-b1f3-4eea-81ea-b6c972aaf957 | Ball Receipt* | Argentina | 34 | Argentina |  |
 | 24 | 17.1 | 7208f41a-fb0a-42d9-96fa-7b593080e5dd | Carry | Argentina | 34 | Argentina |  |
 | 25 | 17.9 | 1f5f8fea-c8b1-4eac-8246-09ea3281e1ab | Pass | Argentina | 34 | Argentina |  |
-| 26 | 18.4 | 737d80de-a914-4f86-ac6c-2b9f5940ff2c | Ball Receipt* | Argentina | 34 | Argentina |  |
+| 26 | 18.4 | 737d80de-a914-4f86-ac6c-2b9f5940ff2c | Ball Receipt* | Argentina | 34 | Argentina | Incomplete |
 | 27 | 18.4 | b17c2758-3c6a-45e7-8f36-93218cc8114c | Interception | Netherlands | 34 | Argentina |  |
 | 28 | 19.5 | b4d8f200-c3ff-407c-8803-ab8c37d1dfdf | Clearance | Netherlands | 34 | Argentina |  |
 
@@ -575,17 +575,17 @@ Attacking team: Germany, period 2
 
 | # | +sec | Event ID | Type | Team | Poss | Poss team | Detail |
 |---:|---:|---|---|---|---:|---|---|
-| 1 | 1.4 | a60f9c9b-c3d8-46ca-8529-f1aafd7de4bc | Ball Receipt* | Germany | 102 | Germany |  |
+| 1 | 1.4 | a60f9c9b-c3d8-46ca-8529-f1aafd7de4bc | Ball Receipt* | Germany | 102 | Germany | Incomplete |
 | 2 | 1.4 | 11e4f49a-6725-43fa-b71f-a2b18293db47 | Interception | Costa Rica | 103 | Costa Rica |  |
 | 3 | 1.4 | 667fff5b-4152-4cfd-9d36-9aef26832184 | Carry | Costa Rica | 103 | Costa Rica |  |
 | 4 | 3.4 | e01174d9-1222-4039-accf-7e0e99d4731a | Pass | Costa Rica | 103 | Costa Rica |  |
-| 5 | 5.5 | ca2213d6-b261-49a3-ab9a-85846344db6f | Ball Receipt* | Costa Rica | 103 | Costa Rica |  |
+| 5 | 5.5 | ca2213d6-b261-49a3-ab9a-85846344db6f | Ball Receipt* | Costa Rica | 103 | Costa Rica | Incomplete |
 | 6 | 5.5 | f7749824-0c88-43ed-b0eb-ed878b627b0f | Pass | Germany | 103 | Costa Rica | Recovery |
 | 7 | 8.1 | c38a3876-9f4b-40ab-ab67-afbd28225b38 | Pass | Costa Rica | 103 | Costa Rica | Recovery |
 | 8 | 11.8 | 31f91282-6ab3-4269-8285-325dd3b85d92 | Ball Receipt* | Costa Rica | 103 | Costa Rica |  |
 | 9 | 11.8 | 74c733f8-c79b-439c-a4ba-87aa883e5df6 | Duel | Germany | 103 | Costa Rica | Aerial Lost |
 | 10 | 11.8 | cef906ed-6afb-45d7-ae29-16a8920c852d | Pass | Costa Rica | 103 | Costa Rica |  |
-| 11 | 15.0 | b80a23c7-7489-4346-92e4-587c38fafa66 | Ball Receipt* | Costa Rica | 103 | Costa Rica |  |
+| 11 | 15.0 | b80a23c7-7489-4346-92e4-587c38fafa66 | Ball Receipt* | Costa Rica | 103 | Costa Rica | Incomplete |
 | 12 | 15.0 | 12f99e0d-9b7d-49e5-b183-201b66bdf2ef | Ball Recovery | Germany | 104 | Germany |  |
 | 13 | 15.0 | 34ff3889-15d9-40c1-a6a9-48110de944da | Carry | Germany | 104 | Germany |  |
 | 14 | 17.2 | 59cf2e89-8692-407d-8e62-cf382e84bca8 | Pass | Germany | 104 | Germany |  |
@@ -599,7 +599,7 @@ Attacking team: Sweden, period 2
 
 | # | +sec | Event ID | Type | Team | Poss | Poss team | Detail |
 |---:|---:|---|---|---|---:|---|---|
-| 1 | 2.0 | fce9f151-7393-4e95-ab72-c68657e7231a | Ball Receipt* | Sweden | 101 | Sweden |  |
+| 1 | 2.0 | fce9f151-7393-4e95-ab72-c68657e7231a | Ball Receipt* | Sweden | 101 | Sweden | Incomplete |
 | 2 | 2.0 | 1125049d-c29e-40a5-9c7b-29023bf031c1 | Duel | Sweden | 101 | Sweden | Aerial Lost |
 | 3 | 2.0 | 061e8a5b-94e4-48eb-bb16-8f7ec84a6744 | Clearance | Ukraine | 101 | Sweden |  |
 | 4 | 3.9 | 7c4bc17b-dec7-4a40-9397-e84b2239df1e | Ball Recovery | Sweden | 101 | Sweden |  |
@@ -677,7 +677,7 @@ Attacking team: Czech Republic, period 2
 | 8 | 12.6 | f44aa46d-0eeb-449e-9d18-8febf974e7c8 | Ball Recovery | Czech Republic | 95 | Czech Republic |  |
 | 9 | 12.6 | 6fd596c2-243d-414c-b223-d51abf941cfd | Carry | Czech Republic | 95 | Czech Republic |  |
 | 10 | 13.7 | 708c7e8c-48fa-40c0-9794-99ee6d2cc12f | Pass | Czech Republic | 95 | Czech Republic |  |
-| 11 | 15.5 | ce85f1dd-e43a-4501-b2fa-91780bae03da | Ball Receipt* | Czech Republic | 95 | Czech Republic |  |
+| 11 | 15.5 | ce85f1dd-e43a-4501-b2fa-91780bae03da | Ball Receipt* | Czech Republic | 95 | Czech Republic | Incomplete |
 | 12 | 15.5 | f79bd153-f0ae-4cef-b8b9-115943186c50 | Interception | Denmark | 95 | Czech Republic |  |
 | 13 | 16.9 | 2a4eba6f-713c-4f69-82e1-748377947bf5 | Ball Recovery | Czech Republic | 95 | Czech Republic |  |
 | 14 | 16.9 | e9328d13-50df-4c7c-811e-df2cb5a39f22 | Carry | Czech Republic | 95 | Czech Republic |  |

@@ -87,7 +87,9 @@ def make():
             ty = e["type"]["name"]
             d = (e.get("shot", {}).get("outcome", {}).get("name", "") if ty == "Shot"
                  else e.get("pass", {}).get("type", {}).get("name", "") if ty == "Pass"
-                 else e.get("duel", {}).get("type", {}).get("name", "") if ty == "Duel" else "")
+                 else e.get("duel", {}).get("type", {}).get("name", "") if ty == "Duel"
+                 else e.get("ball_receipt", {}).get("outcome", {}).get("name", "") if ty == "Ball Receipt*"
+                 else "")
             lines.append(f"| {n} | {sec(e['timestamp']) - t0:.1f} | {e['id']} | {ty} | {e['team']['name']} | "
                          f"{e.get('possession', '')} | {e.get('possession_team', {}).get('name', '')} | {d} |")
         lines.append("")
