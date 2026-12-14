@@ -1,0 +1,26 @@
+corner_id,last_event_id,shot_15s,goal,first_contact,notes
+Euro 2020_3795107_391f6e5b-6ef2-48c4-98bb-af01fac173bf,7c2883c1-a125-4332-a36e-cc07ca2be51d,no,no,attack,"Receipt incomplete skipped(the receiver did not control the ball), Duel Italy is first on-ball action"
+World Cup 2022_3857271_16b024ed-4cd8-4753-922f-e84779b61213,2fbaf3d9-517f-4777-8f0d-67270783d828,no,no,none,England committed a foul and there was no touch before the foul. Recording stopped at 1.8s
+World Cup 2022_3869684_8014aa86-0780-463d-8897-165e2ce2e384,c4d75b96-c296-4a90-a33f-e3e9f53d4ce5,no,no,defence,it doesn't give much detail in the next seconds. Event 2 at 19.9s doesn't make the cut because of the 15s cut-off time
+World Cup 2022_3857285_3b61c202-b667-46eb-8265-0a8972727ea1,0d35c1d2-fcf6-4db6-beec-e35aecf0eed9,no,no,defence,Netherlands recovers the ball but the throw-in at 18.4s is past cut off so therefore excluded.
+World Cup 2022_3857279_78817c44-69a6-49eb-ba1b-955e0327d410,c5b2feb6-ca87-4e44-a852-6355b183953e,no,no,defence,Australia recovers the ball at 3.9s and keeps passing it around to teammates. Event at 15.7s is excluded
+World Cup 2022_3857299_e6bb508b-d180-4ddc-9abc-19e27b2192e6,db6613ad-b9ab-4393-ae45-c24f2960009e,no,no,attack,"the first contact is labelled as a duel, a thrown in was recorded at 17.7s which is excluded because of cut-off"
+World Cup 2022_3869152_9bc25dba-c010-4898-af31-32383fb8d366,f1b286f5-3a7e-4a8d-83df-e51e4dbf7508,no,no,attack,The recordings ends when the opposing team(France) has the ball
+World Cup 2022_3857267_f1bb6155-b360-4ebb-9734-91473b9317dd,34e72bf1-46c3-43ae-b3ef-bb0f4a52a968,no,no,attack,Ends at throw in at 11.3s which is a restart pass.
+World Cup 2022_3869219_08c594ef-d0b2-454a-b54b-b8e63519673f,a9731188-6759-4c19-af95-e5ae8d9aeedc,yes,no,attack,There was an off-target shot at event 2 and nothing else recorded after 1.6s
+World Cup 2022_3857262_45c564f6-9e96-4d72-988a-34f2a12c3b17,08b2f716-562d-4aa2-b9d6-30ea2c0599e3,yes,no,attack,The shot at event 8 was saved and the recording in an offside
+Euro 2020_3788775_58e2cc99-5c00-4ea9-aa68-d5e3c65e5923,51f59054-8c38-47a1-8624-e34a60d00bbb,no,no,attack,"the recording starts and ends at 1.5s, spain duel is the first contact"
+Euro 2020_3788741_3833e165-a584-468f-a086-5980eec69685,8052e03f-574c-4fe8-84f7-a969bcc3b76f,no,no,none,the sequence stopped because Italy made a foul.
+Euro 2020_3788754_669397be-1e73-4d3f-b95b-92c917bc90a2,b1afb9b2-8912-41a7-955c-1e6babb5e9ef,no,no,attack,Italy duel is the first contact and cut off happened after a pass
+Euro 2020_3794690_396e62d8-8347-4851-a748-989aa1220403,757aec64-abac-4ca6-a8c1-e3395fd2ec3c,no,no,attack,Netherlands' receiver did not control the ball and recording stopped at 7.1s
+Euro 2020_3788756_4002618b-9586-4e8c-b827-23d199bd2ffe,65b448a5-a2fe-496b-8533-4755d65f36a0,no,no,attack,"this event happened at 2.5s, the next event was recorded at 15.7s"
+World Cup 2022_3857263_51d5ec95-c8c4-4cd9-930d-6aa9b3266cbb,83a5983b-b8a3-4f64-b45a-75321c3f8f35,no,no,defence,the possesion number changes at event 9 where possession changes to spain
+World Cup 2022_3869321_f069cf38-3a81-45d6-80d8-56cf96eac05f,c63e38ed-0866-4095-9cff-e0e773a1013f,no,no,attack,There is an interception at event 19 where possession changes to Argentina
+World Cup 2022_3857292_ee219672-e20b-46b3-9da8-f8e145a49719,cc218f88-a125-4cdb-b1ad-59fde3c2f58a,no,no,defence,Costa Rica made a foul
+World Cup 2022_3857292_9a1c0409-3e94-4a3d-9947-9379b7f448e6,11e4f49a-6725-43fa-b71f-a2b18293db47,no,no,defence,"Costa Ricamade an interception, the sequence ended"
+Euro 2020_3794692_9ba79da7-2476-4b2f-989d-009d6644ca3e,7171546b-9403-495e-8a5a-154d6c5ef31a,yes,no,attack,Sweden saved the shot and recrdoing just stopped at 7.4s
+Euro 2020_3795109_4b417d27-0e78-44fd-aa38-d244ae5dbaa0,09c12305-0892-4631-8ea4-404b4bf4aee6,no,no,attack,There is a block at 2.8s then nothing else recorded until a thrown in at 19.1s which is excluded.
+World Cup 2022_3869254_c953c4aa-70fb-4ce3-b0b3-bd3ef7b85411,83f388ab-7db8-4540-a257-23b209448c05,yes,no,attack,There was a wayward shot attempt at 1.3s
+World Cup 2022_3857301_bbdc4af3-5146-4d22-901b-c02f024c9a21,1cf6fd8b-9171-4d0d-9924-b0de788585e1,no,no,defence,Recording stops at 5.1s
+World Cup 2022_3857271_17a20b7f-3896-414b-a779-7fd08690bc89,fd28a0d9-b984-4342-8d41-ee4c79b7f51a,yes,yes,attack,There is recorded goal at 3.7s. Sequence ends when possession changes to Iran
+Euro 2020_3788753_cb118979-b508-4b13-96d0-81b5d4dc14c6,c29d8e43-3983-408f-873a-45995cf81aa5,no,no,defence,Nothing in particular to note

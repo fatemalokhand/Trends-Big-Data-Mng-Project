@@ -215,8 +215,10 @@ def find_sequence(events, i, max_seconds=MAX_SECONDS, max_actions=MAX_ACTIONS):
 
 # Context, first contact, sensitivity windows
 
-TOUCH_SKIP = {"Pressure", "Duel", "Substitution", "Tactical Shift", "Injury Stoppage",
-              "Player Off", "Player On", "Bad Behaviour", "Foul Won"}
+# Records that are not an on-ball action. Everything else counts as a touch of the ball.
+NOT_ON_BALL = {"Pressure", "Substitution", "Tactical Shift", "Injury Stoppage", "Player Off",
+               "Player On", "Bad Behaviour", "Starting XI", "Half Start", "Half End",
+               "Foul Won", "Camera On", "Camera off", "Referee Ball-Drop"}
 
 
 def is_direct_corner_shot(e):
@@ -250,71 +252,24 @@ def score_before(events, i, team):
     return gf - ga
 
 
-# Event types that can represent the first recorded on-ball action
-FIRST_CONTACT_TYPES = {
-    "Ball Receipt*",
-    "Clearance",
-    "Duel",
-    "Shot",
-    "Goal Keeper",
-    "Interception",
-    "Pass",
-    "Carry",
-    "Dribble",
-    "Block",
-    "Miscontrol",
-    "Dispossessed",
-    "Ball Recovery",
-    "Foul Committed",
-}
+def first_contact(seq, team):
+    """First on-ball action after the kick, by either team (Dec 2026 feedback).
 
-def first_contact_details(seq, attacking_team):
-    """
-    Identify the first recorded on-ball action after the corner.
-    StatsBomb does not necessarily record the literal first touch.
-    This is an operational definition based on the first qualifying
-    event in the reconstructed sequence.
-    For an Aerial Lost duel, the opposing team is considered to have
-    won the contest. For an Aerial Won duel, the event's team won it.
-    Descriptive only: never use first contact as a model predictor.
+    Returns (side, event type). Side is "attack" or "defence" (the team on the event),
+    or "none" when a foul or offside comes before any on-ball action, or the sequence
+    is empty. For a duel, the team is the one logged on the duel event. This happens
+    after the kick, so it is descriptive only and never a model input.
     """
     for e in seq:
-        event_type = name(e.get("type"))
-        if event_type not in FIRST_CONTACT_TYPES:
+        t = name(e.get("type"))
+        if t in NOT_ON_BALL:
             continue
-        event_team = name(e.get("team"))
-        duel_type = name(e.get("duel", {}).get("type"))
-
-        if event_type == "Duel":
-            if duel_type == "Aerial Lost":
-                winning_team = (
-                    "defence" if event_team == attacking_team else "attack"
-                )
-            elif duel_type == "Aerial Won":
-                winning_team = (
-                    "attack" if event_team == attacking_team else "defence"
-                )
-            else:
-                winning_team = "unknown"
-        elif event_team == attacking_team:
-            winning_team = "attack"
-        elif event_team:
-            winning_team = "defence"
-        else:
-            winning_team = "unknown"
-        return {
-            "first_contact": winning_team,
-            "first_contact_event_id": e.get("id", ""),
-            "first_contact_event_type": event_type,
-            "first_contact_team": event_team,
-        }
-
-    return {
-        "first_contact": "unknown",
-        "first_contact_event_id": "",
-        "first_contact_event_type": "",
-        "first_contact_team": "",
-    }
+        if t == "Ball Receipt*" and name(e.get("ball_receipt", {}).get("outcome")) == "Incomplete":
+            continue
+        if t in {"Foul Committed", "Offside"}:
+            return "none", t
+        return ("attack" if name(e.get("team")) == team else "defence"), t
+    return "none", ""
 
 
 def sensitivity_labels(events, i):
@@ -396,20 +351,12 @@ def main():
                     s = find_sequence(events, i)
                     sens = sensitivity_labels(events, i)
                 seq, term, shots = s["seq"], s["term"], s["shots"]
-                if direct:
-                    fc = {
-                        "first_contact": "attack",
-                        "first_contact_event_id": e.get("id", ""),
-                        "first_contact_event_type": "Shot",
-                        "first_contact_team": team,
-                    }
-                else:
-                    fc = first_contact_details(seq, team)
                 shot = int(bool(shots))
                 shot_goal = any(name(x.get("shot", {}).get("outcome")) == "Goal" for x in shots)
                 outcome = ("goal" if shot_goal else "own_goal" if s["own_goal"]
                            else "shot_no_goal" if shot else "no_shot")
                 xg = [sh.get("shot", {}).get("statsbomb_xg") or 0 for sh in shots]
+                fc, fc_type = ("attack", "Shot") if direct else first_contact(seq, team)
                 sequences.append({
                     "corner_id": cid,
                     "competition": competition,
@@ -434,7 +381,8 @@ def main():
                     "won_corner": int(s["reason"] == "restart_corner"),
                     "foul_by": "" if direct else foul_by(seq, team),
                     "penalty_awarded": 0 if direct else penalty_awarded(seq, team),
-                    **fc,
+                    "first_contact": fc,
+                    "first_contact_type": fc_type,
                     **sens,
                     # Direct corner shots are a separate category, kept out of the model.
                     "eligible": 0 if direct else 1,
@@ -512,16 +460,18 @@ def sensitivity_and_leakage(corners, sequences):
             f"| Penalty awarded | {sum(s['penalty_awarded'] for s in elig)} |",
             "", "A penalty is a new set piece, so the corner sequence ends at the foul and the penalty kick "
             "is not counted as a shot from the corner. Penalties are flagged in `penalty_awarded`."]
-    out += ["", "## First contact (first recorded on-ball action)", "",
-            "| Winner | n | Shots | Rate | 95% CI |", "|---|---:|---:|---:|---|"]
-    for side in ["attack", "defence", "unknown"]:
+    out += ["", "## First contact (first on-ball action after the kick)", "",
+            "| Side | n | Shots | Rate | 95% CI |", "|---|---:|---:|---:|---|"]
+    for side in ["attack", "defence", "none"]:
         g = [s for s in elig if s["first_contact"] == side]
         out.append(rate_row(side, sum(s["shot"] for s in g), len(g)))
-    out += ["", "StatsBomb does not necessarily record the literal first touch. "
-        "`first_contact` is classified using the first qualifying on-ball event "
-        "in the reconstructed sequence. The event ID, event type and team are "
-        "also recorded for auditing. This occurs after the kick, so first contact "
-        "is descriptive only and is never a model input.", "",
+    out += ["", "| First action type | n |", "|---|---:|"]
+    out += [f"| {t or '(none)'} | {k} |" for t, k in
+            Counter(s["first_contact_type"] for s in elig).most_common()]
+    out += ["", "`first_contact` is the team of the first on-ball action after the kick (clearance, duel, ball "
+            "receipt, shot, goalkeeper action, interception and similar). `none` means a foul, offside or "
+            "boundary came before any on-ball action. It happens after the kick, so it is descriptive only "
+            "and never a model input.", "",
             "## Technique coding by data version", "", "| Data version | Raw technique | Coded as | n |",
             "|---|---|---|---:|"]
     combos = Counter((by_id[s["corner_id"]]["data_version"], by_id[s["corner_id"]]["technique_raw"] or "(missing)",
@@ -548,6 +498,7 @@ def write_validation_report(match_files, corners, sequences, audit):
     seq_ids = {s["corner_id"] for s in sequences}
     by_comp = Counter(c["competition"] for c in corners)
     matches_with_corners = len({(c["competition"], c["match_id"]) for c in corners})
+    n_elig = sum(s["eligible"] for s in sequences)
     checks = [
         ("Corner IDs unique", len(ids) == len(set(ids))),
         ("Every corner has exactly one delivery record", len(corners) == len(set(ids))),
@@ -564,6 +515,8 @@ def write_validation_report(match_files, corners, sequences, audit):
         ("Stored event IDs match the sequence event count",
          all(len(s["sequence_event_ids"].split(";")) == s["sequence_event_count"]
              if s["sequence_event_ids"] else s["sequence_event_count"] == 0 for s in sequences)),
+        ("First contact defined for nearly every eligible corner (none < 5%)",
+         sum(1 for s in sequences if s["eligible"] == 1 and s["first_contact"] == "none") < 0.05 * n_elig),
         ("Every corner has a label", all(s["outcome"] for s in sequences)),
     ]
     lines = ["# Phase 1 validation report", "",
