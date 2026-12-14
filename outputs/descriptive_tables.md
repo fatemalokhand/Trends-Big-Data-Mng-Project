@@ -11,9 +11,9 @@ The denominator contains eligible corner passes. Direct shots from corners are m
 
 ## Delivery frequencies
 
-Frequencies describe the distribution of delivery characteristics among eligible corner passes. Each percentage includes a 95% Wilson confidence interval.
+Delivery frequency and shot-rate analyses use the consolidated `delivery_type` variable. The categories are inswinging, outswinging, short and straight. The raw `technique` and `pass_height` fields are retained in the dataset for auditing, but are not reported as separate delivery classifications. In particular, the ground-pass observations correspond to the short-corner observations and are not counted twice.
 
-## Delivery type frequency
+## Consolidated delivery type frequency
 
 | Category | Corners (n) | Frequency | 95% CI |
 |---|---:|---:|---|
@@ -21,23 +21,6 @@ Frequencies describe the distribution of delivery characteristics among eligible
 | outswinging | 379 | 36.8% | 33.9% - 39.8% |
 | short | 192 | 18.6% | 16.4% - 21.1% |
 | straight | 33 | 3.2% | 2.3% - 4.5% |
-
-## Delivery technique frequency
-
-| Category | Corners (n) | Frequency | 95% CI |
-|---|---:|---:|---|
-| Inswinging | 426 | 41.4% | 38.4% - 44.4% |
-| Outswinging | 379 | 36.8% | 33.9% - 39.8% |
-| Short (no technique) | 192 | 18.6% | 16.4% - 21.1% |
-| Straight | 33 | 3.2% | 2.3% - 4.5% |
-
-## Pass height frequency
-
-| Category | Corners (n) | Frequency | 95% CI |
-|---|---:|---:|---|
-| High Pass | 817 | 79.3% | 76.7% - 81.7% |
-| Ground Pass | 192 | 18.6% | 16.4% - 21.1% |
-| Low Pass | 21 | 2.0% | 1.3% - 3.1% |
 
 ## Corner side frequency
 
@@ -66,7 +49,7 @@ Shot rates describe associations and do not establish causal effects. Delivery c
 
 * Groups marked with * have fewer than 30 observations.
 
-## Shot rate by delivery type
+## Shot rate by consolidated delivery type
 
 | Category | n | Shots | Shot rate | 95% CI |
 |---|---:|---:|---:|---|
@@ -74,27 +57,6 @@ Shot rates describe associations and do not establish causal effects. Delivery c
 | outswinging | 379 | 149 | 39.3% | 34.5% - 44.3% |
 | short | 192 | 48 | 25.0% | 19.4% - 31.6% |
 | straight | 33 | 12 | 36.4% | 22.2% - 53.4% |
-
-* Groups marked with * have fewer than 30 observations.
-
-## Shot rate by delivery technique
-
-| Category | n | Shots | Shot rate | 95% CI |
-|---|---:|---:|---:|---|
-| Inswinging | 426 | 127 | 29.8% | 25.7% - 34.3% |
-| Outswinging | 379 | 149 | 39.3% | 34.5% - 44.3% |
-| Short (no technique) | 192 | 48 | 25.0% | 19.4% - 31.6% |
-| Straight | 33 | 12 | 36.4% | 22.2% - 53.4% |
-
-* Groups marked with * have fewer than 30 observations.
-
-## Shot rate by pass height
-
-| Category | n | Shots | Shot rate | 95% CI |
-|---|---:|---:|---:|---|
-| High Pass | 817 | 286 | 35.0% | 31.8% - 38.3% |
-| Ground Pass | 192 | 48 | 25.0% | 19.4% - 31.6% |
-| Low Pass * | 21 | 2 | 9.5% | 2.7% - 28.9% |
 
 * Groups marked with * have fewer than 30 observations.
 
@@ -152,7 +114,7 @@ Shot rates describe associations and do not establish causal effects. Delivery c
 
 * Groups marked with * have fewer than 30 observations.
 
-## Shot rate by first aerial-contest winner
+## Shot rate by first recorded on-ball action
 
 | Category | n | Shots | Shot rate | 95% CI |
 |---|---:|---:|---:|---|
@@ -162,13 +124,13 @@ Shot rates describe associations and do not establish causal effects. Delivery c
 
 * Groups marked with * have fewer than 30 observations.
 
-## Corners per team
+## Team-competition corner counts
 
-- Number of teams: 44
-- Median corners per team: 19.5
+- Team-competition combinations: 56
+- Median corners per combination: 17.5
 - Minimum corners: 1
-- Maximum corners: 68
-- Teams with at least 30 corners: 13
+- Maximum corners: 47
+- Combinations with at least 30 corners: 8
 
 | Team | Competition | Corners (n) | Shots | Shot rate | 95% CI |
 |---|---|---:|---:|---:|---|
@@ -198,13 +160,15 @@ Shot rates describe associations and do not establish causal effects. Delivery c
 | Switzerland | World Cup 2022 | 20 | 6 | 30.0% | 14.5% - 51.9% |
 | Turkey | Euro 2020 | 20 | 10 | 50.0% | 29.9% - 70.1% |
 
-Teams with fewer than 20 corners in a competition are retained in team_corner_counts.csv but omitted from the Markdown summary table.
+Team-competition combinations with fewer than 20 corners are retained in team_corner_counts.csv but omitted from the Markdown summary.
 
-**Important limitation:** The current dataset contains World Cup 2022 and Euro 2020 tournament matches, not complete domestic league seasons. These team statistics are descriptive only and should not be presented as reliable full-season team comparisons.
+**Important limitation:** These team statistics currently use World Cup 2022 and Euro 2020 tournament data. They are descriptive and should not be interpreted as full-season team comparisons.
 
 ## Interpretation and limitations
 
 The observed differences are descriptive associations, not causal effects. Team quality, opposition quality, match context, and player positioning may influence both delivery choices and outcomes.
+
+First contact represents the first qualifying recorded on-ball event after the corner. StatsBomb does not necessarily record the literal first physical touch. First contact is a post-delivery variable and is descriptive only, never a prediction input.
 
 The current dataset consists of two international tournaments. Tournament teams contribute only a limited number of matches. Meaningful team comparisons require a suitable complete league season, as recommended by the professor.
 

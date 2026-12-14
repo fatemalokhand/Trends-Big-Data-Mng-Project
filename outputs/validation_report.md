@@ -121,15 +121,15 @@ Primary rule: first possession change, stoppage, new set piece, end of period, o
 
 A penalty is a new set piece, so the corner sequence ends at the foul and the penalty kick is not counted as a shot from the corner. Penalties are flagged in `penalty_awarded`.
 
-## First contact (first recorded aerial duel)
+## First contact (first recorded on-ball action)
 
 | Winner | n | Shots | Rate | 95% CI |
 |---|---:|---:|---:|---|
-| attack | 188 | 140 | 74.5% | 67.8% - 80.2% |
-| defence | 171 | 27 | 15.8% | 11.1% - 22.0% |
-| unknown | 671 | 169 | 25.2% | 22.0% - 28.6% |
+| attack | 615 | 282 | 45.9% | 42.0% - 49.8% |
+| defence | 402 | 54 | 13.4% | 10.4% - 17.1% |
+| unknown | 13 | 0 | 0.0% | 0.0% - 22.8% |
 
-StatsBomb does not record the literal first touch. `first_contact` is the winner of the first recorded aerial duel, `unknown` otherwise. It happens after the kick, so it is descriptive only and never a model input.
+StatsBomb does not necessarily record the literal first touch. `first_contact` is classified using the first qualifying on-ball event in the reconstructed sequence. The event ID, event type and team are also recorded for auditing. This occurs after the kick, so first contact is descriptive only and is never a model input.
 
 ## Technique coding by data version
 

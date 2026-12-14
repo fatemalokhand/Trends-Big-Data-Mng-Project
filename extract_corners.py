@@ -250,19 +250,71 @@ def score_before(events, i, team):
     return gf - ga
 
 
-def first_contact(seq, team):
-    """Winner of the first recorded aerial contest (manual-audit correction 7).
+# Event types that can represent the first recorded on-ball action
+FIRST_CONTACT_TYPES = {
+    "Ball Receipt*",
+    "Clearance",
+    "Duel",
+    "Shot",
+    "Goal Keeper",
+    "Interception",
+    "Pass",
+    "Carry",
+    "Dribble",
+    "Block",
+    "Miscontrol",
+    "Dispossessed",
+    "Ball Recovery",
+    "Foul Committed",
+}
 
-    StatsBomb does not record the literal first touch. We use the first Duel in
-    the sequence: if it is "Aerial Lost", the other team won it. Otherwise, or
-    if there is no duel, the winner is "unknown". Descriptive only, not a feature.
+def first_contact_details(seq, attacking_team):
+    """
+    Identify the first recorded on-ball action after the corner.
+    StatsBomb does not necessarily record the literal first touch.
+    This is an operational definition based on the first qualifying
+    event in the reconstructed sequence.
+    For an Aerial Lost duel, the opposing team is considered to have
+    won the contest. For an Aerial Won duel, the event's team won it.
+    Descriptive only: never use first contact as a model predictor.
     """
     for e in seq:
-        if name(e.get("type")) == "Duel":
-            if name(e.get("duel", {}).get("type")) == "Aerial Lost":
-                return "defence" if name(e.get("team")) == team else "attack"
-            return "unknown"
-    return "unknown"
+        event_type = name(e.get("type"))
+        if event_type not in FIRST_CONTACT_TYPES:
+            continue
+        event_team = name(e.get("team"))
+        duel_type = name(e.get("duel", {}).get("type"))
+
+        if event_type == "Duel":
+            if duel_type == "Aerial Lost":
+                winning_team = (
+                    "defence" if event_team == attacking_team else "attack"
+                )
+            elif duel_type == "Aerial Won":
+                winning_team = (
+                    "attack" if event_team == attacking_team else "defence"
+                )
+            else:
+                winning_team = "unknown"
+        elif event_team == attacking_team:
+            winning_team = "attack"
+        elif event_team:
+            winning_team = "defence"
+        else:
+            winning_team = "unknown"
+        return {
+            "first_contact": winning_team,
+            "first_contact_event_id": e.get("id", ""),
+            "first_contact_event_type": event_type,
+            "first_contact_team": event_team,
+        }
+
+    return {
+        "first_contact": "unknown",
+        "first_contact_event_id": "",
+        "first_contact_event_type": "",
+        "first_contact_team": "",
+    }
 
 
 def sensitivity_labels(events, i):
@@ -344,6 +396,15 @@ def main():
                     s = find_sequence(events, i)
                     sens = sensitivity_labels(events, i)
                 seq, term, shots = s["seq"], s["term"], s["shots"]
+                if direct:
+                    fc = {
+                        "first_contact": "attack",
+                        "first_contact_event_id": e.get("id", ""),
+                        "first_contact_event_type": "Shot",
+                        "first_contact_team": team,
+                    }
+                else:
+                    fc = first_contact_details(seq, team)
                 shot = int(bool(shots))
                 shot_goal = any(name(x.get("shot", {}).get("outcome")) == "Goal" for x in shots)
                 outcome = ("goal" if shot_goal else "own_goal" if s["own_goal"]
@@ -373,7 +434,7 @@ def main():
                     "won_corner": int(s["reason"] == "restart_corner"),
                     "foul_by": "" if direct else foul_by(seq, team),
                     "penalty_awarded": 0 if direct else penalty_awarded(seq, team),
-                    "first_contact": "attack" if direct else first_contact(seq, team),
+                    **fc,
                     **sens,
                     # Direct corner shots are a separate category, kept out of the model.
                     "eligible": 0 if direct else 1,
@@ -451,14 +512,16 @@ def sensitivity_and_leakage(corners, sequences):
             f"| Penalty awarded | {sum(s['penalty_awarded'] for s in elig)} |",
             "", "A penalty is a new set piece, so the corner sequence ends at the foul and the penalty kick "
             "is not counted as a shot from the corner. Penalties are flagged in `penalty_awarded`."]
-    out += ["", "## First contact (first recorded aerial duel)", "",
+    out += ["", "## First contact (first recorded on-ball action)", "",
             "| Winner | n | Shots | Rate | 95% CI |", "|---|---:|---:|---:|---|"]
     for side in ["attack", "defence", "unknown"]:
         g = [s for s in elig if s["first_contact"] == side]
         out.append(rate_row(side, sum(s["shot"] for s in g), len(g)))
-    out += ["", "StatsBomb does not record the literal first touch. `first_contact` is the winner of the first "
-            "recorded aerial duel, `unknown` otherwise. It happens after the kick, so it is descriptive only "
-            "and never a model input.", "",
+    out += ["", "StatsBomb does not necessarily record the literal first touch. "
+        "`first_contact` is classified using the first qualifying on-ball event "
+        "in the reconstructed sequence. The event ID, event type and team are "
+        "also recorded for auditing. This occurs after the kick, so first contact "
+        "is descriptive only and is never a model input.", "",
             "## Technique coding by data version", "", "| Data version | Raw technique | Coded as | n |",
             "|---|---|---|---:|"]
     combos = Counter((by_id[s["corner_id"]]["data_version"], by_id[s["corner_id"]]["technique_raw"] or "(missing)",

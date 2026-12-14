@@ -1,0 +1,3 @@
+variable,teams,categories,observations,chi_square,degrees_of_freedom,p_value,cramers_v,minimum_expected_count,cells_below_5,percent_cells_below_5,cells_below_1
+delivery_type,20,4,4107,693.4390246063832,57,3.5333054550502366e-110,0.2372363101334652,15.013148283418554,0,0.0,0
+target_zone,20,8,4107,608.1628458244554,133,7.153738097304341e-62,0.14544492458905048,2.309715120525931,20,12.5,0
