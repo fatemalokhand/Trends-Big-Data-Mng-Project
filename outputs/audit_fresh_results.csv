@@ -1,4 +1,4 @@
-corner_id,event_set,shot,goal,first_contact,all
+corner_id,last_event_id,shot,goal,first_contact,all
 Euro 2020_3788759_58ce3d6a-9c75-4ffc-a88c-09a9981fab29,1,1,1,1,1
 Euro 2020_3795107_391f6e5b-6ef2-48c4-98bb-af01fac173bf,1,1,1,1,1
 World Cup 2022_3857269_90de6992-0f7f-4af5-bc6b-85faa2e10c33,1,1,1,1,1

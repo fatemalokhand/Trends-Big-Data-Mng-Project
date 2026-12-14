@@ -210,7 +210,7 @@ Because the extractor was fixed using the first 100 corners, a second check used
 - Reviewer 1 against the extractor: 50/50 on every check (95% CI 92.9% to 100%).
 - Reviewer 2 against the extractor: 25/25 on last event, shot and goal, and 24/25 on first contact.
 - Inter-reviewer agreement: 96% to 100%, kappa 0.93 to 1.00.
-- The one disagreement is corner `f1bb6155`. Reviewer 2 labelled first contact `attack`, but the first on-ball event is an Ecuador Clearance, so the extractor's value `defence` is correct under the rule.
+- The one disagreement is corner `f1bb6155`. Reviewer 2 labelled first contact `attack`, while reviewer 1 and the extractor both have `defence`.
 
 ## Split and baselines
 
@@ -226,7 +226,7 @@ There are two split schemes.
 
 All corners from one match stay in one split.
 
-**2. Held-out competition, also later in time.** Train on Euro 2020 (461 corners, shot rate 35.4%) and test on World Cup 2022 (569 corners, shot rate 29.5%). This is the `split_competition` column.
+**2. Held-out competition, also later in time.** Train on Euro 2020 (461 corners, shot rate 35.8%) and test on World Cup 2022 (569 corners, shot rate 30.1%). This is the `split_competition` column.
 
 The baselines are fit on training data only:
 

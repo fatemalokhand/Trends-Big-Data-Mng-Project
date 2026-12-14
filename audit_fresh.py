@@ -20,6 +20,7 @@ FOLDERS = {"World Cup 2022": BASE / "data" / "world_cup_2022" / "events",
            "Euro 2020": BASE / "data" / "euro_2020" / "events"}
 SEED, N, N_SECOND = 2026, 50, 25
 FIELDS = ["last_event_id", "shot_15s", "goal", "first_contact", "notes"]
+KEYS = ("last_event_id", "shot", "goal", "first_contact", "all")
 HEADER = [
     "# Blind audit sheet", "",
     "No extractor labels are shown. For each corner record `last_event_id` (last event inside the "
@@ -110,36 +111,52 @@ def make():
         (OUT / f"audit_fresh_sheet_part{k}.md").write_text("\n".join(HEADER + flat(part)) + "\n", encoding="utf-8")
 
 
+def check(s, r):
+    """Compare one reviewer row with the extractor row for the same corner."""
+    ids = [x for x in s["sequence_event_ids"].split(";") if x]
+    ck = {"last_event_id": (ids[-1] if ids else "none") == (r["last_event_id"].strip() or "none"),
+          "shot": int(s["shot"]) == (r["shot_15s"].strip().lower() == "yes"),
+          "goal": int(s["goal"]) == (r["goal"].strip().lower() == "yes"),
+          "first_contact": s["first_contact"] == r["first_contact"].strip().lower()}
+    ck["all"] = all(ck.values())
+    return ck
+
+
 def score():
     seqs = {s["corner_id"]: s for s in read(OUT / "corner_sequences.csv")}
     r1 = {r["corner_id"]: r for r in read(OUT / "audit_fresh_reviewer1.csv")}
     r2 = {r["corner_id"]: r for r in read(OUT / "audit_fresh_reviewer2.csv") if r["last_event_id"].strip()}
-    rows = []
-    for cid, r in r1.items():
-        s = seqs[cid]
-        ids = [x for x in s["sequence_event_ids"].split(";") if x]
-        ck = {"event_set": (ids[-1] if ids else "none") == (r["last_event_id"].strip() or "none"),
-              "shot": int(s["shot"]) == (r["shot_15s"].strip().lower() == "yes"),
-              "goal": int(s["goal"]) == (r["goal"].strip().lower() == "yes"),
-              "first_contact": s["first_contact"] == r["first_contact"].strip().lower()}
-        ck["all"] = all(ck.values())
-        rows.append({"corner_id": cid, **{k: int(v) for k, v in ck.items()}})
+    rows = [{"corner_id": cid, **{k: int(v) for k, v in check(seqs[cid], r).items()}} for cid, r in r1.items()]
     write(OUT / "audit_fresh_results.csv", rows)
     n = len(rows)
-    L = ["# Independent audit (fresh random sample)", "", f"Corners: {n}. Reviewer 1 vs extractor.", "",
+    L = ["# Independent audit (fresh random sample)", "",
+         f"Corners: {n} (sampling seed {SEED}, drawn from eligible corners not used in the manual audit or the addendum). "
+         "Reviewer 1 vs extractor.", "",
          "| Check | Agree | Accuracy | 95% CI (Wilson) |", "|---|---:|---:|---|"]
-    for k in ("event_set", "shot", "goal", "first_contact", "all"):
+    for k in KEYS:
         p = sum(r[k] for r in rows)
         lo, hi = wilson(p, n)
         L.append(f"| {k} | {p}/{n} | {p / n:.1%} | {lo:.1%} - {hi:.1%} |")
+    res2 = {cid: check(seqs[cid], r) for cid, r in r2.items()}
     if r2:
+        m = len(res2)
+        L += ["", f"## Reviewer 2 vs extractor (n = {m})", "",
+              "| Check | Agree | Accuracy | 95% CI (Wilson) |", "|---|---:|---:|---|"]
+        for k in KEYS:
+            p = sum(v[k] for v in res2.values())
+            lo, hi = wilson(p, m)
+            L.append(f"| {k} | {p}/{m} | {p / m:.1%} | {lo:.1%} - {hi:.1%} |")
         L += ["", f"## Inter-reviewer agreement (n = {len(r2)})", "", "| Field | Agreement | Cohen's kappa |", "|---|---:|---:|"]
         for f in ("last_event_id", "shot_15s", "goal", "first_contact"):
             a = [r1[c][f].strip().lower() for c in r2]
             b = [r2[c][f].strip().lower() for c in r2]
             L.append(f"| {f} | {sum(x == y for x, y in zip(a, b)) / len(a):.1%} | {kappa(a, b):.2f} |")
     bad = [r["corner_id"] for r in rows if not r["all"]]
-    L += ["", f"Disagreements with the extractor: {len(bad)}"] + [f"- {b}" for b in bad]
+    L += ["", f"Reviewer 1 disagreements with the extractor: {len(bad)}"] + [f"- {b}" for b in bad]
+    if r2:
+        bad2 = [f"{c} ({', '.join(k for k, v in ck.items() if not v and k != 'all')})"
+                for c, ck in res2.items() if not ck["all"]]
+        L += ["", f"Reviewer 2 disagreements with the extractor: {len(bad2)}"] + [f"- {b}" for b in bad2]
     (OUT / "audit_fresh_report.md").write_text("\n".join(L) + "\n", encoding="utf-8")
     print("\n".join(L))
 
