@@ -4,7 +4,7 @@ Corners: 50 (sampling seed 2026, drawn from eligible corners not used in the man
 
 | Check | Agree | Accuracy | 95% CI (Wilson) |
 |---|---:|---:|---|
-| event_set | 50/50 | 100.0% | 92.9% - 100.0% |
+| last_event_id | 50/50 | 100.0% | 92.9% - 100.0% |
 | shot | 50/50 | 100.0% | 92.9% - 100.0% |
 | goal | 50/50 | 100.0% | 92.9% - 100.0% |
 | first_contact | 50/50 | 100.0% | 92.9% - 100.0% |
