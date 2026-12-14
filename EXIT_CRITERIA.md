@@ -20,10 +20,11 @@ Updated after applying the professor's feedback (Nov 30), the manual-audit corre
 | 14 | Dataset counts documented and outputs regenerate from commands | Met | README.md, METHODOLOGY.md |
 | 15 | Fresh-sample audit: 50 random corners not used in any fix, with a second reviewer on 25 | Met | Reviewer 1 vs extractor: 50/50 on every check (95% CI 92.9% to 100%). Reviewer 2 vs extractor: 25/25 on last event, shot and goal, 24/25 on first contact. Inter-reviewer agreement 96% to 100%, kappa 0.93 to 1.00 (`outputs/audit_fresh_report.md`) |
 
-## Remaining team action
+## Short-corner definition used in Phase 1
 
-- Add a limitations paragraph to `outputs/audit_fresh_report.md`. It should say that reviewer 1's labels were drafted with AI assistance and then checked against the sheet rules, that reviewer 2 asked an AI assistant rule questions while labelling, and that three corners (`8014aa86`, `f1bb6155`, `51d5ec95`) were walked through. The 100% figures show that the extractor follows the written rules. They are not an estimate of accuracy on labels made without any help.
-- Confirm the short-corner definition with the professor. The primary rule is technique-based (192 corners). The alternative is `pass.length <= 20` m (143 corners, `is_short_len20`). The hard-case review found one corner (Portugal, Euro 2020 match 3788764) that is short by technique but 28.9 m to the edge of the box, so it is not short under the 20 m rule.
+A corner is short when its pass has no technique label and is a ground pass (`is_short`, technique coded `Short (no technique)`). In StatsBomb data version 1.1.0, every corner without a technique label is a ground pass. This gives 192 of the 1,030 eligible corners, and it is the definition used for `delivery_type = short` and for all Phase 1 outputs.
+
+A second, length-based rule is stored as a separate column for sensitivity only: `pass.length <= 20` m (`is_short_len20`, 143 corners). The two rules disagree on some corners. In the hard-case review, one corner (addendum row 13) is a ground pass, so it is short under the primary rule, but its pass is 28.9 m to the edge of the box, so it is not short under the 20 m rule.
 
 ## Final counts
 
