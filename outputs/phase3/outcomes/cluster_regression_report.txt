@@ -1,0 +1,44 @@
+
+MODEL: unadjusted
+                 Generalized Linear Model Regression Results                  
+==============================================================================
+Dep. Variable:                   shot   No. Observations:                  513
+Model:                            GLM   Df Residuals:                      511
+Model Family:                Binomial   Df Model:                            1
+Link Function:                  Logit   Scale:                          1.0000
+Method:                          IRLS   Log-Likelihood:                -318.37
+Date:                Sat, 05 Dec 2026   Deviance:                       636.74
+Time:                        23:49:36   Pearson chi2:                     513.
+No. Iterations:                     4   Pseudo R-squ. (CS):          1.153e-05
+Covariance Type:              cluster                                         
+==============================================================================
+                 coef    std err          z      P>|z|      [0.025      0.975]
+------------------------------------------------------------------------------
+Intercept     -0.7838      0.155     -5.049      0.000      -1.088      -0.480
+cluster       -0.0147      0.204     -0.072      0.943      -0.415       0.386
+==============================================================================
+
+MODEL: adjusted
+                 Generalized Linear Model Regression Results                  
+==============================================================================
+Dep. Variable:                   shot   No. Observations:                  513
+Model:                            GLM   Df Residuals:                      505
+Model Family:                Binomial   Df Model:                            7
+Link Function:                  Logit   Scale:                          1.0000
+Method:                          IRLS   Log-Likelihood:                -315.98
+Date:                Sat, 05 Dec 2026   Deviance:                       631.96
+Time:                        23:49:36   Pearson chi2:                     513.
+No. Iterations:                     4   Pseudo R-squ. (CS):           0.009268
+Covariance Type:              cluster                                         
+====================================================================================================
+                                       coef    std err          z      P>|z|      [0.025      0.975]
+----------------------------------------------------------------------------------------------------
+Intercept                           -1.0147      0.303     -3.352      0.001      -1.608      -0.421
+C(competition)[T.World Cup 2022]    -0.1508      0.209     -0.722      0.470      -0.560       0.259
+C(delivery_type)[T.outswinging]      0.3339      0.216      1.547      0.122      -0.089       0.757
+C(delivery_type)[T.short]            0.0223      0.359      0.062      0.950      -0.681       0.725
+C(delivery_type)[T.straight]        -0.2919      0.659     -0.443      0.658      -1.584       1.000
+C(score_state)[T.level]              0.2240      0.268      0.835      0.404      -0.302       0.750
+C(score_state)[T.trailing]           0.1478      0.303      0.488      0.625      -0.445       0.741
+cluster                              0.0237      0.211      0.112      0.911      -0.389       0.437
+====================================================================================================

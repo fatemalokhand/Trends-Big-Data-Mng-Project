@@ -1,0 +1,57 @@
+competition,attacking_team,corners,meets_threshold
+Euro 2020,Spain,47,True
+Euro 2020,Denmark,39,True
+Euro 2020,Switzerland,36,True
+Euro 2020,Italy,31,True
+Euro 2020,England,29,True
+Euro 2020,Czech Republic,28,True
+Euro 2020,Austria,21,True
+Euro 2020,Belgium,20,True
+Euro 2020,Netherlands,20,True
+Euro 2020,Sweden,20,True
+Euro 2020,Turkey,20,True
+Euro 2020,Scotland,18,False
+Euro 2020,Germany,17,False
+Euro 2020,Poland,16,False
+Euro 2020,France,15,False
+Euro 2020,Portugal,15,False
+Euro 2020,Ukraine,15,False
+Euro 2020,Wales,13,False
+Euro 2020,Croatia,11,False
+Euro 2020,North Macedonia,10,False
+Euro 2020,Russia,9,False
+Euro 2020,Slovakia,8,False
+Euro 2020,Hungary,2,False
+Euro 2020,Finland,1,False
+World Cup 2022,Argentina,38,True
+World Cup 2022,France,38,True
+World Cup 2022,Brazil,36,True
+World Cup 2022,Croatia,30,True
+World Cup 2022,Portugal,28,True
+World Cup 2022,England,25,True
+World Cup 2022,Germany,25,True
+World Cup 2022,South Korea,24,True
+World Cup 2022,United States,22,True
+World Cup 2022,Denmark,21,True
+World Cup 2022,Senegal,21,True
+World Cup 2022,Spain,21,True
+World Cup 2022,Tunisia,21,True
+World Cup 2022,Switzerland,20,True
+World Cup 2022,Japan,19,False
+World Cup 2022,Netherlands,19,False
+World Cup 2022,Belgium,17,False
+World Cup 2022,Mexico,16,False
+World Cup 2022,Ghana,13,False
+World Cup 2022,Cameroon,12,False
+World Cup 2022,Canada,12,False
+World Cup 2022,Morocco,12,False
+World Cup 2022,Ecuador,11,False
+World Cup 2022,Poland,11,False
+World Cup 2022,Qatar,9,False
+World Cup 2022,Serbia,9,False
+World Cup 2022,Australia,8,False
+World Cup 2022,Iran,8,False
+World Cup 2022,Saudi Arabia,8,False
+World Cup 2022,Uruguay,8,False
+World Cup 2022,Wales,6,False
+World Cup 2022,Costa Rica,1,False

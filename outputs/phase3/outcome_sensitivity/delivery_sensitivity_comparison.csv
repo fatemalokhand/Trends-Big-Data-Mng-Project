@@ -1,0 +1,137 @@
+experiment,feature,category,cluster,cluster_name,count,percentage
+primary,delivery_type,inswinging,0,Deep central,93,36.904761904761905
+primary,delivery_type,outswinging,0,Deep central,121,48.01587301587302
+primary,delivery_type,short,0,Deep central,29,11.507936507936508
+primary,delivery_type,straight,0,Deep central,9,3.571428571428571
+primary,delivery_type,inswinging,1,Goal-side central,142,54.406130268199234
+primary,delivery_type,outswinging,1,Goal-side central,93,35.63218390804598
+primary,delivery_type,short,1,Goal-side central,17,6.513409961685824
+primary,delivery_type,straight,1,Goal-side central,9,3.4482758620689653
+primary,pass_height,Ground Pass,0,Deep central,29,11.507936507936508
+primary,pass_height,High Pass,0,Deep central,219,86.90476190476191
+primary,pass_height,Low Pass,0,Deep central,4,1.5873015873015872
+primary,pass_height,Ground Pass,1,Goal-side central,17,6.513409961685824
+primary,pass_height,High Pass,1,Goal-side central,236,90.42145593869732
+primary,pass_height,Low Pass,1,Goal-side central,8,3.065134099616858
+primary,target_zone,central_six_yard,0,Deep central,24,9.523809523809524
+primary,target_zone,edge_of_box,0,Deep central,3,1.1904761904761905
+primary,target_zone,far_box_wide,0,Deep central,4,1.5873015873015872
+primary,target_zone,far_post,0,Deep central,0,0.0
+primary,target_zone,near_box_wide,0,Deep central,16,6.349206349206349
+primary,target_zone,near_post,0,Deep central,35,13.88888888888889
+primary,target_zone,outside_box,0,Deep central,35,13.88888888888889
+primary,target_zone,penalty_spot_area,0,Deep central,135,53.57142857142857
+primary,target_zone,central_six_yard,1,Goal-side central,47,18.007662835249043
+primary,target_zone,edge_of_box,1,Goal-side central,3,1.1494252873563218
+primary,target_zone,far_box_wide,1,Goal-side central,9,3.4482758620689653
+primary,target_zone,far_post,1,Goal-side central,11,4.21455938697318
+primary,target_zone,near_box_wide,1,Goal-side central,21,8.045977011494253
+primary,target_zone,near_post,1,Goal-side central,61,23.371647509578544
+primary,target_zone,outside_box,1,Goal-side central,16,6.130268199233716
+primary,target_zone,penalty_spot_area,1,Goal-side central,93,35.63218390804598
+primary,corner_side,left,0,Deep central,114,45.23809523809524
+primary,corner_side,right,0,Deep central,138,54.761904761904766
+primary,corner_side,left,1,Goal-side central,144,55.172413793103445
+primary,corner_side,right,1,Goal-side central,117,44.827586206896555
+full_box,delivery_type,inswinging,0,Deep central,19,37.254901960784316
+full_box,delivery_type,outswinging,0,Deep central,25,49.01960784313725
+full_box,delivery_type,short,0,Deep central,5,9.803921568627452
+full_box,delivery_type,straight,0,Deep central,2,3.9215686274509802
+full_box,delivery_type,inswinging,1,Goal-side central,21,53.84615384615385
+full_box,delivery_type,outswinging,1,Goal-side central,14,35.8974358974359
+full_box,delivery_type,short,1,Goal-side central,2,5.128205128205128
+full_box,delivery_type,straight,1,Goal-side central,2,5.128205128205128
+full_box,pass_height,Ground Pass,0,Deep central,5,9.803921568627452
+full_box,pass_height,High Pass,0,Deep central,45,88.23529411764706
+full_box,pass_height,Low Pass,0,Deep central,1,1.9607843137254901
+full_box,pass_height,Ground Pass,1,Goal-side central,2,5.128205128205128
+full_box,pass_height,High Pass,1,Goal-side central,37,94.87179487179486
+full_box,pass_height,Low Pass,1,Goal-side central,0,0.0
+full_box,target_zone,central_six_yard,0,Deep central,6,11.76470588235294
+full_box,target_zone,edge_of_box,0,Deep central,1,1.9607843137254901
+full_box,target_zone,far_box_wide,0,Deep central,1,1.9607843137254901
+full_box,target_zone,far_post,0,Deep central,0,0.0
+full_box,target_zone,near_box_wide,0,Deep central,2,3.9215686274509802
+full_box,target_zone,near_post,0,Deep central,6,11.76470588235294
+full_box,target_zone,outside_box,0,Deep central,4,7.8431372549019605
+full_box,target_zone,penalty_spot_area,0,Deep central,31,60.78431372549019
+full_box,target_zone,central_six_yard,1,Goal-side central,7,17.94871794871795
+full_box,target_zone,edge_of_box,1,Goal-side central,0,0.0
+full_box,target_zone,far_box_wide,1,Goal-side central,3,7.6923076923076925
+full_box,target_zone,far_post,1,Goal-side central,2,5.128205128205128
+full_box,target_zone,near_box_wide,1,Goal-side central,3,7.6923076923076925
+full_box,target_zone,near_post,1,Goal-side central,7,17.94871794871795
+full_box,target_zone,outside_box,1,Goal-side central,2,5.128205128205128
+full_box,target_zone,penalty_spot_area,1,Goal-side central,15,38.46153846153847
+full_box,corner_side,left,0,Deep central,25,49.01960784313725
+full_box,corner_side,right,0,Deep central,26,50.98039215686274
+full_box,corner_side,left,1,Goal-side central,22,56.41025641025641
+full_box,corner_side,right,1,Goal-side central,17,43.58974358974359
+shared_primary,delivery_type,inswinging,0,Deep central,18,36.0
+shared_primary,delivery_type,outswinging,0,Deep central,25,50.0
+shared_primary,delivery_type,short,0,Deep central,5,10.0
+shared_primary,delivery_type,straight,0,Deep central,2,4.0
+shared_primary,delivery_type,inswinging,1,Goal-side central,22,57.89473684210527
+shared_primary,delivery_type,outswinging,1,Goal-side central,12,31.57894736842105
+shared_primary,delivery_type,short,1,Goal-side central,2,5.263157894736842
+shared_primary,delivery_type,straight,1,Goal-side central,2,5.263157894736842
+shared_primary,pass_height,Ground Pass,0,Deep central,5,10.0
+shared_primary,pass_height,High Pass,0,Deep central,44,88.0
+shared_primary,pass_height,Low Pass,0,Deep central,1,2.0
+shared_primary,pass_height,Ground Pass,1,Goal-side central,2,5.263157894736842
+shared_primary,pass_height,High Pass,1,Goal-side central,36,94.73684210526315
+shared_primary,pass_height,Low Pass,1,Goal-side central,0,0.0
+shared_primary,target_zone,central_six_yard,0,Deep central,5,10.0
+shared_primary,target_zone,edge_of_box,0,Deep central,1,2.0
+shared_primary,target_zone,far_box_wide,0,Deep central,1,2.0
+shared_primary,target_zone,far_post,0,Deep central,0,0.0
+shared_primary,target_zone,near_box_wide,0,Deep central,2,4.0
+shared_primary,target_zone,near_post,0,Deep central,6,12.0
+shared_primary,target_zone,outside_box,0,Deep central,4,8.0
+shared_primary,target_zone,penalty_spot_area,0,Deep central,31,62.0
+shared_primary,target_zone,central_six_yard,1,Goal-side central,8,21.052631578947366
+shared_primary,target_zone,edge_of_box,1,Goal-side central,0,0.0
+shared_primary,target_zone,far_box_wide,1,Goal-side central,3,7.894736842105263
+shared_primary,target_zone,far_post,1,Goal-side central,2,5.263157894736842
+shared_primary,target_zone,near_box_wide,1,Goal-side central,3,7.894736842105263
+shared_primary,target_zone,near_post,1,Goal-side central,7,18.421052631578945
+shared_primary,target_zone,outside_box,1,Goal-side central,2,5.263157894736842
+shared_primary,target_zone,penalty_spot_area,1,Goal-side central,13,34.21052631578947
+shared_primary,corner_side,left,0,Deep central,25,50.0
+shared_primary,corner_side,right,0,Deep central,25,50.0
+shared_primary,corner_side,left,1,Goal-side central,22,57.89473684210527
+shared_primary,corner_side,right,1,Goal-side central,16,42.10526315789473
+shared_full_box,delivery_type,inswinging,0,Deep central,19,37.254901960784316
+shared_full_box,delivery_type,outswinging,0,Deep central,25,49.01960784313725
+shared_full_box,delivery_type,short,0,Deep central,5,9.803921568627452
+shared_full_box,delivery_type,straight,0,Deep central,2,3.9215686274509802
+shared_full_box,delivery_type,inswinging,1,Goal-side central,21,56.75675675675676
+shared_full_box,delivery_type,outswinging,1,Goal-side central,12,32.432432432432435
+shared_full_box,delivery_type,short,1,Goal-side central,2,5.405405405405405
+shared_full_box,delivery_type,straight,1,Goal-side central,2,5.405405405405405
+shared_full_box,pass_height,Ground Pass,0,Deep central,5,9.803921568627452
+shared_full_box,pass_height,High Pass,0,Deep central,45,88.23529411764706
+shared_full_box,pass_height,Low Pass,0,Deep central,1,1.9607843137254901
+shared_full_box,pass_height,Ground Pass,1,Goal-side central,2,5.405405405405405
+shared_full_box,pass_height,High Pass,1,Goal-side central,35,94.5945945945946
+shared_full_box,pass_height,Low Pass,1,Goal-side central,0,0.0
+shared_full_box,target_zone,central_six_yard,0,Deep central,6,11.76470588235294
+shared_full_box,target_zone,edge_of_box,0,Deep central,1,1.9607843137254901
+shared_full_box,target_zone,far_box_wide,0,Deep central,1,1.9607843137254901
+shared_full_box,target_zone,far_post,0,Deep central,0,0.0
+shared_full_box,target_zone,near_box_wide,0,Deep central,2,3.9215686274509802
+shared_full_box,target_zone,near_post,0,Deep central,6,11.76470588235294
+shared_full_box,target_zone,outside_box,0,Deep central,4,7.8431372549019605
+shared_full_box,target_zone,penalty_spot_area,0,Deep central,31,60.78431372549019
+shared_full_box,target_zone,central_six_yard,1,Goal-side central,7,18.91891891891892
+shared_full_box,target_zone,edge_of_box,1,Goal-side central,0,0.0
+shared_full_box,target_zone,far_box_wide,1,Goal-side central,3,8.108108108108109
+shared_full_box,target_zone,far_post,1,Goal-side central,2,5.405405405405405
+shared_full_box,target_zone,near_box_wide,1,Goal-side central,3,8.108108108108109
+shared_full_box,target_zone,near_post,1,Goal-side central,7,18.91891891891892
+shared_full_box,target_zone,outside_box,1,Goal-side central,2,5.405405405405405
+shared_full_box,target_zone,penalty_spot_area,1,Goal-side central,13,35.13513513513514
+shared_full_box,corner_side,left,0,Deep central,25,49.01960784313725
+shared_full_box,corner_side,right,0,Deep central,26,50.98039215686274
+shared_full_box,corner_side,left,1,Goal-side central,22,59.45945945945946
+shared_full_box,corner_side,right,1,Goal-side central,15,40.54054054054054

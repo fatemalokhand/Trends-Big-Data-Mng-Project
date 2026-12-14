@@ -1,0 +1,11 @@
+team,competition,delivery_type,count,percentage,sample_size
+Spain,Euro 2020,inswinging,16,34.04255319148936,47
+Spain,Euro 2020,outswinging,16,34.04255319148936,47
+Spain,Euro 2020,short,15,31.914893617021278,47
+Argentina,World Cup 2022,outswinging,17,44.73684210526316,38
+Argentina,World Cup 2022,short,11,28.947368421052634,38
+Argentina,World Cup 2022,inswinging,10,26.31578947368421,38
+France,World Cup 2022,inswinging,18,47.368421052631575,38
+France,World Cup 2022,outswinging,14,36.84210526315789,38
+France,World Cup 2022,short,5,13.157894736842104,38
+France,World Cup 2022,straight,1,2.631578947368421,38

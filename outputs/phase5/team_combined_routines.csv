@@ -1,0 +1,15 @@
+team,competition,cluster_name,delivery_type,n,shots,shot_rate,ci_lower,ci_upper
+Spain,Euro 2020,Deep central,inswinging,5,3,0.6,0.2307242812760129,0.8823792257673522
+Spain,Euro 2020,Deep central,outswinging,7,3,0.42857142857142855,0.15821985525146964,0.7495416354723428
+Spain,Euro 2020,Deep central,short,1,0,0.0,0.0,0.7934506856227627
+Spain,Euro 2020,Goal-side central,inswinging,7,2,0.2857142857142857,0.08221892400405661,0.6410655481673807
+Spain,Euro 2020,Goal-side central,outswinging,6,3,0.5,0.18761630648265054,0.8123836935173494
+Argentina,World Cup 2022,Deep central,outswinging,3,1,0.3333333333333333,0.06149194472039626,0.7923403991979523
+Argentina,World Cup 2022,Deep central,short,2,0,0.0,0.0,0.657619772493347
+Argentina,World Cup 2022,Goal-side central,inswinging,4,0,0.0,0.0,0.4898908364545974
+Argentina,World Cup 2022,Goal-side central,outswinging,5,1,0.2,0.036224108632430196,0.6244653702374748
+France,World Cup 2022,Deep central,inswinging,4,2,0.5,0.15003898915214947,0.8499610108478506
+France,World Cup 2022,Deep central,outswinging,5,3,0.6,0.2307242812760129,0.8823792257673522
+France,World Cup 2022,Deep central,short,1,0,0.0,0.0,0.7934506856227627
+France,World Cup 2022,Goal-side central,inswinging,2,1,0.5,0.09453120573423068,0.9054687942657693
+France,World Cup 2022,Goal-side central,outswinging,2,1,0.5,0.09453120573423068,0.9054687942657693

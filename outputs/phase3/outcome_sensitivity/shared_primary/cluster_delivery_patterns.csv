@@ -1,0 +1,35 @@
+feature,category,cluster,cluster_name,count,percentage
+delivery_type,inswinging,0,Deep central,18,36.0
+delivery_type,outswinging,0,Deep central,25,50.0
+delivery_type,short,0,Deep central,5,10.0
+delivery_type,straight,0,Deep central,2,4.0
+delivery_type,inswinging,1,Goal-side central,22,57.89473684210527
+delivery_type,outswinging,1,Goal-side central,12,31.57894736842105
+delivery_type,short,1,Goal-side central,2,5.263157894736842
+delivery_type,straight,1,Goal-side central,2,5.263157894736842
+pass_height,Ground Pass,0,Deep central,5,10.0
+pass_height,High Pass,0,Deep central,44,88.0
+pass_height,Low Pass,0,Deep central,1,2.0
+pass_height,Ground Pass,1,Goal-side central,2,5.263157894736842
+pass_height,High Pass,1,Goal-side central,36,94.73684210526315
+pass_height,Low Pass,1,Goal-side central,0,0.0
+target_zone,central_six_yard,0,Deep central,5,10.0
+target_zone,edge_of_box,0,Deep central,1,2.0
+target_zone,far_box_wide,0,Deep central,1,2.0
+target_zone,far_post,0,Deep central,0,0.0
+target_zone,near_box_wide,0,Deep central,2,4.0
+target_zone,near_post,0,Deep central,6,12.0
+target_zone,outside_box,0,Deep central,4,8.0
+target_zone,penalty_spot_area,0,Deep central,31,62.0
+target_zone,central_six_yard,1,Goal-side central,8,21.052631578947366
+target_zone,edge_of_box,1,Goal-side central,0,0.0
+target_zone,far_box_wide,1,Goal-side central,3,7.894736842105263
+target_zone,far_post,1,Goal-side central,2,5.263157894736842
+target_zone,near_box_wide,1,Goal-side central,3,7.894736842105263
+target_zone,near_post,1,Goal-side central,7,18.421052631578945
+target_zone,outside_box,1,Goal-side central,2,5.263157894736842
+target_zone,penalty_spot_area,1,Goal-side central,13,34.21052631578947
+corner_side,left,0,Deep central,25,50.0
+corner_side,right,0,Deep central,25,50.0
+corner_side,left,1,Goal-side central,22,57.89473684210527
+corner_side,right,1,Goal-side central,16,42.10526315789473

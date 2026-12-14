@@ -1,0 +1,3 @@
+outcome,deep_central_rate,goal_side_rate,rate_difference,difference_percentage_points,odds_ratio,fisher_p_value
+shot,0.32,0.2631578947368421,-0.056842105263157916,-5.684210526315791,0.7589285714285714,0.6409305869720279
+any_goal,0.02,0.0,-0.02,-2.0,0.0,1.0

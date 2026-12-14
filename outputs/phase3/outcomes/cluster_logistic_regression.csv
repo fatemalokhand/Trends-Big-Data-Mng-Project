@@ -1,0 +1,3 @@
+model,formula,observations,unique_matches,coefficient,odds_ratio,ci_lower,ci_upper,p_value,converged
+unadjusted,shot ~ cluster,513,111,-0.014663954186907305,0.9854430379747888,0.6603106857210297,1.4706682809965215,0.9427740404801742,True
+adjusted,shot ~ cluster + C(competition) + C(delivery_type) + C(score_state),513,111,0.023663445102083555,1.023945645971012,0.6773957890672931,1.5477874277113897,0.9106214367444349,True

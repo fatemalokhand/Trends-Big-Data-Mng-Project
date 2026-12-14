@@ -4,7 +4,7 @@ Corners: 50. Reviewer 1 vs extractor.
 
 | Check | Agree | Accuracy | 95% CI (Wilson) |
 |---|---:|---:|---|
-| last_event_id | 50/50 | 100.0% | 92.9% - 100.0% |
+| event_set | 50/50 | 100.0% | 92.9% - 100.0% |
 | shot | 50/50 | 100.0% | 92.9% - 100.0% |
 | goal | 50/50 | 100.0% | 92.9% - 100.0% |
 | first_contact | 50/50 | 100.0% | 92.9% - 100.0% |

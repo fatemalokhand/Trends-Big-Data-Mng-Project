@@ -1,3 +1,9 @@
+.venv/
+
+# Temporary files
 __pycache__/
 *.pyc
 .DS_Store
+
+# R history files
+.Rhistory
