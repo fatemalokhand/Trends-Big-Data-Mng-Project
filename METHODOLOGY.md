@@ -1,6 +1,6 @@
 # Methodology (P6-a)
 
-All rules are implemented in `extract_corners.py`. `audit_corners.py` checks the output against the team's manual audit (`manual_audit_sample_completed.csv`). Numbers come from `outputs/validation_report.md`, `outputs/audit_report.md`, `outputs/baseline_report.md`, `outputs/descriptive_tables.md` and `outputs/three_sixty_report.md`.
+All rules are implemented in `extract_corners.py`. `audit_corners.py` checks the output against the team's manual audit (`manual_audit_sample_completed.csv`). Numbers come from `outputs/validation_report.md`, `outputs/audit_report.md`, `outputs/audit_addendum.csv`, `outputs/audit_fresh_report.md`, `outputs/baseline_report.md`, `outputs/descriptive_tables.md` and `outputs/three_sixty_report.md`.
 
 ## Data
 
@@ -38,6 +38,8 @@ Following the professor's feedback (Nov 30), the sequence ends at the **first** 
    - **Stoppage:** `Injury Stoppage` or `Referee Ball-Drop`. Reason `stoppage`.
    - **Possession change:** the StatsBomb `possession` number or `possession_team` differs from the corner's. Reason `possession_change`. A clearance that does not win control keeps the attacking possession, so a header away does not end the sequence on its own.
 
+**Possession follows StatsBomb's possession number, not who touches the ball.** A brief touch by an opponent (a block, a deflection or a short challenge) does not end the sequence unless StatsBomb starts a new possession number or changes the possession team. The hard-case review found this in two corners (addendum rows 24 and 32), and in both the extractor and the reviewer agreed.
+
 **Shots do not end the sequence.** Rebounds, goalkeeper actions, clearances and second-phase shots after a first shot stay in it, so a goal scored from a rebound is counted.
 
 **There is no action cap.** The old 10 on-ball-action cap cut 23 of the 100 audited sequences short, so it is reported only as a sensitivity check (`shot_15s_10actions`).
@@ -46,13 +48,15 @@ Following the professor's feedback (Nov 30), the sequence ends at the **first** 
 
 Every included event ID is stored in `sequence_event_ids`, with the terminal event ID, type and reason, so later audits can compare event streams and not only labels.
 
+**`time_cutoff` can follow a goal.** In four audited corners (addendum cases 11, 12, 22 and 33) a goal was scored and the next event was more than 15 s after the corner, so the terminal reason is `time_cutoff`. The shot and goal labels are correct, because the goal is inside the sequence. The reason name only says which rule stopped the event stream. It is not renamed, because the same rule applies to every corner and a rename would change the outputs and the audit files.
+
 ### Outcome
 
 - **`shot`**: 1 if the attacking team records at least one shot within the sequence, otherwise 0. This is the prediction target. A goal counts as a shot.
 - **`goal`**: 1 if a goal is scored within the sequence, including an own goal in the attacking team's favour (`own_goal = 1`).
 - **`outcome`**: `goal`, `own_goal`, `shot_no_goal` or `no_shot`. These do not overlap. How the sequence ended is kept separately in `terminal_reason`.
 - **`shot_count`**, **`first_shot_xg`**, **`total_xg`**, **`second_phase_shot`** (a clearance before the last shot).
-- **`first_contact`**: the winner of the first recorded aerial contest. StatsBomb does not record the literal first touch. If the first `Duel` in the sequence is `Aerial Lost`, the other team won it. Otherwise, or with no duel, the value is `unknown`. This happens after the kick, so it is descriptive only.
+- **`first_contact`**: the team of the first on-ball action after the kick, by either team (`attack` or `defence`), with the event type in `first_contact_type`. These records are skipped because they are not a touch of the ball: Pressure, Foul Won, substitutions and other bookkeeping events, and a Ball Receipt* with outcome Incomplete. If a foul or offside comes before any on-ball action, or the sequence is empty, the value is `none`. For a duel, the team is the one logged on the duel event. StatsBomb does not record the literal first touch, so this is the closest available label. The incomplete-receipt exclusion is a project choice (commit `782b8d2`). This happens after the kick, so it is descriptive only and never a model input.
 
 | Outcome | n | `shot` |
 |---|---:|---:|
@@ -78,11 +82,13 @@ There are **1,030 eligible corners**, with 336 shots (**32.6%**, 95% CI 29.8% to
 
 First contact (eligible corners):
 
-| Aerial-contest winner | n | Shot rate | 95% CI |
+| Side | n | Shot rate | 95% CI |
 |---|---:|---:|---|
-| attack | 188 | 74.5% | 67.8% - 80.2% |
-| defence | 171 | 15.8% | 11.1% - 22.0% |
-| unknown | 671 | 25.2% | 22.0% - 28.6% |
+| attack | 597 | 46.1% | 42.1% - 50.1% |
+| defence | 397 | 15.4% | 12.2% - 19.2% |
+| none | 36 | 0.0% | 0.0% - 9.6% |
+
+The first action is a Ball Receipt* in 463 corners, a Clearance in 303, a Duel in 133 and a Goalkeeper action in 76. A Foul Committed comes first in 22 corners, there is no event at all in 14, and the rest are Ball Recovery (10), Block (6), Interception (2) and Pass (1).
 
 Hard cases in the full data: 192 short corners, 86 second-phase shots after a clearance, 38 sequences with more than one shot, 6 corners that win another corner, 57 fouls by the attack, 20 by the defence, and 4 penalties. A penalty is a new set piece, so the sequence ends at the foul and the penalty kick is not counted as a shot from the corner.
 
@@ -107,8 +113,8 @@ Every alternative uses the same boundaries and changes only the cap (columns `sh
 | `corner_side` | `left` if taken from y < 40, else `right` |
 | `technique` | `pass.technique`. Missing technique is coded explicitly, never dropped (see below) |
 | `delivery_type` | `short`, `inswinging`, `outswinging`, `straight`, or `unknown` |
-| `is_short` | technique coded `Short (no technique)` (primary rule, 192 corners) |
-| `is_short_len20` | `pass.length <= 20` m, the alternative rule from the manual audit (143 corners). The threshold is to be confirmed with the professor |
+| `is_short` | technique coded `Short (no technique)`: no technique label and a ground pass. This is the short-corner definition used in Phase 1 (192 corners) |
+| `is_short_len20` | `pass.length <= 20` m, the alternative rule from the manual audit (143 corners). It is stored for sensitivity only and is not the Phase 1 definition. The two rules disagree on some corners: addendum row 13 is a ground pass (short by technique) whose pass is 28.9 m to the edge of the box, so it is not short under the 20 m rule |
 | `pass_height`, `body_part`, `pass_length` | from the pass object |
 | `corner_y_m`, `end_y_m`, `pass_angle_m` | **mirrored** so every corner is taken from the y = 0 side (`mirrored = 1` if flipped) |
 | `end_x`, `end_y`, `target_zone` | from `pass.end_location`: near_post, central_six_yard, far_post, penalty_spot_area, near_box_wide, far_box_wide, edge_of_box, outside_box |
@@ -137,7 +143,7 @@ These fields record what happened after the kick:
 How strongly they leak:
 
 - 18.5% of corner passes carry a shot or goal-assist flag, and every one of them has `shot = 1`. The flag is the label.
-- Completed deliveries lead to a shot 55.1% of the time versus 13.4% for incomplete ones. `pass.outcome` would dominate the model while saying nothing useful before the kick.
+- Completed deliveries lead to a shot 55.3% of the time versus 14.1% for incomplete ones. `pass.outcome` would dominate the model while saying nothing useful before the kick.
 
 ### End-location features
 
@@ -173,7 +179,7 @@ The team audited 100 corners by hand against the raw StatsBomb JSON (`manual_aud
 4. Restarts, fouls, offside, stoppages and period end are explicit boundaries, and the time cap is checked before them.
 5. The 10 / 20 / 60 s windows use the same boundaries and change only the cap.
 6. Direct corner shots (`shot.type = Corner`) are a separate category (2 corners, `eligible = 0`).
-7. First contact is taken only from the first recorded aerial duel, otherwise `unknown`.
+7. First contact is the first on-ball action by either team (December 2026 feedback). It replaces the earlier rule that used only the first recorded aerial duel.
 8. Every sequence event ID and the terminal event are stored.
 
 ### Result after the corrections
@@ -187,13 +193,24 @@ The team audited 100 corners by hand against the raw StatsBomb JSON (`manual_aud
 | Shot within 15 s | 100/100 |
 | Shot within 10 / 20 / 60 s | 100/100 |
 | Goal | 100/100 |
-| First aerial-contest winner | 100/100 |
+| First contact | 100/100 |
 
 The 95% Wilson interval for 100/100 is 96% to 100%.
 
 ### Hard cases not in the manual sample
 
-The manual sample has no corner that wins another corner and no penalty. `audit_corners.py` therefore writes `outputs/audit_addendum.csv` and `outputs/audit_sheet.md` with 37 more corners: all 6 that win another corner, all 4 penalties, both own goals, and 5 each of short corners, second-phase shots after a clearance, fouls by the defence, fouls by the attack and multi-shot sequences. Reviewers fill `reviewer_ok`, `reviewer` and `notes`, and the count of errors is added here.
+The manual sample has no corner that wins another corner and no penalty. `audit_corners.py` therefore writes `outputs/audit_addendum.csv` and `outputs/audit_sheet.md` with 37 more corners: all 6 that win another corner, all 4 penalties, both own goals, and 5 each of short corners, second-phase shots after a clearance, fouls by the defence, fouls by the attack and multi-shot sequences.
+
+**Result: 0 errors in 37.** All 37 rows are marked `reviewer_ok = yes`, with notes. The reviewer also checked the raw JSON timestamps for all nine cases that end on `time_cutoff`, and each one was confirmed. The review found no extractor error, but it raised three points that are now documented: a brief opponent touch does not end a sequence (see End), `time_cutoff` can follow a goal (see End), and the two short-corner rules disagree on some corners (see Features). The 95% Wilson interval for 0 errors in 37 is 0% to 9.4%.
+
+### Fresh-sample audit
+
+Because the extractor was fixed using the first 100 corners, a second check used 50 random corners that were not used in any fix (sampling seed 2026). A second reviewer labelled 25 of them. The results are in `outputs/audit_fresh_report.md`, together with a description of how the labels were produced and the limits of this check:
+
+- Reviewer 1 against the extractor: 50/50 on every check (95% CI 92.9% to 100%).
+- Reviewer 2 against the extractor: 25/25 on last event, shot and goal, and 24/25 on first contact.
+- Inter-reviewer agreement: 96% to 100%, kappa 0.93 to 1.00.
+- The one disagreement is corner `f1bb6155`. Reviewer 2 labelled first contact `attack`, but the first on-ball event is an Ecuador Clearance, so the extractor's value `defence` is correct under the rule.
 
 ## Split and baselines
 
