@@ -22,9 +22,11 @@ Rules and definitions: [METHODOLOGY.md](METHODOLOGY.md). Phase 1 status: [EXIT_C
   | 60 s | 35.1% |
   | old rule, 15 s + 10 actions | 32.1% |
 
-- First aerial contest: when the attack wins it (n = 188), 74.5% of corners produce a shot. When the defence wins it (n = 171), 15.8% do. 671 corners have no recorded aerial winner (`unknown`).
+- First contact (the team of the first on-ball action after the kick): when the attack makes it (n = 597), 46.1% of corners produce a shot. When the defence makes it (n = 397), 15.4% do. In 36 corners a foul, offside or boundary comes before any on-ball action (`none`, 0 shots). This is descriptive only and never a model input.
 - Manual audit of 100 corners, stratified toward hard cases: 75 of 100 original extractions were wrong. After the corrections, the extractor agrees with the reviewer on 100/100 (terminal event, event count, shot, 10/20/60 s windows, goal, first contact; 95% CI 96% to 100%).
-- 37 extra hard cases (corners that win another corner, penalties, own goals, short corners, second-phase shots, fouls) are in `outputs/audit_addendum.csv`, pending human review.
+- 37 extra hard cases (corners that win another corner, penalties, own goals, short corners, second-phase shots, fouls) are in `outputs/audit_addendum.csv`. All 37 were reviewed against the raw events, with 0 errors.
+- Fresh random sample of 50 corners that were not used in any fix (`outputs/audit_fresh_report.md`): the extractor agrees with reviewer 1 on 50/50 for last event, shot, goal and first contact (95% CI 92.9% to 100%). A second reviewer also labelled 25 of them, with inter-reviewer first-contact agreement of 96% (kappa 0.93).
+- Short corner definition: no technique label and a ground pass (192 corners). The `pass.length <= 20` m rule (143 corners) is stored as `is_short_len20` for sensitivity only.
 - Baselines (constant training shot rate):
 
   | Test set | Log loss | Brier |
@@ -41,10 +43,10 @@ Rules and definitions: [METHODOLOGY.md](METHODOLOGY.md). Phase 1 status: [EXIT_C
 |---|---|
 | Precise start, end and outcome rules (not `play_pattern`) | METHODOLOGY.md, "Sequence extraction" |
 | Direct corner shots as a separate category | `corner_kind = direct_shot`, `eligible = 0` |
-| Goals and first contact recorded | `goal`, `own_goal`, `first_contact` (first aerial-contest winner) |
+| Goals and first contact recorded | `goal`, `own_goal`, `first_contact` (first on-ball action by either team) |
 | Sensitivity check at 10 / 15 / 20 / 60 s and the old 10-action cap | `validation_report.md`, `shot_10s`, `shot_20s`, `shot_60s`, `shot_15s_10actions` |
 | ~100-sequence audit with hard cases | `manual_audit_sample_completed.csv`, `audit_corners.py`, `audit_report.md`, `audit_addendum.csv`, `audit_sheet.md` |
-| Errors found and how they were fixed | METHODOLOGY.md, "Errors found and fixed" |
+| Errors found and how they were fixed | METHODOLOGY.md, "Audit" |
 | Leakage list; post-kick fields removed | `model_features.csv` + `leakage_check.md` (automated checks), METHODOLOGY.md |
 | Models with and without end-location features | Plan below; Phase 2 |
 | Missing technique coded, not dropped | `technique` / `technique_raw` |
@@ -147,8 +149,8 @@ Only use information known at the moment of delivery. Anything describing what h
 
 | Delivery type | n | Shot rate | 95% CI |
 |---|---:|---:|---|
-| outswinging | 379 | 39.1% | 34.3% - 44.0% |
-| inswinging | 426 | 28.9% | 24.8% - 33.4% |
+| outswinging | 379 | 39.3% | 34.5% - 44.3% |
+| inswinging | 426 | 29.8% | 25.7% - 34.3% |
 | short | 192 | 25.0% | 19.4% - 31.6% |
 | straight | 33 | 36.4% | 22.2% - 53.4% |
 
@@ -158,7 +160,7 @@ These tables cover all eligible corners. The rates are associations: delivery ch
 
 44 teams; median 20 corners per team (range 1-68). 22 teams have at least 20 corners, and 13 have at least 30. The most corners belong to Spain (68), Denmark (60), Switzerland (56), England (54) and France (53).
 
-- For per-team distributions, shrink each team's rates toward the overall rate (for example a Beta prior centred on 0.317). Show the raw count next to every team figure.
+- For per-team distributions, shrink each team's rates toward the overall rate (for example a Beta prior centred on 0.326). Show the raw count next to every team figure.
 - Pick dossier opponents from teams with 30 or more corners.
 - Tournament teams play only 3 to 7 matches. For defensible team comparisons, the professor recommends a full league season, for example the 2015/16 Premier League, which has no 360 data.
   - Adding one is a team decision.
@@ -179,7 +181,7 @@ A corner is used for 360 features only if its freeze frame exists and the `visib
 
 - 560 of 1,032 corners have a frame, and 536 pass the filter.
 - Counts include visible players only. Unseen players are unknown, not absent.
-- For sensitivity, the 90% threshold keeps 388 corners (see `outputs/three_sixty_report.md`).
+- For sensitivity, the 90% threshold keeps 390 corners (see `outputs/three_sixty_report.md`).
 
 ### Known limitations to carry forward
 
@@ -187,7 +189,7 @@ A corner is used for 360 features only if its freeze frame exists and the `visib
 - A defence foul in the box is labelled `shot = 0`. Penalties are flagged in `penalty_awarded` (4 cases).
 - The 15 s cap is a modelling choice. The shot rate moves from 30.5% at 10 s to 35.1% at 60 s.
 - StatsBomb sometimes keeps the possession number through a brief opponent touch, so such a sequence continues.
-- The 37 hard cases in `outputs/audit_addendum.csv` still need a human review.
+- `time_cutoff` can be the terminal reason of a sequence that contains a goal, when the next event comes more than 15 s after the corner. The labels are correct (see METHODOLOGY.md).
 - Open Data covers 2 tournaments and 115 matches, so team samples are small and results are associations, not causes.
 
 ## Repository layout
@@ -203,6 +205,7 @@ download_data.py               download events + 360 for a competition/season
 check_data.py                  count downloaded files
 extract_corners.py             corners, delivery features, sequences, validation report
 audit_corners.py               checks the extractor against the 100-corner manual audit; builds the hard-case addendum
+audit_fresh.py                 fresh random-sample audit; `python audit_fresh.py score` writes outputs/audit_fresh_report.md
 baseline.py                    match-level split + baselines
 three_sixty.py                 360 availability + visible-area filter
 descriptives.py                rates with n and 95% CI, corners per team
@@ -235,6 +238,8 @@ Every script is deterministic (seed 42).
 | `sequence_events_audit.csv` | every event in every sequence, with raw index and possession number |
 | `validation_report.md` | counts, integrity checks, label and delivery distributions |
 | `audit_sample.csv`, `audit_results.csv`, `audit_report.md`, `audit_sheet.md` | audit sample, per-corner checks, summary, human-readable sheet |
+| `audit_addendum.csv` | 37 hard cases with reviewer answers and notes |
+| `audit_fresh_report.md` | fresh random-sample audit results |
 | `match_split.csv` | match -> train / validation / test |
 | `model_dataset.csv` | corners + labels + split, ready for Phase 2 |
 | `baseline_metrics.csv`, `baseline_report.md` | baseline results |
@@ -246,185 +251,3 @@ Every script is deterministic (seed 42).
 ## Data source
 
 [StatsBomb Open Data](https://github.com/statsbomb/open-data). Open Data contains selected matches, so counts describe this dataset, not full competitions. 360 frames show only players visible on the broadcast, so counts from them are lower bounds.
-COMP5118 P6-a: Corner-Kick Analytics
-Project Overview
-This project uses StatsBomb Open Data to study corner kicks in football (soccer). The Phase 1 objective is to build a reliable dataset of corner-kick sequences that can later support descriptive analysis and prediction.
-
-The initial prediction question is:
-
-Does a corner kick lead to a shot?
-
-Phase 1 focuses on data acquisition, sequence extraction, outcome labeling, and manual validation—not on building the final predictive model yet.
-
-corner_project/
-├── data/
-├── outputs/
-├── available_competitions.csv
-├── check_data.py
-├── choose_dataset.py
-├── download_data.py
-├── extract_corners.py
-└── README.md
-
-The exact folder names must match the paths used in the Python scripts. Keep competitions separate during downloading and verification so that the source of each match remains identifiable.
-
-The outputs/ folder is intended for generated datasets, audit samples, and analysis results.
-Data Source
-The project uses StatsBomb Open Data, which provides selected football match data in JSON format.
-
-Two kinds of data are relevant:
-- Event data: chronological match events, including passes, shots, fouls, possession information, and other actions.
-- 360 data: snapshots of player and pitch positioning for certain events in selected matches. Availability of a 360 file does not guarantee that every event or corner has a usable 360 snapshot.
-  
-The Open Data repository contains selected matches, not necessarily every match in an official competition season. Therefore, downloaded match counts should be reported as actual dataset coverage rather than official competition totals.
-Scripts and Their Responsibilities
-1. choose_dataset.py
-  Purpose: Help identify available StatsBomb competitions and seasons.
-What it does:
-  1. Retrieves the StatsBomb Open Data competition information.
-  2. Displays competition and season information.
-  3. Helps identify the competition ID and season ID needed by the downloader.
-  Output: Competition/season information for selecting datasets.
-
-Important note: The competition listing alone does not establish how many match event files or usable 360 snapshots are available. Those counts must be checked separately.
-
-2. available_competitions.csv
-- Purpose: Store competition information obtained during dataset selection.
-
-- What it contains: Competition and season metadata, such as IDs, names, countries, and available 360-related metadata when supplied by the source.
-
-- Use: Reference this file when selecting competition and season IDs for downloading.
-
-
-3. download_data.py
-Purpose: Download match data for a selected competition and season.
-
-General workflow:
-1. Ask for a competition ID and season ID.
-2. Retrieve the match list for that competition/season.
-3. Download each available match event JSON.
-4. Attempt to download the corresponding 360 JSON.
-5. Save downloaded files into local data folders.
-Expected data products:
-- One event JSON file per downloaded match.
-- A 360 JSON file for matches where the corresponding file is available.
-Important note: The script's actual destination folders determine where check_data.py must look. Confirm these paths before assuming that a download failed.
-
-
-4. check_data.py
-Purpose: Verify that downloaded data files exist locally.
-
-What it is intended to do:
-1. Locate the event-data folders.
-2. Count event JSON files.
-3. Locate the 360-data folders.
-4. Count 360 JSON files.
-5. Display a summary and warnings if files are missing.
-Expected output: A download summary showing the number of event and 360 files for each competition.
-
-Troubleshooting: If it reports zero files, check:
-- The current working directory.
-- The exact folder names.
-- Whether the JSON files are nested one level deeper.
-- Whether the script paths match the downloader's save paths.
-A zero count does not necessarily mean that the files were not downloaded.
-
-
-5. extract_corners.py
-Purpose: Create an initial dataset of corner-kick sequences from event JSON files.
-
-Initial extraction logic:
-1. Read match event JSON files.
-2. Identify corner kicks using pass events whose pass type is Corner.
-3. Record the corner's match, period, timestamp, team, and location.
-4. Examine subsequent events to reconstruct the attacking sequence.
-5. Stop the sequence according to the initial terminal-event and safety-cutoff rules.
-6. Assign an outcome and terminal reason.
-7. Write a corner-level dataset and an event-level audit file.
-Final sequence-ending rules (see METHODOLOGY.md):
-- End of period or 15 s after the corner: stop before that event.
-- New set piece (corner, free kick, throw-in, goal kick, kick-off), foul, offside, stoppage or possession change: stop at that event.
-- Shots do not end the sequence. There is no action cap. `play_pattern` is not used.
-Expected output files:
-- outputs/corner_sequences.csv — one row per extracted corner sequence.
-- outputs/sequence_events_audit.csv — event-level records used to inspect reconstructed sequences.
-
-
-6. audit_corners.py
-Purpose: Check the corrected extraction against the team's 100-corner manual audit, and build the hard-case addendum.
-
-Workflow:
-1. Read `manual_audit_sample_completed.csv` (reviewer answers for 100 corners).
-2. Compare terminal event, event count, shot within 10/15/20/60 s, goal and first contact with `outputs/corner_sequences.csv`.
-3. List hard cases from outside the sample for human review.
-Outputs:
-- outputs/audit_results.csv, outputs/audit_report.md
-- outputs/audit_addendum.csv, outputs/audit_sheet.md
-The audit should verify both the events included in the sequence and the assigned terminal outcome.
-Phase 1 Deliverables
-The intended Phase 1 deliverables are:
-1. A documented and reproducible dataset selection.
-2. Downloaded and verified match event files.
-3. A corner-level dataset with one row per corner.
-4. An event-level sequence audit file.
-5. Explicit terminal-outcome labels.
-6. A manually audited sample of at least 100 sequences, where the dataset contains enough sequences.
-7. A cleaned and finalized dataset suitable for descriptive analysis and modelling.
-8. A documented baseline for the prediction question.
-Prediction target
-The initial binary target is:
-
-Will this corner sequence produce a shot?
-
-Proposed mapping:
-Sequence outcome	Binary target
-Goal	1
-Shot without goal	1
-No shot / possession loss	0
-Ball out without shot	0
-Foul or offside without shot	0
-Own goal for the attacking team	0 (goal = 1)
-Reached the 15 s cap without a shot	0
-
-A sequence that reaches the 15 s cap without an attacking shot is a defined `no_shot`, not an unclear outcome.
-Baseline and Evaluation Plan
-Baseline calculations should be performed after sequence extraction, outcome labeling, and validation.
-
-Recommended process:
-1. Finalize the extracted corner dataset.
-2. Split matches into training, validation, and test groups so that corners from the same match do not leak across splits.
-3. Calculate baseline values using training data only.
-4. Compare a simple baseline against a logistic regression model.
-5. Evaluate final performance on held-out test matches.
-Possible baselines:
-- Majority-class baseline: always predict the most frequent outcome.
-- Training-set shot-rate baseline: predict the training-set probability of a corner producing a shot.
-Possible evaluation metrics include log loss, Brier score, and suitable classification metrics. The choice should be documented before reporting final results.
-
-
-Current Progress
-Based on the current project files and work completed:
-- [x] Created project folders (data/ and outputs/).
-- [x] Created competition-selection script.
-- [x] Saved competition information to CSV.
-- [x] Created data-download script.
-- [x] Downloaded an initial competition dataset (La Liga 2020/21 was previously downloaded; reported coverage was 35 match event files and 35 360 files).
-- [x] Created a data-checking script.
-- [x] Created an initial corner-extraction script.
-- [ ] Confirm folder paths and verify all selected competition files.
-- [ ] Run and inspect the extraction output.
-- [ ] Validate extracted sequences against raw events.
-- [ ] Complete the manual audit.
-- [ ] Correct and finalize the extraction logic.
-- [ ] Finalize the clean corner dataset.
-- [ ] Establish the baseline and document the evaluation split.
-
-
-Immediate Next Steps
-1. Inspect the contents of data/ and confirm the exact event/360 folder paths.
-2. Update check_data.py to match those paths and run it.
-3. Open extract_corners.py and confirm its input paths match the data folders.
-4. Run the extraction script.
-5. Inspect the first few rows of outputs/corner_sequences.csv.
-6. Compare several extracted sequences with their original match event JSON.
-7. Refine the extraction logic before running the 100-sequence audit.
