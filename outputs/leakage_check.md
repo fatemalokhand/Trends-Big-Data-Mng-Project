@@ -38,4 +38,4 @@ The same scan on removed columns shows why they had to go (value: n, shot rate):
 
 - `led_to_shot_assist`: 0: n=839, 17.3%; 1: n=191, 100.0%
 - `delivery_completed`: 0: n=567, 14.1%; 1: n=463, 55.3%
-- `first_contact`: attack: n=188, 74.5%; defence: n=171, 15.8%; unknown: n=671, 25.2%
+- `first_contact`: attack: n=615, 45.9%; defence: n=402, 13.4%; unknown: n=13, 0.0%

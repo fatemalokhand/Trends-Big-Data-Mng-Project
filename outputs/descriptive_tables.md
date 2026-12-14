@@ -118,9 +118,9 @@ Shot rates describe associations and do not establish causal effects. Delivery c
 
 | Category | n | Shots | Shot rate | 95% CI |
 |---|---:|---:|---:|---|
-| unknown | 671 | 169 | 25.2% | 22.0% - 28.6% |
-| attack | 188 | 140 | 74.5% | 67.8% - 80.2% |
-| defence | 171 | 27 | 15.8% | 11.1% - 22.0% |
+| attack | 615 | 282 | 45.9% | 42.0% - 49.8% |
+| defence | 402 | 54 | 13.4% | 10.4% - 17.1% |
+| unknown * | 13 | 0 | 0.0% | 0.0% - 22.8% |
 
 * Groups marked with * have fewer than 30 observations.
 
