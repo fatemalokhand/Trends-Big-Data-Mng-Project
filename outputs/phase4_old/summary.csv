@@ -1,0 +1,16 @@
+evaluation,comparison,verdict
+Random test split,M1 - M0 base rate,no improvement
+Random test split,M2 - M0 base rate,no improvement
+Random test split,M2 - M1,"better on average, but intervals include 0 (not statistically clear)"
+"360 subset, grouped CV",M4 - M2 subset,no improvement
+"360 subset, grouped CV",M4 - M0 base rate,no improvement
+"360 subset, grouped CV",M2 subset - M0 base rate,no improvement
+"360 subset, test split",M4 - M2 subset,"better on average, but intervals include 0 (not statistically clear)"
+"360 subset, test split",M4 - M0 base rate,no improvement
+"360 subset, test split",M2 subset - M0 base rate,no improvement
+Group stage -> knockouts,M1 - M0 base rate,clearly better (both intervals below 0)
+Group stage -> knockouts,M2 - M0 base rate,clearly better (both intervals below 0)
+Group stage -> knockouts,M2 - M1,"better on average, but intervals include 0 (not statistically clear)"
+Euro 2020 -> World Cup 2022,M1 - M0 base rate,"better on average, but intervals include 0 (not statistically clear)"
+Euro 2020 -> World Cup 2022,M2 - M0 base rate,"better on average, but intervals include 0 (not statistically clear)"
+Euro 2020 -> World Cup 2022,M2 - M1,"better on average, but intervals include 0 (not statistically clear)"
