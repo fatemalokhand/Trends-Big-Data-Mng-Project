@@ -1,0 +1,11 @@
+terminal_reason,test,train,validation,All
+foul,13,57,7,77
+offside,1,13,1,15
+period_end,5,13,0,18
+possession_change,24,124,19,167
+restart_corner,0,5,1,6
+restart_goal_kick,4,9,1,14
+restart_throw_in,3,26,1,30
+stoppage,1,7,1,9
+time_cutoff,94,493,107,694
+All,145,747,138,1030

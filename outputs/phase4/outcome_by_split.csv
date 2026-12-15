@@ -1,0 +1,6 @@
+outcome,test,train,validation,All
+goal,6,17,5,28
+no_shot,94,506,94,694
+own_goal,0,1,1,2
+shot_no_goal,45,223,38,306
+All,145,747,138,1030
