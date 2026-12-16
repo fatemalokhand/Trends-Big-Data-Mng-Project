@@ -1,0 +1,8 @@
+data,model,0.001,0.01,0.1,1.0,10.0,100.0
+All corners,Delivery,1,15,29,4,0,1
+All corners,Delivery + destination,1,37,12,0,0,0
+360 subset,Delivery,31,18,0,0,0,1
+360 subset,Delivery + spatial,39,10,1,0,0,0
+Group stage -> knockouts,Delivery,0,1,0,0,0,0
+Euro 2020 -> World Cup 2022,Delivery,0,1,0,0,0,0
+Premier League -> tournaments,Delivery,0,1,0,0,0,0
