@@ -33,6 +33,15 @@ setup = pd.read_csv(
     os.path.join("outputs", "phase3", "corner_setup_features.csv")
 )
 
+# NEW: Premier League 2015/16 corners, used to train the Premier League -> tournaments test
+PL_DIR = os.path.join("outputs", "premier_league_2015_2016")
+premier_league = pd.read_csv(os.path.join(PL_DIR, "corners.csv")).merge(
+    pd.read_csv(os.path.join(PL_DIR, "corner_sequences.csv"))[["corner_id", TARGET]],
+    on="corner_id",
+)
+# same rule as the tournaments: direct corner shots are excluded
+premier_league = premier_league[premier_league["corner_kind"] == "pass"]
+
 ZONES = [
     "attackers_z1",
     "attackers_z2",
@@ -60,7 +69,11 @@ subset = data.merge(
     on="corner_id",
 )
 
-print(f"All corners: {len(data)}, 360 subset: {len(subset)}")
+print(
+    f"All corners: {len(data)}, 360 subset: {len(subset)}, "
+    f"Premier League: {len(premier_league)} "
+    f"(shot rate {premier_league[TARGET].mean():.3f})"
+)
 
 for column in ["outcome", "terminal_reason"]:
     pd.crosstab(
@@ -82,12 +95,18 @@ CATEGORIES = [
     "competition",
 ]
 
+# NEW: known only after the kick, so used in the sensitivity check only
+DESTINATION = ["end_x", "end_y_m", "pass_length", "pass_angle_m"]
+
 MODELS = {
     "Delivery": (CATEGORIES, ["minute"]),
     "Delivery + spatial": (CATEGORIES, ["minute"] + ZONES),
+    "Delivery + destination": (CATEGORIES, ["minute"] + DESTINATION),   # NEW
 }
 
 REGULARIZATION_VALUES = [0.001, 0.01, 0.1, 1, 10, 100]
+
+chosen_c = []   # NEW: the C picked by the inner tuning, one row per fitted model
 
 
 def build_model(categories, numeric):
@@ -130,7 +149,8 @@ def assign_match_folds(frame, seed):
 
 
 # Repeated match-grouped cross-validation
-def repeated_cv(frame, model_names):
+# NEW: label (to record the chosen C) and fold_predictions (to compute ROC-AUC within folds)
+def repeated_cv(frame, model_names, label):
     frame = frame.reset_index(drop=True)
 
     model_names = ["Base rate"] + model_names
@@ -140,7 +160,7 @@ def repeated_cv(frame, model_names):
         for name in model_names
     }
 
-    aucs = {
+    fold_predictions = {           # NEW: (test rows, probabilities) for every fold and repeat
         name: []
         for name in model_names[1:]
     }
@@ -163,29 +183,53 @@ def repeated_cv(frame, model_names):
                     groups=train["match_id"],
                 )
 
+                chosen_c.append({   # NEW
+                    "data": label,
+                    "model": name,
+                    "C": model.best_params_["model__C"],
+                })
+
                 probabilities = model.predict_proba(test)[:, 1]
 
                 predictions[name][test.index] += (
                     probabilities / REPEATS
                 )
 
-                aucs[name].append(
-                    roc_auc_score(test[TARGET], probabilities)
+                fold_predictions[name].append(   # NEW
+                    (test.index.to_numpy(), probabilities)
                 )
 
-    print(
-        "ROC-AUC, mean over folds and repeats:",
-        {
-            name: round(float(np.mean(values)), 3)
-            for name, values in aucs.items()
-        },
-    )
+    return frame, predictions, fold_predictions
 
-    return frame, predictions
+
+# NEW: ROC-AUC, optionally with bootstrap weights (how often each corner was resampled).
+# With fold predictions (cross-validation) it is computed within each fold and averaged.
+def weighted_auc(actual, probabilities, weights):
+    # same result as roc_auc_score(..., sample_weight=weights), but fast enough for 2,000 bootstraps
+    values, position = np.unique(probabilities, return_inverse=True)
+    shots = np.bincount(position, weights * (actual == 1), len(values))
+    no_shots = np.bincount(position, weights * (actual == 0), len(values))
+    below = np.cumsum(no_shots) - no_shots   # no-shot weight with a lower probability
+    return (shots * (below + no_shots / 2)).sum() / (shots.sum() * no_shots.sum())
+
+
+def calculate_auc(actual, probabilities, folds=None, weights=None):
+    if weights is None:
+        weights = np.ones(len(actual))
+
+    if folds is None:
+        return weighted_auc(actual, probabilities, weights)
+
+    return np.mean([
+        weighted_auc(actual[rows], fold_probabilities, weights[rows])
+        for rows, fold_probabilities in folds
+    ])
 
 
 # Paired match-bootstrap comparisons
-def compare_models(frame, predictions, comparisons):
+# NEW: also gives each model's own log loss and Brier score, skill scores
+# (1 - model score / reference score), and the first model's ROC-AUC with a 95% interval.
+def compare_models(frame, predictions, comparisons, fold_predictions=None):
     actual = frame[TARGET].to_numpy()
     rng = np.random.default_rng(SEED)
 
@@ -211,13 +255,15 @@ def compare_models(frame, predictions, comparisons):
 
     for left, right in comparisons:
         indices = np.arange(len(actual))
+        folds = fold_predictions[left] if fold_predictions else None   # NEW
 
-        observed = (
-            calculate_scores(predictions[left], indices)
-            - calculate_scores(predictions[right], indices)
-        )
+        left_scores = calculate_scores(predictions[left], indices)     # NEW
+        right_scores = calculate_scores(predictions[right], indices)   # NEW
+        observed = left_scores - right_scores
+        auc = calculate_auc(actual, predictions[left], folds)          # NEW
 
         bootstrap_differences = []
+        bootstrap_aucs = []   # NEW
 
         for _ in range(BOOTSTRAPS):
             sampled_indices = np.concatenate([
@@ -236,20 +282,36 @@ def compare_models(frame, predictions, comparisons):
 
             bootstrap_differences.append(difference)
 
+            weights = np.bincount(sampled_indices, minlength=len(actual))   # NEW
+            bootstrap_aucs.append(
+                calculate_auc(actual, predictions[left], folds, weights)
+            )
+
         lower, upper = np.percentile(
             bootstrap_differences,
             [2.5, 97.5],
             axis=0,
         )
+        auc_low, auc_high = np.percentile(bootstrap_aucs, [2.5, 97.5])   # NEW
 
         results.append({
             "comparison": f"{left} - {right}",
+            "n": len(actual),                                                   # NEW
+            "log_loss_model": left_scores[0],                                   # NEW
+            "log_loss_reference": right_scores[0],                              # NEW
             "log_loss_diff": observed[0],
             "log_loss_low": lower[0],
             "log_loss_high": upper[0],
+            "log_loss_skill_pct": 100 * (1 - left_scores[0] / right_scores[0]),   # NEW
+            "brier_model": left_scores[1],                                      # NEW
+            "brier_reference": right_scores[1],                                 # NEW
             "brier_diff": observed[1],
             "brier_low": lower[1],
             "brier_high": upper[1],
+            "brier_skill_pct": 100 * (1 - left_scores[1] / right_scores[1]),      # NEW
+            "auc": auc,                                                         # NEW
+            "auc_low": auc_low,                                                 # NEW
+            "auc_high": auc_high,                                               # NEW
             "clear": (
                 "better"
                 if upper.max() < 0
@@ -324,11 +386,16 @@ def save_calibration_plot(frame, predictions, title, filename):
 
 
 # Main cross-validation evaluations
-frame_all, predictions_all = repeated_cv(data, ["Delivery"])
+frame_all, predictions_all, folds_all = repeated_cv(
+    data,
+    ["Delivery", "Delivery + destination"],   # NEW: destination sensitivity model
+    "All corners",
+)
 
-frame_360, predictions_360 = repeated_cv(
+frame_360, predictions_360, folds_360 = repeated_cv(
     subset,
     ["Delivery", "Delivery + spatial"],
+    "360 subset",
 )
 
 summary = pd.concat([
@@ -336,6 +403,7 @@ summary = pd.concat([
         frame_all,
         predictions_all,
         [("Delivery", "Base rate")],
+        folds_all,
     ).assign(data="All corners"),
 
     compare_models(
@@ -346,7 +414,16 @@ summary = pd.concat([
             ("Delivery + spatial", "Base rate"),
             ("Delivery + spatial", "Delivery"),
         ],
+        folds_360,
     ).assign(data="360 subset"),
+
+    # NEW: sensitivity check only; destination features are known only after the kick
+    compare_models(
+        frame_all,
+        predictions_all,
+        [("Delivery + destination", "Delivery")],
+        folds_all,
+    ).assign(data="All corners (sensitivity)"),
 ])
 
 
@@ -359,27 +436,39 @@ NO_COMPETITION = (
 HOLDOUTS = [
     (
         "Group stage -> knockouts",
-        data["competition_stage"] == "Group Stage",
-        data["competition_stage"] != "Group Stage",
+        data[data["competition_stage"] == "Group Stage"],
+        data[data["competition_stage"] != "Group Stage"],
         MODELS["Delivery"],
     ),
     (
         "Euro 2020 -> World Cup 2022",
-        data["competition"] == "Euro 2020",
-        data["competition"] == "World Cup 2022",
+        data[data["competition"] == "Euro 2020"],
+        data[data["competition"] == "World Cup 2022"],
+        NO_COMPETITION,
+    ),
+    (   # NEW: train on the full Premier League season, test on all tournament corners
+        "Premier League -> tournaments",
+        premier_league,
+        data,
         NO_COMPETITION,
     ),
 ]
 
-for label, train_mask, test_mask, features in HOLDOUTS:
-    train = data[train_mask]
-    test = data[test_mask].reset_index(drop=True)
+# NEW: train and test sets are given directly, so training data can come from another dataset
+for label, train, test, features in HOLDOUTS:
+    test = test.reset_index(drop=True)
 
     model = build_model(*features).fit(
         train,
         train[TARGET],
         groups=train["match_id"],
     )
+
+    chosen_c.append({   # NEW
+        "data": label,
+        "model": "Delivery",
+        "C": model.best_params_["model__C"],
+    })
 
     predictions = {
         "Base rate": np.full(
@@ -388,11 +477,6 @@ for label, train_mask, test_mask, features in HOLDOUTS:
         ),
         "Delivery": model.predict_proba(test)[:, 1],
     }
-
-    print(
-        f"{label}: ROC-AUC "
-        f"{roc_auc_score(test[TARGET], predictions['Delivery']):.3f}"
-    )
 
     summary = pd.concat([
         summary,
@@ -423,6 +507,18 @@ summary.to_csv(
     os.path.join(OUTPUT_DIR, "summary.csv"),
     index=False,
 )
+
+# NEW: how often each C value was chosen
+chosen = (
+    pd.DataFrame(chosen_c)
+    .groupby(["data", "model", "C"], sort=False)
+    .size()
+    .unstack(fill_value=0)
+    .reindex(columns=REGULARIZATION_VALUES, fill_value=0)
+)
+print("\nChosen C (number of fitted models):")
+print(chosen.to_string())
+chosen.to_csv(os.path.join(OUTPUT_DIR, "chosen_c.csv"))
 
 save_calibration_plot(
     frame_all,

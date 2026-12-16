@@ -1,7 +1,9 @@
-comparison,log_loss_diff,log_loss_low,log_loss_high,brier_diff,brier_low,brier_high,clear,data
-Delivery - Base rate,-0.0061,-0.0133,0.0016,-0.0027,-0.0058,0.0007,not clear,All corners
-Delivery - Base rate,0.0014,-0.0006,0.0037,0.0006,-0.0003,0.0016,not clear,360 subset
-Delivery + spatial - Base rate,0.0017,-0.0004,0.0037,0.0007,-0.0001,0.0016,not clear,360 subset
-Delivery + spatial - Delivery,0.0003,-0.0019,0.0025,0.0001,-0.0008,0.0011,not clear,360 subset
-Delivery - Base rate,-0.0086,-0.0154,-0.0011,-0.0037,-0.0068,-0.0003,better,Group stage -> knockouts
-Delivery - Base rate,-0.0035,-0.0082,0.0009,-0.0016,-0.0037,0.0005,not clear,Euro 2020 -> World Cup 2022
+comparison,n,log_loss_model,log_loss_reference,log_loss_diff,log_loss_low,log_loss_high,log_loss_skill_pct,brier_model,brier_reference,brier_diff,brier_low,brier_high,brier_skill_pct,auc,auc_low,auc_high,clear,data
+Delivery - Base rate,1030,0.6266,0.6327,-0.0061,-0.0133,0.0016,0.9649,0.2177,0.2204,-0.0027,-0.0058,0.0007,1.2067,0.5739,0.5398,0.604,not clear,All corners
+Delivery - Base rate,513,0.6237,0.6223,0.0014,-0.0006,0.0037,-0.228,0.2159,0.2153,0.0006,-0.0003,0.0016,-0.2816,0.5083,0.4663,0.5529,not clear,360 subset
+Delivery + spatial - Base rate,513,0.624,0.6223,0.0017,-0.0004,0.0037,-0.2729,0.2161,0.2153,0.0007,-0.0001,0.0016,-0.3462,0.4996,0.463,0.538,not clear,360 subset
+Delivery + spatial - Delivery,513,0.624,0.6237,0.0003,-0.0019,0.0025,-0.0448,0.2161,0.2159,0.0001,-0.0008,0.0011,-0.0645,0.4996,0.4611,0.5376,not clear,360 subset
+Delivery + destination - Delivery,1030,0.6269,0.6266,0.0003,-0.0031,0.0034,-0.0485,0.2179,0.2177,0.0003,-0.0012,0.0016,-0.1159,0.5801,0.5476,0.6115,not clear,All corners (sensitivity)
+Delivery - Base rate,289,0.6126,0.6212,-0.0086,-0.0154,-0.0011,1.3816,0.2111,0.2149,-0.0037,-0.0068,-0.0003,1.7278,0.5974,0.5315,0.6579,better,Group stage -> knockouts
+Delivery - Base rate,569,0.6151,0.6187,-0.0035,-0.0082,0.0009,0.5698,0.2119,0.2135,-0.0016,-0.0037,0.0005,0.7282,0.574,0.5264,0.6249,not clear,Euro 2020 -> World Cup 2022
+Delivery - Base rate,1030,0.6232,0.6316,-0.0085,-0.0138,-0.0035,1.3453,0.2162,0.2199,-0.0037,-0.006,-0.0016,1.6747,0.5901,0.5542,0.626,better,Premier League -> tournaments
