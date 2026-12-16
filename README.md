@@ -11,7 +11,7 @@ All five phases are complete. Results at a glance:
 | 1. Extraction, audit, baseline | Extracts every corner and the sequence after it, labels shots, audits the labels by hand | 1,030 corners, 32.6% lead to a shot. Fresh audit: 50/50 correct. Baseline log loss 0.650, Brier 0.229 |
 | 2. Descriptive and team analysis | Shot rates by delivery and context, team delivery preferences | Outswingers beat inswingers (39.3% vs 29.8%; OR 1.52, p = 0.007). Teams differ clearly in delivery choice |
 | 3. 360 setups and clustering | Player counts per box zone from 360 freeze frames, clusters of setups | Two stable setup clusters with the same shot rate (31.3% vs 31.0%) |
-| 4. Outcome prediction | Logistic regression at the moment of delivery vs a base-rate model | Slightly better than chance (ROC-AUC 0.574) but not clearly better than the base rate; 360 counts add nothing |
+| 4. Outcome prediction | Logistic regression at the moment of delivery vs a base-rate model | Trained on the Premier League season: clearly better than the base rate, but small (1.3% / 1.7% skill, ROC-AUC 0.590); no detectable gain from 360 counts |
 | 5. Scouting dossiers | One-page dossiers for three teams | Spain (Euro 2020), Argentina and France (World Cup 2022) |
 
 ## Contents
@@ -176,38 +176,42 @@ Outputs: `outputs/phase3/` (`clustering/`, `outcomes/`, `outcome_sensitivity/`, 
 
 ## Phase 4: Outcome prediction
 
-Prediction is made **at the moment of delivery**.
+Prediction is made **at the moment of delivery**. Details: [PHASE4_README.md](PHASE4_README.md).
 
 **Models.**
 - **Base rate:** the training shot rate for every corner (the benchmark).
 - **Delivery:** delivery type, pass height, corner side, body part, score state, competition, minute.
 - **Delivery + spatial:** Delivery plus attacker and defender counts in Z1, Z2, Z4 and Z5.
+- **Delivery + destination:** Delivery plus end location, pass length and angle (sensitivity check only).
 
-First contact, target zone, end location, pass length and angle, pass outcome and recipient are excluded, because they are known only after the kick.
+First contact, target zone, end location, pass length and angle, pass outcome and recipient are excluded from the main models, because they are known only after the kick.
 
 **Evaluation.**
-- L2 logistic regression. One-hot encoding, scaling and the choice of C (grid 0.001 to 100, four-fold grouped CV on log loss) are fitted inside each training fold only.
-- Five-fold match-grouped cross-validation, repeated ten times with a different match assignment each time; predictions averaged over repeats.
-- All models use the same corners and folds. ROC-AUC is computed within each fold and averaged.
-- Paired differences in log loss and Brier score with match-bootstrap 95% intervals (2,000 resamples). An improvement is clear only when both intervals are below zero.
-- Two holdouts: group stage → knockouts, and Euro 2020 → World Cup 2022 (competition feature dropped).
+- L2 logistic regression. One-hot encoding, scaling and the choice of C (grid 0.001 to 100, four-fold grouped CV on log loss) are fitted inside each training fold only; the chosen C is saved.
+- Five-fold match-grouped cross-validation, repeated ten times with a different match assignment each time; predictions averaged over repeats. All models use the same corners and folds.
+- Three holdouts for the delivery model: group stage → knockouts; Euro 2020 → World Cup 2022; Premier League 2015/16 (4,107 corners) → all 1,030 tournament corners. Competition is dropped in the last two.
+- Paired differences in log loss and Brier score with match-bootstrap 95% intervals (2,000 resamples); an improvement is clear only when both intervals are below zero. Skill scores (1 − model ÷ base rate) and ROC-AUC with bootstrap intervals for every evaluation; in CV, AUC is computed within each fold and averaged.
 
-**Results.** Differences are first model minus second; negative means the first model is better.
+**Results.** Differences are first model minus second; negative differences and positive skill mean the first model is better.
 
-| Evaluation | Comparison | Log loss diff [95% CI] | Brier diff [95% CI] | ROC-AUC | Clear |
-|---|---|---|---|---:|---|
-| All corners (n = 1,030) | Delivery − base rate | −0.0061 [−0.0133, 0.0016] | −0.0027 [−0.0058, 0.0007] | 0.574 | No |
-| 360 subset (n = 513) | Delivery − base rate | +0.0014 [−0.0006, 0.0037] | +0.0006 [−0.0003, 0.0016] | 0.508 | No |
-| 360 subset (n = 513) | Delivery + spatial − base rate | +0.0017 [−0.0004, 0.0037] | +0.0007 [−0.0001, 0.0016] | 0.500 | No |
-| 360 subset (n = 513) | Delivery + spatial − Delivery | +0.0003 [−0.0019, 0.0025] | +0.0001 [−0.0008, 0.0011] | — | No |
-| Group stage → knockouts (n = 289) | Delivery − base rate | −0.0086 [−0.0154, −0.0011] | −0.0037 [−0.0068, −0.0003] | 0.597 | **Yes** |
-| Euro 2020 → World Cup 2022 (n = 569) | Delivery − base rate | −0.0035 [−0.0082, 0.0009] | −0.0016 [−0.0037, 0.0005] | 0.574 | No |
+| Evaluation | Comparison | Log loss diff [95% CI] | Brier diff [95% CI] | Skill: log loss / Brier | ROC-AUC [95% CI] | Clear |
+|---|---|---|---|---|---|---|
+| **Premier League → tournaments (n = 1,030)** | Delivery − base rate | −0.0085 [−0.0138, −0.0035] | −0.0037 [−0.0060, −0.0016] | 1.35% / 1.67% | 0.590 [0.554, 0.626] | **Yes** |
+| All corners, CV (n = 1,030) | Delivery − base rate | −0.0061 [−0.0133, 0.0016] | −0.0027 [−0.0058, 0.0007] | 0.96% / 1.21% | 0.574 [0.540, 0.604] | No |
+| 360 subset, CV (n = 513) | Delivery − base rate | +0.0014 [−0.0006, 0.0037] | +0.0006 [−0.0003, 0.0016] | −0.23% / −0.28% | 0.508 [0.466, 0.553] | No |
+| 360 subset, CV (n = 513) | Delivery + spatial − base rate | +0.0017 [−0.0004, 0.0037] | +0.0007 [−0.0001, 0.0016] | −0.27% / −0.35% | 0.500 [0.463, 0.538] | No |
+| 360 subset, CV (n = 513) | Delivery + spatial − Delivery | +0.0003 [−0.0019, 0.0025] | +0.0001 [−0.0008, 0.0011] | — | — | No |
+| Group stage → knockouts (n = 289) | Delivery − base rate | −0.0086 [−0.0154, −0.0011] | −0.0037 [−0.0068, −0.0003] | 1.38% / 1.73% | 0.597 [0.532, 0.658] | Yes |
+| Euro 2020 → World Cup 2022 (n = 569) | Delivery − base rate | −0.0035 [−0.0082, 0.0009] | −0.0016 [−0.0037, 0.0005] | 0.57% / 0.73% | 0.574 [0.526, 0.625] | No |
+| Sensitivity, CV (n = 1,030) | Delivery + destination − Delivery | +0.0003 [−0.0031, 0.0034] | +0.0003 [−0.0012, 0.0016] | — | 0.580 [0.548, 0.612] | No |
 
-**Calibration.** Across all corners, predictions range from about 0.25 to 0.40 and lie close to the observed rates. On the World Cup holdout the model over-predicts, because Euro 2020 had a higher shot rate (35.8% vs 30.1%). In the 360 subset, predictions vary only between about 0.29 and 0.34.
+**360 subset.** Tuning chose the strongest regularisation (C = 0.001) in 31 of 50 fits for Delivery and 39 of 50 for Delivery + spatial, shrinking both to the base rate. The result is "no detectable gain" from player positioning: 513 corners are too few for this model to learn from.
 
-**Conclusion.** Predictions stay close to the base rate of about one in three. The model can rank corners as somewhat more or less likely to produce a shot, but not give confident predictions for individual corners. Whether a corner produces a shot appears to depend mostly on what happens after the delivery. Euro 2024 was not added; generalisation to an unseen tournament is tested with the Euro 2020 → World Cup 2022 holdout.
+**Calibration.** Trained on the Premier League, predictions range from about 0.27 to 0.37 and lie close to the observed rates. On the World Cup holdout the model over-predicts, because Euro 2020 had a higher shot rate (35.8% vs 30.1%).
 
-Outputs: `outputs/phase4/summary.csv`, `calibration_all_corners.png`, `calibration_360_subset.png`, `calibration_group_stage.png`, `calibration_euro_2020.png`, `outcome_by_split.csv`, `terminal_reason_by_split.csv`. The first version (single test split) is kept in `outputs/phase4_old/` for reference.
+**Conclusion.** Delivery information carries a small but real signal: with a full league season for training, the delivery model is clearly better than the base rate, by about 1–2%. Predictions stay close to the base rate of about one in three, so the model can rank corners but not give confident predictions for individual corners. Most of what decides a corner happens after the kick. Euro 2024 was not added.
+
+Outputs: `outputs/phase4/summary.csv`, `chosen_c.csv`, five `calibration_*.png` plots, `outcome_by_split.csv`, `terminal_reason_by_split.csv`. The first version (single test split) is kept in `outputs/phase4_old/` for reference.
 
 ## Phase 5: Team scouting dossiers
 
@@ -239,7 +243,9 @@ Outputs: `outputs/phase5/dossiers/*.pdf`, `outputs/phase5/team_*.csv`, `outputs/
 | Setup × delivery routines | Four combinations with intervals |
 | Predict at the moment of delivery; exclude post-kick fields | Phase 4 models |
 | Repeated grouped CV with paired differences vs base rate | Phase 4 evaluation |
-| Euro 2024 (optional) | Not added; unseen-tournament test via Euro 2020 → World Cup 2022 |
+| Euro 2024 (optional) | Not added; unseen-data tests via Euro 2020 → World Cup 2022 and Premier League → tournaments |
+| Use the Premier League corners for Phase 4; skill scores and AUC intervals | Premier League → tournaments holdout; added to `summary.csv` |
+| 360 result: report chosen C, "no detectable gain" | `chosen_c.csv`; wording changed |
 | Pre-match dossiers | Spain, Argentina, France |
 
 Earlier feedback (Dec 1) is answered in [PHASE1_README.md](PHASE1_README.md).
