@@ -1,2 +1,9 @@
+numpy
+pandas
+matplotlib
+scipy
+scikit-learn
+statsmodels
 shapely>=2.0
 reportlab
+requests
