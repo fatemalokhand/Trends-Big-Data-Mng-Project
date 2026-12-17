@@ -6,7 +6,7 @@ Phase 1 builds a validated dataset of corner kicks and their outcome sequences a
 
 > Does a corner kick lead to a shot by the attacking team?
 
-Rules and definitions: [METHODOLOGY.md](METHODOLOGY.md). Phase 1 status: [EXIT_CRITERIA.md](EXIT_CRITERIA.md).
+Rules and definitions: [METHODOLOGY.md](METHODOLOGY.md). Phase 1 status: [EXIT_CRITERIA.md](EXIT_CRITERIA.md).  What changed after each round of feedback is in CHANGES.md 
 
 ## Results at a glance
 
@@ -23,230 +23,204 @@ Rules and definitions: [METHODOLOGY.md](METHODOLOGY.md). Phase 1 status: [EXIT_C
   | old rule, 15 s + 10 actions | 32.1% |
 
 - First contact (the team of the first on-ball action after the kick): when the attack makes it (n = 597), 46.1% of corners produce a shot. When the defence makes it (n = 397), 15.4% do. In 36 corners a foul, offside or boundary comes before any on-ball action (`none`, 0 shots). This is descriptive only and never a model input.
-- Manual audit of 100 corners, stratified toward hard cases: 75 of 100 original extractions were wrong. After the corrections, the extractor agrees with the reviewer on 100/100 (terminal event, event count, shot, 10/20/60 s windows, goal, first contact; 95% CI 96% to 100%).
-- 37 extra hard cases (corners that win another corner, penalties, own goals, short corners, second-phase shots, fouls) are in `outputs/audit_addendum.csv`. All 37 were reviewed against the raw events, with 0 errors.
-- Fresh random sample of 50 corners that were not used in any fix (`outputs/audit_fresh_report.md`): the extractor agrees with reviewer 1 on 50/50 for last event, shot, goal and first contact (95% CI 92.9% to 100%). A second reviewer also labelled 25 of them, with inter-reviewer first-contact agreement of 96% (kappa 0.93).
-- Short corner definition: no technique label and a ground pass (192 corners). The `pass.length <= 20` m rule (143 corners) is stored as `is_short_len20` for sensitivity only.
-- Baselines (constant training shot rate):
 
-  | Test set | Log loss | Brier |
-  |---|---:|---:|
-  | Random-split test matches | 0.650 | 0.229 |
-  | Train Euro 2020, test World Cup 2022 | 0.619 | 0.213 |
+- Short corner definition: no technique label and a ground pass (192 corners). The pass.length <= 20 m rule (143 corners) is stored as is_short_len20 for sensitivity only.
 
-- 360 freeze frames: 560 corners have one, and 536 pass the 80% penalty-area visibility filter.
-- Every rate with n and a 95% CI: `outputs/descriptive_tables.md`. Corners per team: `outputs/team_corner_counts.csv`.
+### Premier League 2015/16 (second competition, kept separate)
+380 matches and 4,108 corners. 4,107 are corner passes (eligible) and 1 is a direct corner shot. Outputs are in outputs/premier_league_2015_2016/ and are never mixed with the tournament files.
 
-## Response to Dec 1 feedback
+1,303 of 4,107 eligible corners (31.7%, 95% CI 30.3% to 33.2%) produce a shot, and 137 produce a goal (8 of them own goals).
 
-| Feedback point | Where it is handled |
-|---|---|
-| Precise start, end and outcome rules (not `play_pattern`) | METHODOLOGY.md, "Sequence extraction" |
-| Direct corner shots as a separate category | `corner_kind = direct_shot`, `eligible = 0` |
-| Goals and first contact recorded | `goal`, `own_goal`, `first_contact` (first on-ball action by either team) |
-| Sensitivity check at 10 / 15 / 20 / 60 s and the old 10-action cap | `validation_report.md`, `shot_10s`, `shot_20s`, `shot_60s`, `shot_15s_10actions` |
-| ~100-sequence audit with hard cases | `manual_audit_sample_completed.csv`, `audit_corners.py`, `audit_report.md`, `audit_addendum.csv`, `audit_sheet.md` |
-| Errors found and how they were fixed | METHODOLOGY.md, "Audit" |
-| Leakage list; post-kick fields removed | `model_features.csv` + `leakage_check.md` (automated checks), METHODOLOGY.md |
-| Models with and without end-location features | Plan below; Phase 2 |
-| Missing technique coded, not dropped | `technique` / `technique_raw` |
-| Mirrored corners | `corner_y_m`, `end_y_m`, `pass_angle_m` |
-| Context: score state, minute, competition, home/away | `score_state`, `score_diff`, `minute`, `competition`, `home_away` |
-| Every rate with n and a 95% CI | `descriptives.py` -> `descriptive_tables.md` |
-| Held-out competition / later matches | `split_competition` (train Euro 2020, test World Cup 2022) |
-| Teams need full seasons | Corners per team reported; adding a league season is an open team decision |
+Sensitivity: 29.4% at 10 s, 31.7% at 15 s (primary), 33.1% at 20 s, 35.3% at 60 s, 30.9% under the old 15 s + 10 actions rule.
 
-## Baseline (Phase 1 result)
+First contact: attack 2,237 (46.9% shot rate), defence 1,708 (14.8%), none 162 (0.0%).
 
-Produced by `baseline.py`; full output in `outputs/baseline_report.md` and `outputs/baseline_metrics.csv`.
+21 sequences end with restart_corner (the corner wins another corner). 670 corners are short.
 
-**Target.** `shot = 1` if the attacking team takes at least one shot within the corner sequence (up to the first possession change, stoppage, new set piece, end of period or 15 s), else `0`. A goal counts as a shot. The 1,030 corner passes are eligible. The 2 direct corner shots are excluded.
+All integrity checks PASS in outputs/premier_league_2015_2016/validation_report.md.
 
-**Split.** By match, not by corner, so corners from one game never appear in two splits. Matches are shuffled with seed 42 inside each competition and assigned 70 / 15 / 15. The assignment is saved in `outputs/match_split.csv` and the `split` column of `outputs/model_dataset.csv`.
+### Audits 
 
-| Split | Matches | Corners | Shot rate |
-|---|---:|---:|---:|
-| train | 81 | 747 | 32.3% |
-| validation | 18 | 138 | 31.9% |
-| test | 16 | 145 | 35.2% |
+| Audit                                                                                                          | Corners | Result                                                                                                                                     | 95% CI (Wilson)                 |
+| -------------------------------------------------------------------------------------------------------------- | ------- | ------------------------------------------------------------------------------------------------------------------------------------------ | ------------------------------- |
+| Manual audit of the original extraction (stratified toward hard cases)                                         | 100     | 75 wrong before the fixes. After the fixes, 100/100 agree on terminal event, event count, shot, 10/20/60 s windows, goal and first contact | 96% - 100%                      |
+| Hard-case addendum (short corners, second-phase shots, corners that win a corner, fouls, penalties, own goals) | 37      | 37/37 correct, 0 errors                                                                                                                    | 91% - 100%                      |
+| Fresh random sample, reviewer 1 vs extractor (seed 2026)                                                       | 50      | 50/50 on last event, shot, goal, first contact                                                                                             | 92.9% - 100%                    |
+| Fresh sample, reviewer 2 vs extractor                                                                          | 25      | 25/25 on last event, shot, goal. 24/25 on first contact                                                                                    | 80.5% - 99.3% for first contact |
+| Premier League 2015/16 blind audit, one reviewer (seed 2027)                                                   | 25      | 25/25 on last event, shot, goal, first contact and all                                                                                     | 86.7% - 100%                    |
 
-**Baselines.** Both are fit on the training split only.
+Details that matter when quoting these numbers:
 
-- `majority_class`: always predict "no shot" (the training majority).
-- `training_shot_rate`: predict P(shot) = **0.3226** for every corner.
+- Inter-reviewer agreement (fresh sample, 25 shared corners): 100% (kappa 1.00) for last event, shot and goal, and 96% (kappa 0.93) for first contact. The one disagreement is World Cup 2022 corner 3857267_f1bb6155; reviewer 1 agrees with the extractor there.
 
-| Split | Baseline | Accuracy | Balanced acc. | Log loss | Brier | ROC AUC |
-|---|---|---:|---:|---:|---:|---:|
-| validation | majority_class | 0.681 | 0.500 | 11.012 | 0.319 | 0.50 |
-| validation | training_shot_rate | 0.681 | 0.500 | 0.626 | 0.217 | 0.50 |
-| test | majority_class | 0.648 | 0.500 | 12.148 | 0.352 | 0.50 |
-| test | training_shot_rate | 0.648 | 0.500 | **0.650** | **0.229** | 0.50 |
+- Premier League audit reviewer: one reviewer, an AI assistant, blind to the extractor's labels. Say this plainly in the paper. The sheet is outputs/premier_league_2015_2016/audit_pl_sheet.md, the labels are audit_pl_reviewer1.csv, and the scored output is audit_pl_report.md and audit_pl_results.csv. There were 0 disagreements. A sample of 25 only puts the lower bound near 87%, so the audit shows no systematic error but cannot rule out rare failures.
 
-The majority-class log loss is huge because it gives probability 0 to every shot. It is only an accuracy floor. The number to beat is the `training_shot_rate` row.
+- What the audits can and cannot show. They show that the extractor implements the written rule and applies it consistently to the raw event stream. They cannot show that the rule matches what happened on the pitch, because nobody watched match video. The 15 s cap is a modelling choice; the 10 / 20 / 60 s sensitivity analysis (section 4 of METHODOLOGY.md, and the table above) shows how much it matters.
 
-**Held-out competition.** The second scheme (`split_competition`) trains on Euro 2020 (461 corners, shot rate 35.8%) and tests on World Cup 2022 (569 corners, shot rate 30.1%). That holdout is a different competition and also later in time. Its baseline is log loss **0.619** and Brier **0.213**.
+#### What the 100-corner audit found and fixed
+75 of 100 original extractions were wrong: 31 stopped too early after the first shot, 23 stopped at the 10-event cutoff, 10 missed a shot, 10 ran past the 15 s cap, and 1 missed a goal. The fixes (full list in extraction_corrections.md and CHANGES.md):
 
-**Success bar for Phase 2.** A model adds value only if it beats the constant base rate on **both** test sets:
+- Removed the 10-action cap from the primary rule (kept only as shot_15s_10actions).
 
-- Random-split test: log loss below **0.650** and Brier below **0.229**.
-- World Cup 2022 holdout: log loss below **0.619** and Brier below **0.213**.
-- ROC AUC above 0.50 in both cases.
+- Shots no longer end the sequence.
 
-Report a calibration plot and bootstrap 95% intervals as well. Accuracy alone is not enough: always guessing "no shot" already scores 65-69%.
+- Possession is compared by number and by possession team.
 
-## Phase 2 handoff
+- Restarts, fouls, offside, stoppages and period end are explicit boundaries, and the time cap is checked before them.
 
-### Phase 2 scope (from the P6-a spec)
+- The 10 / 20 / 60 s windows use the same boundaries and change only the cap.
 
-1. Cluster static corner setups (delivery + 360 snapshot).
-2. Estimate per-team delivery and outcome distributions.
-3. Train an outcome model and compare it with the baselines above.
-4. Build the scouting-dossier skeleton and the first descriptive write-up.
+- Direct corner shots (shot.type = Corner) are a separate category with eligible = 0.
 
-No tracking data is needed. Runs, marking schemes, and defensive optimization belong to P6-b / P6-c.
+- First contact is now the first on-ball action by either team (it replaced the first-aerial-duel rule).
 
-### Files to start from
+- Every sequence event ID and the terminal event are stored.
 
-| File | Use | Join key |
-|---|---|---|
-| `outputs/model_features.csv` | **modelling table**: IDs, pre-kick features, end-location features, `shot`, splits. Post-kick fields removed (see `outputs/leakage_check.md`) | `corner_id` |
-| `outputs/model_dataset.csv` | every column incl. post-kick fields; for descriptive tables only, never as model input | `corner_id` |
-| `outputs/corner_360_features.csv` | 360 coverage, visible player counts, `passes_filter` | `corner_id` |
-| `outputs/sequence_events_audit.csv` | every event in every sequence, if you need sequence-level detail | `corner_id` |
-| `outputs/match_split.csv` | match to split mapping | `competition`, `match_id` |
+### Rules in brief
+The full rules are in METHODOLOGY.md. In short:
 
-Regenerate everything with the commands in "Reproduce Phase 1". Do not hand-edit outputs.
+- Start: a Pass with pass.type = Corner. A Shot with shot.type = Corner is a direct corner shot: kept as a separate category and excluded from the model.
 
-### Which columns are safe as model inputs
+- End: the first of period change or Half End (period_end, event excluded), an event more than 15 s after the corner (time_cutoff, event excluded), a restart pass (restart_<type>), Foul Committed (foul), an offside (offside), an injury stoppage or referee ball-drop (stoppage), or a change of possession number or possession team (possession_change). Included events stay in the sequence.
 
-Only use information known at the moment of delivery. Anything describing what happened afterwards leaks the label. Models should read `outputs/model_features.csv`, which contains only the allowed columns below; `baseline.py` stops with an error if a post-kick column appears in it. Use `delivery_type_prekick` (technique only) instead of `delivery_type` / `is_short`, which can use the landing spot.
+- restart_corner: the corner won another corner. The sequence ends at the new corner pass, which stays in the sequence, and won_corner = 1. The new corner starts its own sequence.
 
-| Allowed features (known before the kick) | Do **not** use as features (leak the outcome) |
-|---|---|
-| `corner_side`, `mirrored`, `corner_y_m`, `technique`, `delivery_type`, `is_short`, `pass_height`, `body_part`, `period`, `minute`, `competition`, `competition_stage`, `home_away`, `score_diff`, `score_state`, `attacking_team` (with shrinkage) | `delivery_outcome`, `delivery_completed` (`pass.outcome`), `pass.recipient`, `led_to_shot_assist` (`shot_assist` / `goal_assist` / `assisted_shot_id`), `first_contact`, `outcome`, `terminal_reason`, `shot`, `goal`, `sequence_action_count`, `elapsed_seconds`, everything in `corner_sequences.csv` |
-| End-location features, **only in the "with end location" model**: `pass_length`, `pass_angle_m`, `end_x`, `end_y_m`, `target_zone` | |
-| 360 (only where `passes_filter = 1`): `box_coverage`, `six_yard_coverage`, `visible_attackers_box`, `visible_defenders_box`, `keeper_visible` | |
+- Shots do not end the sequence, so rebounds and second-phase goals are kept. There is no action cap, and play_pattern is not used.
 
-`end_location` is where the pass ended. For a cleared corner, that is often where a defender met it. Fit every model **with and without** these features:
+- shot: 1 if the attacking team has at least one Shot event in the sequence. goal: a goal in the sequence, including an own goal in the attacking team's favour.
 
-- **Without:** a pre-kick model.
-- **With:** describes where the ball arrived. It is not a pre-kick prediction.
+- Own goal: a goal scored by a defending player into their own net during the sequence, credited to the attacking team. StatsBomb logs Own Goal Against (scorer's team) and Own Goal For (credited team); we detect an own goal when an Own Goal For event for the attacking team falls inside the sequence. It counts as own_goal = 1 and goal = 1. It does not create a Shot event, so shot = 1 only if the attacking team also took a shot in the sequence (both tournament own goals did; 2 of the 8 Premier League own goals did not, so goal = 1 does not always imply shot = 1). shot_count, first_shot_xg, total_xg and the 10 / 20 / 60 s shot labels come from Shot events only. An own goal by the attacking team is not a goal for the corner.
 
-### Recommended model and evaluation
+- first_contact: the team of the first on-ball action after the kick, by either team. Skipped: Pressure, Foul Won, other off-ball records, and a Ball Receipt* whose outcome is Incomplete. none means a foul or offside came first. For a duel, the team is the one logged on the duel event.
 
-- **Model.** L2-regularized logistic regression for `shot`. Tune the regularization strength on the validation split, and optionally compare a gradient-boosted tree.
-- **Comparisons.**
-  - The two Phase 1 baselines.
-  - A **pre-kick** logistic model using `corner_side`, `delivery_type`, `pass_height` and the context features.
-  - The same model **plus** end-location features (`target_zone`, `end_x`, `end_y_m`, `pass_length`).
-  - The full model (delivery + 360 features), fit on the 360-filtered subset. Report the delivery-only model on that same subset too, so the comparison is fair.
-- **Metrics.** Log loss and Brier against the base-rate model (primary), ROC AUC, and a calibration plot, on both the random test split and the World Cup 2022 holdout. Report bootstrap 95% intervals resampled by match.
-- **Rules.** Fit on train, select on validation, and evaluate on test **once**. Never compute rates, encodings or scalers on validation or test data.
+- Short corner: no technique label on a ground pass (primary); pass.length <= 20 m is the sensitivity alternative.
 
-### Descriptive tables
+- Penalties: a penalty is a new set piece, so the sequence ends at the foul and the penalty kick is not counted as a shot from the corner. Penalties are flagged in penalty_awarded.
 
-`python descriptives.py` writes `outputs/descriptive_tables.md`: shot rate with n and a 95% Wilson CI by competition, delivery type, height, side, target zone, score state, home/away, period, first contact and team.
+### Baselines (constant training shot rate):
 
-| Delivery type | n | Shot rate | 95% CI |
-|---|---:|---:|---|
-| outswinging | 379 | 39.3% | 34.5% - 44.3% |
-| inswinging | 426 | 29.8% | 25.7% - 34.3% |
-| short | 192 | 25.0% | 19.4% - 31.6% |
-| straight | 33 | 36.4% | 22.2% - 53.4% |
+Produced by baseline.py; full output in outputs/baseline_report.md and outputs/baseline_metrics.csv. The baseline uses the tournament data.
 
-These tables cover all eligible corners. The rates are associations: delivery choice is confounded with team quality and with the setup in the box.
+Target. shot = 1 if the attacking team takes at least one shot within the corner sequence, else 0. A scored goal counts as a shot; an own goal with no Shot event does not. The 1,030 corner passes are eligible.
 
-### Sample size per team
+Split. By match, not by corner (seed 42, 70 / 15 / 15 inside each competition). The assignment is in outputs/match_split.csv.
 
-44 teams; median 20 corners per team (range 1-68). 22 teams have at least 20 corners, and 13 have at least 30. The most corners belong to Spain (68), Denmark (60), Switzerland (56), England (54) and France (53).
+| Split      | Matches | Corners | Shot rate |
+| ---------- | ------- | ------- | --------- |
+| train      | 81      | 747     | 32.3%     |
+| validation | 18      | 138     | 31.9%     |
+| test       | 16      | 145     | 35.2%     |
 
-- For per-team distributions, shrink each team's rates toward the overall rate (for example a Beta prior centred on 0.326). Show the raw count next to every team figure.
-- Pick dossier opponents from teams with 30 or more corners.
-- Tournament teams play only 3 to 7 matches. For defensible team comparisons, the professor recommends a full league season, for example the 2015/16 Premier League, which has no 360 data.
-  - Adding one is a team decision.
-  - Do not commit its raw JSON to GitHub, because the files are large.
+Baselines (fit on the training split): majority_class (always "no shot", an accuracy floor only) and training_shot_rate (constant P(shot) = 0.3226).
 
-### Clustering plan
+| Test set                             | Log loss to beat | Brier to beat |
+| ------------------------------------ | ---------------- | ------------- |
+| Random-split test                    | 0.650            | 0.229         |
+| Train Euro 2020, test World Cup 2022 | 0.619            | 0.213         |
 
-- **Features.** One-hot `corner_side`, `delivery_type`, `pass_height` and `target_zone`, plus standardized `pass_length`, `end_x` and `end_y`. On the 360 subset, add the visible-player counts. Never include outcome columns.
-- **Setup features (360).** Visible attackers and defenders per box zone (six-yard box, penalty spot, far post, edge), using only frames whose visible area covers the box.
-- **Data.** Delivery-only clustering can use all 1,030 corners. 360 clustering uses only the 536 corners with `passes_filter = 1`.
-- **Method.** K-Means as the main method. Use Gower distance with hierarchical clustering or PAM as a robustness check.
-- **Choosing k.** Try k = 2-10. Use silhouette (primary), Calinski-Harabasz, Davies-Bouldin and the elbow plot. Add bootstrap stability (adjusted Rand index across resamples), and require clusters to be tactically readable.
-- **After clustering.** Attach shot rates per cluster, with intervals.
+A model adds value only if it beats the constant base rate on both test sets, with ROC AUC above 0.50. Accuracy alone is not enough, because always guessing "no shot" already scores 65-69%.
 
-### 360 visible-area filter
+## Phase 2 Handoff
 
-A corner is used for 360 features only if its freeze frame exists and the `visible_area` polygon covers at least **80%** of the attacking penalty area (x >= 102, 18 <= y <= 62).
+Scope (from the P6-a spec)
+- Cluster static corner setups (delivery + 360 snapshot).
 
-- 560 of 1,032 corners have a frame, and 536 pass the filter.
-- Counts include visible players only. Unseen players are unknown, not absent.
-- For sensitivity, the 90% threshold keeps 390 corners (see `outputs/three_sixty_report.md`).
+- Estimate per-team delivery and outcome distributions.
 
-### Known limitations to carry forward
+- Train an outcome model and compare it with the baselines above.
 
-- About 52% of corners have usable 360 data, so any 360 result applies to that subset.
-- A defence foul in the box is labelled `shot = 0`. Penalties are flagged in `penalty_awarded` (4 cases).
-- The 15 s cap is a modelling choice. The shot rate moves from 30.5% at 10 s to 35.1% at 60 s.
-- StatsBomb sometimes keeps the possession number through a brief opponent touch, so such a sequence continues.
-- `time_cutoff` can be the terminal reason of a sequence that contains a goal, when the next event comes more than 15 s after the corner. The labels are correct (see METHODOLOGY.md).
-- Open Data covers 2 tournaments and 115 matches, so team samples are small and results are associations, not causes.
+- Build the scouting-dossier skeleton and the first descriptive write-up.
+
+| File                              | Use                                                                                                    | Join key              |
+| --------------------------------- | ------------------------------------------------------------------------------------------------------ | --------------------- |
+| outputs/model_features.csv        | Modelling table: IDs, pre-kick features, end-location features, shot, splits. Post-kick fields removed | corner_id             |
+| outputs/model_dataset.csv         | Every column including post-kick fields. Descriptive tables only, never model input                    | corner_id             |
+| outputs/corner_360_features.csv   | 360 coverage, visible player counts, passes_filter                                                     | corner_id             |
+| outputs/sequence_events_audit.csv | Every event in every sequence                                                                          | corner_id             |
+| outputs/match_split.csv           | Match to split mapping                                                                                 | competition, match_id |
+
+Do not hand-edit outputs; regenerate them (section 7).
+
+Which columns are safe as model inputs
+Only information known at the moment of delivery. baseline.py stops with an error if a post-kick column appears in model_features.csv.
+
+| Allowed (known before the kick)                                                                                                                                                                                    | Never use as features (leak the outcome)                                                                                                                                                                  |
+| ------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------ | --------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| corner_side, mirrored, corner_y_m, technique, delivery_type, is_short, pass_height, body_part, period, minute, competition, competition_stage, home_away, score_diff, score_state, attacking_team (with shrinkage) | delivery_outcome, delivery_completed, pass.recipient, led_to_shot_assist, first_contact, outcome, terminal_reason, shot, goal, sequence_action_count, elapsed_seconds, everything in corner_sequences.csv |
+| End-location features, only in the "with end location" model: pass_length, pass_angle_m, end_x, end_y_m, target_zone                                                                                               |                                                                                                                                                                                                           |
+| 360 features (only where passes_filter = 1): box_coverage, six_yard_coverage, visible_attackers_box, visible_defenders_box, keeper_visible                                                                         |                                                                                                                                                                                                           |
+
+How strongly the leaking fields leak (tournament data): 18.5% of corner passes carry a shot or goal-assist flag and every one has shot = 1; completed deliveries lead to a shot 55.1% of the time versus 13.4% for incomplete ones. End-location fields describe where the pass ended, which for a cleared corner is where a defender met it, so fit every model with and without them.
+
+Recommended models and evaluation
+L2-regularised logistic regression for shot (tune on validation), optionally a gradient-boosted tree.
+
+Compare: the two baselines; a pre-kick logistic model; the same model plus end-location features; and a delivery + 360 model fitted on the 360-filtered subset, with the delivery-only model on that same subset.
+
+Metrics: log loss and Brier against the base rate (primary), ROC AUC, a calibration plot, and bootstrap 95% intervals resampled by match, on both test sets.
+
+Fit on train, select on validation, evaluate on test once.
+
+Descriptive tables and team sample sizes
+python descriptives.py writes outputs/descriptive_tables.md: shot rate with n and a 95% Wilson CI by competition, delivery type, height, side, target zone, score state, home/away, period, first contact and team. For example, outswinging 39.3% (n = 379), inswinging 29.8% (n = 426), short 25.0% (n = 192), straight 36.4% (n = 33). These are associations: delivery choice is confounded with team quality and setup.
+
+There are 44 teams in the tournament data; the median is 20 corners per team (range 1-68), 22 teams have at least 20 corners, and 13 have at least 30. Shrink team rates toward the overall rate (for example a Beta prior centred on 0.326), show raw counts, and pick dossier opponents from teams with 30 or more corners. The Premier League season (380 matches) is the full-season dataset for team-level comparisons. It has no 360 data. Do not commit its raw JSON to GitHub.
+
+Clustering plan
+Features: one-hot corner_side, delivery_type, pass_height, target_zone, plus standardised pass_length, end_x, end_y. On the 360 subset, add visible-player counts per box zone. Never include outcome columns.
+
+Data: delivery-only clustering can use all 1,030 corners; 360 clustering uses the 536 corners with passes_filter = 1.
+
+Method: K-Means as the main method, with Gower distance and hierarchical clustering or PAM as a robustness check. Try k = 2-10, choose by silhouette (primary), Calinski-Harabasz, Davies-Bouldin and the elbow plot, add bootstrap stability (adjusted Rand index), and require readable clusters. Then attach shot rates per cluster with intervals.
+
+360 visible-area filter
+A corner is used for 360 features only if its freeze frame exists and the visible_area polygon covers at least 80% of the attacking penalty area (x >= 102, 18 <= y <= 62). 560 of 1,032 corners have a frame and 536 pass the filter (390 at a 90% threshold). Counts include visible players only; unseen players are unknown, not absent.
+
+6. Known limitations
+Event data only: no player positions or runs. About 52% of tournament corners have usable 360 data, so any 360 result applies to that subset.
+
+A defence foul in the box ends the sequence with shot = 0. Penalties are flagged in penalty_awarded.
+
+The 15 s cap is a modelling choice. The tournament shot rate moves from 30.5% at 10 s to 35.1% at 60 s.
+
+StatsBomb sometimes keeps the possession number through a brief opponent touch, so such a sequence continues.
+
+time_cutoff can be the terminal reason of a sequence that contains a goal, when the next event comes more than 15 s after the corner. The labels are correct.
+
+No match video was watched, so the audits check rule-following, not agreement with the pitch.
+
+Two tournaments and 115 matches give small team samples, and results are associations, not causes.
 
 ## Repository layout
 
-```
-data/
-  euro_2020/{events,matches,three-sixty}/
-  world_cup_2022/{events,matches,three-sixty}/
-outputs/                       generated, see below
-available_competitions.csv     competition / season list
-choosedataset.py               list StatsBomb competitions
-download_data.py               download events + 360 for a competition/season
-check_data.py                  count downloaded files
-extract_corners.py             corners, delivery features, sequences, validation report
-audit_corners.py               checks the extractor against the 100-corner manual audit; builds the hard-case addendum
-audit_fresh.py                 fresh random-sample audit; `python audit_fresh.py score` writes outputs/audit_fresh_report.md
-baseline.py                    match-level split + baselines
-three_sixty.py                 360 availability + visible-area filter
-descriptives.py                rates with n and 95% CI, corners per team
-METHODOLOGY.md
-EXIT_CRITERIA.md
-```
-
-## Reproduce Phase 1
-
-From the repo root (Python 3.10+):
-
-```
-pip install -r requirements.txt
-python check_data.py
-python extract_corners.py
-python audit_corners.py
-python baseline.py
-python three_sixty.py
-python descriptives.py
-```
-
-Every script is deterministic (seed 42).
+| Path                                                                                                      | Purpose                                                                                             |
+| --------------------------------------------------------------------------------------------------------- | --------------------------------------------------------------------------------------------------- |
+| download_data.py, choosedataset.py, check_data.py, available_competitions.csv                             | Download and check the StatsBomb data                                                               |
+| extract_corners.py                                                                                        | Corners, delivery features, sequences, validation report                                            |
+| extract_premier_league_corners.py, download_premier_league.py                                             | Same extractor on the Premier League 2015/16 data                                                   |
+| audit_corners.py, manual_audit_sample_completed.csv, manual_audit_summary.md, audit_addendum_reviewed.csv | 100-corner manual audit and the 37 hard cases                                                       |
+| audit_fresh.py                                                                                            | Fresh 50-corner audit with two reviewers                                                            |
+| audit_pl.py                                                                                               | Premier League 25-corner blind audit                                                                |
+| extraction_corrections.md                                                                                 | The corrections the audit led to                                                                    |
+| baseline.py, three_sixty.py, descriptives.py                                                              | Baseline, 360 filter, descriptive tables                                                            |
+| METHODOLOGY.md, EXIT_CRITERIA.md, CHANGES.md                                                              | Rules, status, change log                                                                           |
+| outputs/                                                                                                  | Generated tables and reports (tournaments), outputs/premier_league_2015_2016/ for the league season |
 
 ## Outputs
 
-| File | Contents |
-|---|---|
-| `corners.csv` | one row per corner: IDs, team, taker, side, technique, short flag, height, length, end location, target zone, delivery outcome |
-| `corner_sequences.csv` | one row per corner: event/action counts, elapsed seconds, terminal event, reason, outcome, `shot`, `goal`, first-shot xG |
-| `sequence_events_audit.csv` | every event in every sequence, with raw index and possession number |
-| `validation_report.md` | counts, integrity checks, label and delivery distributions |
-| `audit_sample.csv`, `audit_results.csv`, `audit_report.md`, `audit_sheet.md` | audit sample, per-corner checks, summary, human-readable sheet |
-| `audit_addendum.csv` | 37 hard cases with reviewer answers and notes |
-| `audit_fresh_report.md` | fresh random-sample audit results |
-| `match_split.csv` | match -> train / validation / test |
-| `model_dataset.csv` | corners + labels + split, ready for Phase 2 |
-| `baseline_metrics.csv`, `baseline_report.md` | baseline results |
-| `model_features.csv`, `leakage_check.md` | leakage-safe modelling table and the checks behind it |
-| `corner_360_features.csv`, `three_sixty_report.md` | 360 coverage, visible player counts, filter flag |
-| `manual_audit.csv` | manual audit form (never overwritten) |
-| `descriptive_tables.md`, `team_corner_counts.csv` | rates with n and 95% CI; corners per team |
+| File                                                                     | Contents                                                                                                                                                |
+| ------------------------------------------------------------------------ | ------------------------------------------------------------------------------------------------------------------------------------------------------- |
+| corners.csv                                                              | One row per corner: IDs, team, taker, side, technique, short flag, height, length, end location, target zone, delivery outcome                          |
+| corner_sequences.csv                                                     | One row per corner: counts, elapsed seconds, terminal event and reason, outcome, shot, goal, own_goal, first contact, first-shot xG, sensitivity labels |
+| sequence_events_audit.csv                                                | Every event in every sequence                                                                                                                           |
+| validation_report.md                                                     | Counts, integrity checks, label and delivery distributions                                                                                              |
+| audit_report.md, audit_results.csv, audit_sheet.md, audit_addendum.csv   | 100-corner and hard-case audits                                                                                                                         |
+| audit_fresh_*                                                            | Fresh-sample sheets, reviewer labels, results and report                                                                                                |
+| premier_league_2015_2016/audit_pl_*                                      | Premier League audit sample, sheet, reviewer labels, results and report                                                                                 |
+| match_split.csv, model_dataset.csv, model_features.csv, leakage_check.md | Split and leakage-safe modelling table                                                                                                                  |
+| baseline_metrics.csv, baseline_report.md                                 | Baseline results                                                                                                                                        |
+| corner_360_features.csv, three_sixty_report.md                           | 360 coverage and filter                                                                                                                                 |
+| descriptive_tables.md, team_corner_counts.csv                            | Rates with n and 95% CI                                                                                                                                 |
 
 ## Data source
 

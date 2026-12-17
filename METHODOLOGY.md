@@ -1,6 +1,6 @@
 # Methodology (P6-a)
 
-All rules are implemented in `extract_corners.py`. `audit_corners.py` checks the output against the team's manual audit (`manual_audit_sample_completed.csv`) ) and builds the hard-case sample. Numbers come from `outputs/validation_report.md`, `outputs/audit_report.md`, `outputs/baseline_report.md`, `outputs/descriptive_tables.md` and `outputs/three_sixty_report.md`.
+All rules are implemented in `extract_corners.py`. `audit_corners.py` checks the output against the team's manual audit (`manual_audit_sample_completed.csv`) ) and builds the hard-case sample. `audit_fresh.py` runs the independent blind audit. Numbers come from `outputs/validation_report.md`, `outputs/audit_report.md`,`outputs/audit_fresh_report.md`, `outputs/baseline_report.md`, `outputs/descriptive_tables.md` and `outputs/three_sixty_report.md`.
 
 ## Data
 
@@ -12,6 +12,8 @@ StatsBomb Open Data, data version 1.1.0:
 That gives 115 event files and 115 360 files. Coverage is whatever StatsBomb publishes. All coordinates use the 120 x 80 StatsBomb pitch, with the attacking team moving toward x = 120.
 
 Tournament teams play 3 to 7 matches: across both tournaments the median is 20 corners per team, and 13 teams have at least 30 (`outputs/descriptive_tables.md`). Team-level comparisons from these data are therefore unreliable. They need a full league season.
+
+A full league season, Premier League 2015/16 (380 matches, 4,108 corners), is extracted with the same rules by extract_premier_league_corners.py. Its outputs are kept in outputs/premier_league_2015_2016/ and are never mixed with the tournament files. Its audit is described in the Audit sectio
 
 ## Sequence extraction
 
@@ -38,6 +40,8 @@ Following the professor's feedback (Nov 30), the sequence ends at the **first** 
    - **Stoppage:** `Injury Stoppage` or `Referee Ball-Drop`. Reason `stoppage`.
    - **Possession change:** the StatsBomb `possession` number or `possession_team` differs from the corner's. Reason `possession_change`. A clearance that does not win control keeps the attacking possession, so a header away does not end the sequence on its own.
 
+**restart_corner** means the corner won another corner. The sequence ends at the new corner pass, which stays in the sequence. The new corner starts its own sequence, and shots or goals after it belong to that second corner. The corner that won it has won_corner = 1.
+
 **Shots do not end the sequence.** Rebounds, goalkeeper actions, clearances and second-phase shots after a first shot stay in it, so a goal scored from a rebound is counted.
 
 **There is no action cap.** The old 10 on-ball-action cap cut 23 of the 100 audited sequences short, so it is reported only as a sensitivity check (`shot_15s_10actions`).
@@ -52,7 +56,7 @@ Every included event ID is stored in `sequence_event_ids`, with the terminal eve
 - **`goal`**: 1 if a goal is scored within the sequence, including an own goal in the attacking team's favour (`own_goal = 1`).
 - **`outcome`**: `goal`, `own_goal`, `shot_no_goal` or `no_shot`. These do not overlap. How the sequence ended is kept separately in `terminal_reason`.
 - **`shot_count`**, **`first_shot_xg`**, **`total_xg`**, **`second_phase_shot`** (a clearance before the last shot).
-- **`first_contact`**: the winner of the first recorded aerial contest. StatsBomb does not record the literal first touch. If the first `Duel` in the sequence is `Aerial Lost`, the other team won it. Otherwise, or with no duel, the value is `unknown`. This happens after the kick, so it is descriptive only.
+- **`first_contact`**: the team of the first on-ball action after the kick, by either team. Pressure, Foul Won, other off-ball records (substitutions, camera events, stoppages) and any Ball Receipt* with an Incomplete outcome are skipped. The value is attack or defence, or none if a foul or offside comes before any on-ball action or the sequence is empty. The event type is stored in first_contact_type. It happens after the kick, so it is descriptive only and never a model input..
 
 | Outcome | n | `shot` |
 |---|---:|---:|
@@ -78,11 +82,13 @@ There are **1,030 eligible corners**, with 336 shots (**32.6%**, 95% CI 29.8% to
 
 First contact (eligible corners):
 
-| Aerial-contest winner | n | Shot rate | 95% CI |
-|---|---:|---:|---|
-| attack | 188 | 74.5% | 67.8% - 80.2% |
-| defence | 171 | 15.8% | 11.1% - 22.0% |
-| unknown | 671 | 25.2% | 22.0% - 28.6% |
+| First on-ball action by | n | Shots | Shot rate | 95% CI |
+|---|---:|---:|---:|---|
+| attack | 597 | 275 | 46.1% | 42.1% - 50.1% |
+| defence | 397 | 61 | 15.4% | 12.2% - 19.2% |
+| None | 36 | 0 | 0.0% | 0.0% - 9.6% |
+
+The most common first actions are Ball Receipt* (463), Clearance (303), Duel (133) and Goal Keeper (76). none is 3.5% of eligible corners, and extract_corners.py fails its check if it exceeds 5%.
 
 Hard cases in the full data: 192 short corners, 86 second-phase shots after a clearance, 38 sequences with more than one shot, 6 corners that win another corner, 57 fouls by the attack, 20 by the defence, and 4 penalties. A penalty is a new set piece, so the sequence ends at the foul and the penalty kick is not counted as a shot from the corner.
 
@@ -113,6 +119,18 @@ Every alternative uses the same boundaries and changes only the cap (columns `sh
 | `corner_y_m`, `end_y_m`, `pass_angle_m` | **mirrored** so every corner is taken from the y = 0 side (`mirrored = 1` if flipped) |
 | `end_x`, `end_y`, `target_zone` | from `pass.end_location`: near_post, central_six_yard, far_post, penalty_spot_area, near_box_wide, far_box_wide, edge_of_box, outside_box |
 
+### Own goals
+
+An own goal is a goal scored by a defending player into their own net during the corner sequence, so that it counts for the attacking team. StatsBomb logs it as `Own Goal Against` (the scorer's team) and `Own Goal For` (the team credited with the goal). We detect an own goal when an `Own Goal For` event for the attacking team falls inside the sequence.
+
+Treatment in the outcome table:
+- `own_goal = 1`, `goal = 1`, and the outcome label is `own_goal` (unless a shot in the same sequence is itself a goal, in which case the label is `goal`).
+- `shot` is defined as "the attacking team has at least one `Shot` event in the sequence". An own goal does not create a `Shot` event, so `shot = 1` only if the attacking team also took a shot in the sequence. In the tournament data both own goals had one. In the Premier League data 2 of the 8 own goals had no `Shot` event and so have `shot = 0`.
+- `goal = 1` therefore does not always imply `shot = 1`. The validation check is "every goal sequence has `shot = 1` or `own_goal = 1`".
+- `shot_count`, `first_shot_xg` and `total_xg` come from `Shot` events only, as do the 10, 20 and 60 s shot labels.
+- An own goal by the attacking team puts the ball in its own net and credits the opponent, so it is not a goal for the corner.
+
+
 ### Technique coding
 
 In data version 1.1.0, every one of the 192 corners without a technique label is a ground pass, which means a short corner. These are coded `Short (no technique)` and give `delivery_type = short`. Older 1.0.x data (World Cup 2018, NWSL 2018, part of FA WSL 2018/19) never records technique; those corners would be coded `Unknown`. None occur in the current data. The raw value is kept in `technique_raw`.
@@ -131,7 +149,7 @@ These fields record what happened after the kick:
 - `pass.outcome` (`delivery_outcome`, `delivery_completed`)
 - `pass.recipient`
 - `shot_assist`, `goal_assist`, `assisted_shot_id` (`led_to_shot_assist`)
-- `first_contact`
+- `first_contact`and `first_contact_type`
 - everything in `corner_sequences.csv`
 
 How strongly they leak:
@@ -149,6 +167,10 @@ The model is therefore run in two versions:
 - **With end-location features:** "Given where the ball arrived, how likely is a shot?" This version describes target zones. It is not a pre-kick prediction.
 
 ## Audit
+
+### What the audits can and cannot show
+
+The audits show that the extractor implements the rule as written, and that the rule is applied consistently to the raw event stream. They cannot show that the rule matches what happened on the pitch, because nobody watched match video. For the time cap, which is a modelling choice, see the 10 / 20 / 60 s sensitivity analysis above.
 
 ### Manual audit of 100 sequences
 
@@ -231,6 +253,35 @@ Goals and shots after a second corner belong to that second corner and are corre
 A penalty ends the sequence at the foul. If a shot came before the foul (rows 8 and 10), shot = 1.
 
 One audited short corner (row 13) is short under the technique rule but not under the 20 m rule (28.9 m). Both flags are kept; the technique rule is primary.
+
+Independent blind audit of 50 fresh corners
+audit_fresh.py draws 50 eligible corners that were not used in the manual audit, the addendum or any fix (seed 2026). Reviewers see only the raw events and the written rule. No extractor labels are shown. Reviewer 1 labelled all 50 corners, and reviewer 2 independently labelled 25 of them. Each reviewer records the last event in the sequence, shot within 15 s, goal and first contact. A corner counts as correct only if all four match. The results are in outputs/audit_fresh_report.md.
+
+Check	| Reviewer 1 vs extractor (n = 50)	| Reviewer 2 vs extractor (n = 25)
+|---|---:|---|
+
+Last event | 50/50 |	25/25 (95% CI 86.7% - 100%)
+Shot | 50/50 | 25/25
+Goal	| 50/50	| 25/25
+First contact	| 50/50 (95% CI 92.9% - 100%) |	24/25 (95% CI 80.5% - 99.3%)
+
+Inter-reviewer agreement on the 25 shared corners: last event, shot and goal 100% (kappa 1.00), first contact 96.0% (kappa 0.93). The one disagreement, World Cup 2022 corner 3857267_f1bb6155, is on first contact, and reviewer 1 agrees with the extractor on it. No extractor change was needed.
+
+## Premier League 2015/16 blind audit
+
+To check the extractor on a second competition, we audited 25 corners drawn at random (seed 2027) from the 4,107 eligible Premier League 2015/16 corners. The extractor produced 4,108 corners in total.
+
+One reviewer, an AI assistant, labelled each sampled corner from a sheet of raw event rows. The sheet did not show the extractor's output, and the reviewer did not see it before labelling. The reviewer applied the written sequence rules and recorded `last_event_id`, whether a shot occurred within 15 s, whether a goal occurred, and who made first contact.
+
+| Check | Agree | Accuracy | 95% CI (Wilson) |
+|---|---:|---:|---|
+| last_event_id | 25/25 | 100.0% | 86.7% - 100.0% |
+| shot | 25/25 | 100.0% | 86.7% - 100.0% |
+| goal | 25/25 | 100.0% | 86.7% - 100.0% |
+| first_contact | 25/25 | 100.0% | 86.7% - 100.0% |
+| all | 25/25 | 100.0% | 86.7% - 100.0% |
+
+The reviewer and the extractor disagreed on none of the 25 corners. With a sample this small, the interval is wide: a perfect score is consistent with a true accuracy as low as about 87%. The audit shows no evidence of systematic error, but it cannot rule out rare failures. Sheet, labels and report are in `outputs/premier_league_2015_2016/` (`audit_pl_sheet.md`, `audit_pl_reviewer1.csv`, `audit_pl_report.md`, `audit_pl_results.csv`).
 
 ## Split and baselines
 
