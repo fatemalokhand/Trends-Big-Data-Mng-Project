@@ -119,16 +119,17 @@ Every alternative uses the same boundaries and changes only the cap (columns `sh
 | `corner_y_m`, `end_y_m`, `pass_angle_m` | **mirrored** so every corner is taken from the y = 0 side (`mirrored = 1` if flipped) |
 | `end_x`, `end_y`, `target_zone` | from `pass.end_location`: near_post, central_six_yard, far_post, penalty_spot_area, near_box_wide, far_box_wide, edge_of_box, outside_box |
 
-## Own goals
+### Own goals
 
-An own goal is a goal scored by a defending player into their own net during the corner sequence, so that it counts for the attacking team. In StatsBomb data, the event is logged as `Own Goal Against` (team of the player who scored it) and `Own Goal For` (team credited with the goal). We detect an own goal when an `Own Goal For` event whose team is the attacking team falls inside the sequence.
+An own goal is a goal scored by a defending player into their own net during the corner sequence, so that it counts for the attacking team. StatsBomb logs it as `Own Goal Against` (the scorer's team) and `Own Goal For` (the team credited with the goal). We detect an own goal when an `Own Goal For` event for the attacking team falls inside the sequence.
 
 Treatment in the outcome table:
-- `owngoal = 1`, and the outcome label is `owngoal`.
-- `goal = 1`, because the attacking team scored.
-- `shot = 1`. An own goal normally has no `Shot` event, but it is the result of the delivery reaching the goal, so we count it as a shot so that every goal is also a shot (`goal = 1` implies `shot = 1`).
-- An own goal by the attacking team puts the ball in its own net and credits the opponent. It is not a goal for the corner, so it is not counted.
-- `shot_count`, `first_shot_event_id` and `total_xg` come from `Shot` events only, so an own goal adds nothing to them.
+- `own_goal = 1`, `goal = 1`, and the outcome label is `own_goal` (unless a shot in the same sequence is itself a goal, in which case the label is `goal`).
+- `shot` is defined as "the attacking team has at least one `Shot` event in the sequence". An own goal does not create a `Shot` event, so `shot = 1` only if the attacking team also took a shot in the sequence. In the tournament data both own goals had one. In the Premier League data [N] of the 8 own goals had no `Shot` event and so have `shot = 0`.
+- `goal = 1` therefore does not always imply `shot = 1`. The validation check is "every goal sequence has `shot = 1` or `own_goal = 1`".
+- `shot_count`, `first_shot_xg` and `total_xg` come from `Shot` events only, as do the 10, 20 and 60 s shot labels.
+- An own goal by the attacking team puts the ball in its own net and credits the opponent, so it is not a goal for the corner.
+
 
 ### Technique coding
 
