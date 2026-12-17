@@ -39,6 +39,123 @@ def main():
     counts.to_csv(DEST/'delivery_counts_by_stage.csv')
     pct.to_csv(DEST/'delivery_percentages_by_stage.csv')
 
+
+    # Stage-specific retention rates
+    retention = pd.DataFrame(index=counts.index)
+
+    retention['total_corners'] = counts['All passes']
+    retention['available_frames'] = counts['360 available']
+    retention['overall_visible'] = counts['Overall visible']
+    retention['clustered'] = counts['Clustered']
+
+    retention['missing_freeze_frame'] = (
+        counts['All passes'] - counts['360 available']
+    )
+
+    retention['excluded_overall_visibility'] = (
+        counts['360 available'] - counts['Overall visible']
+    )
+
+    retention['excluded_high_visibility'] = (
+        counts['Overall visible'] - counts['Clustered']
+    )
+
+    retention['total_excluded'] = (
+        counts['All passes'] - counts['Clustered']
+    )
+
+    retention['freeze_frame_availability_pct'] = (
+        100 * counts['360 available'] / counts['All passes']
+    )
+
+    retention['overall_visibility_pass_pct'] = (
+        100 * counts['Overall visible'] / counts['360 available']
+    )
+
+    retention['high_visibility_pass_pct'] = (
+        100 * counts['Clustered'] / counts['Overall visible']
+    )
+
+    retention['clustered_given_frame_pct'] = (
+        100 * counts['Clustered'] / counts['360 available']
+    )
+
+    retention['final_retention_pct'] = (
+        100 * counts['Clustered'] / counts['All passes']
+    )
+
+    retention['missing_frame_share_of_exclusions_pct'] = (
+        100 * retention['missing_freeze_frame']
+        / retention['total_excluded'].replace(0, np.nan)
+    )
+
+    retention.to_csv(DEST / 'stage_retention_rates.csv')
+
+    # Compare short corners against all other delivery types
+    comparison = pd.DataFrame({
+        'Short': counts.loc['short'],
+        'Other deliveries': counts.drop(index='short').sum()
+    }).T
+
+    comparison['freeze_frame_availability_pct'] = (
+        100 * comparison['360 available']
+        / comparison['All passes']
+    )
+
+    comparison['clustered_given_frame_pct'] = (
+        100 * comparison['Clustered']
+        / comparison['360 available']
+    )
+
+    comparison['final_retention_pct'] = (
+        100 * comparison['Clustered']
+        / comparison['All passes']
+    )
+
+    comparison.to_csv(DEST / 'short_vs_other_retention.csv')
+
+    # Visualize conditional retention at each selection stage
+    plot_columns = [
+        'freeze_frame_availability_pct',
+        'overall_visibility_pass_pct',
+        'high_visibility_pass_pct'
+    ]
+
+    plot_data = retention[plot_columns].rename(columns={
+        'freeze_frame_availability_pct': 'Freeze frame available',
+        'overall_visibility_pass_pct': 'Overall visibility passed',
+        'high_visibility_pass_pct': 'High visibility passed'
+    })
+
+    ax = plot_data.plot.bar(
+        figsize=(10, 5),
+        rot=0,
+        width=0.75
+    )
+
+    ax.set_ylabel('Conditional retention (%)')
+    ax.set_xlabel('Delivery type')
+    ax.set_title('Corner retention by selection stage')
+    ax.set_ylim(0, 115)
+    ax.legend(loc='upper center', ncol=3, fontsize=8)
+
+    for container in ax.containers:
+        ax.bar_label(container, fmt='%.1f%%', fontsize=8, padding=2)
+
+    ax.figure.tight_layout()
+    ax.figure.savefig(
+        DEST / 'stage_retention_rates.png',
+        dpi=200
+    )
+    plt.close(ax.figure)
+
+    print('\nStage-specific retention rates:')
+    print(retention.round(2).to_string())
+
+    print('\nShort vs other delivery types:')
+    print(comparison.round(2).to_string())
+
+
     table = pd.crosstab(passes.delivery_type, passes.clustered).reindex(columns=[False,True],fill_value=0)
     table.columns = ['excluded', 'included']
     table['total'] = table['excluded'] + table['included']

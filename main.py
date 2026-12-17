@@ -44,18 +44,21 @@ PHASES = {
         ('premier_league_team_analysis.py', [], 'Premier League team analysis (full season)'),
         ('visualizations.py', [], 'descriptive figures and end-location heatmap'),
     ]),
-    3: ('Phase 3: 360 setups, clustering and outcomes', [
+
+    3: ('Phase 3: 360 setups, spatial continuum and outcomes', [
         ('extract_360_positions.py', [], 'player positions from 360 freeze frames'),
         ('setup_features.py', [], 'attacker / defender counts and coverage per zone'),
-        ('cluster_setups.py', [], 'cluster corner setups'),
+        ('cluster_setups.py', [], 'descriptive partition of corner setups'),
         ('cluster_stability.py', [], 'cluster stability checks'),
-        ('visualize_clusters.py', [], 'cluster figures'),
+        ('visualize_clusters.py', [], 'spatial setup figures'),
         ('cluster_outcomes.py', [], 'shot / goal rates by cluster'),
+        ('analyze_setup_continuum.py', [], 'standardized PCA, median split and continuous shot regression'),
         ('full_box_outcomes.py', [], 'sensitivity: full-box clustering'),
-        ('analyze_360_selection.py', [], 'selection bias of the 360 subset'),
+        ('analyze_360_selection.py', [], 'freeze-frame availability and visibility selection bias'),
         ('analyze_corner_routines.py', [], 'combined setup and delivery routines'),
         ('interpret_cluster_effect.py', [], 'size and uncertainty of the cluster effect'),
     ]),
+
     4: ('Phase 4: outcome prediction', [
         ('phase4_modelling.py', [], 'repeated grouped CV, 360 comparison, holdouts, calibration'),
     ]),
