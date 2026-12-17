@@ -2,12 +2,12 @@
 
 ## 1. Objective
 
-The objective of Phase 3 is to identify recurring spatial corner setups using StatsBomb 360 freeze-frame data, evaluate their reproducibility, and investigate their relationships with corner delivery characteristics and subsequent outcomes.
+The objective of Phase 3 is to characterize spatial positioning at corners using StatsBomb 360 freeze-frame data, assess whether positioning varies continuously or forms distinct groups, and investigate associations with delivery characteristics and subsequent outcomes.
 
 The analysis addresses the following research questions:
 
-- Can recurring spatial corner setups be identified using unsupervised learning?
-- Are the discovered spatial patterns stable under alternative clustering configurations?
+- Does spatial positioning vary along a continuous axis or form distinct groups?
+- How reproducible is the descriptive partition under alternative clustering configurations?
 - Are spatial setups associated with different delivery techniques and target locations?
 - Are certain spatial setups associated with higher shot production, goal production or expected goals?
 
@@ -83,9 +83,9 @@ Both experiments selected K = 2.
 | Primary | 0.3456 | 1.0914 |
 | Full-box | 0.3300 | 1.1148 |
 
-The silhouette scores indicate moderate rather than perfect cluster separation.
+The silhouette scores provide limited evidence of distinct natural groups. The professor’s independent Gaussian benchmark (approximately 0.31–0.33 for a single blob with comparable covariance) is close to the primary score of 0.3456; this benchmark was not independently reproduced by the project team. The primary silhouette decreases as K increases. K-means is retained as a descriptive partition, not evidence of discrete tactical types.
 
-## 6. Identified Spatial Patterns
+## 6. Descriptive Spatial Groups
 
 ### Cluster 0: Deep Central Concentration
 
@@ -100,6 +100,18 @@ This cluster contains 261 corners, representing 50.88% of the primary dataset.
 Attackers are concentrated closer to goal, with an average of approximately 3.12 attackers in Z2 and 1.82 attackers in Z5.
 
 These labels describe observed player positioning at the corner event rather than confirmed tactical intentions or subsequent player movements.
+
+### Continuous positioning axis (primary interpretation)
+
+PCA was fitted to the eight standardized zone counts for the 513 eligible corners. PC1 explains 35.64% of standardized feature variance. The dominant loadings are attackers Z2 (−0.512), defenders Z2 (−0.444), attackers Z5 (+0.509) and defenders Z5 (+0.511). Positive scores represent deeper positioning. The histogram is broadly single-peaked with no clear separation at the median.
+
+A median split agrees with 491 of 513 original K-means assignments (95.71%; one median tie). The existing labels are retained as an approximate median partition, not an exact median split or two natural tactical types.
+
+![PC1 histogram](outputs/phase3/continuum/pc1_histogram.png)
+
+PC1 scores were standardized to unit variance and entered into a binomial logistic regression with competition, delivery type and score state controls and match-clustered standard errors (111 matches). The adjusted OR per SD is 1.0053 (95% CI 0.8119–1.2448, p = 0.9610). There is no detectable association with shot production; the interval does not rule out meaningful effects. The raw-PC1-unit interval is approximately 0.884–1.139, which may explain the difference from the professor’s independently reported interval; his exact scaling is unverified.
+
+Outputs in `outputs/phase3/continuum/`: `pc1_scores.csv`, `pc1_loadings.csv`, `pc1_histogram.png`, `median_split_agreement.csv`, `continuous_shot_regression.csv`, `continuum_report.txt`.
 
 ## 7. Cluster Stability
 
@@ -120,7 +132,7 @@ The two experiments shared 88 corners, of which 87 received equivalent cluster a
 
 Cross-experiment ARI was 0.9545.
 
-The primary experiment demonstrated strong reproducibility. The full-box experiment exhibited greater sensitivity to subsampling and feature scaling.
+The primary partition demonstrated strong reproducibility, but stability cannot distinguish natural clusters from a consistent division of a continuous distribution. The full-box experiment exhibited greater sensitivity to subsampling and feature scaling.
 
 Held-out-match ARI measures agreement with the descriptive reference clustering and should not be interpreted as independent predictive performance.
 
@@ -137,11 +149,13 @@ The spatial visualization pipeline generates:
 - Team-level cluster distributions
 - Cluster stability comparisons
 
-The first two principal components explain approximately 78.49% of total feature variance.
+The original PCA visualization explains approximately 78.49% of feature variance across its first two components. This is separate from the standardized PCA continuum analysis below.
 
-The primary dataset includes 43 national teams. Team distribution visualizations display the 19 teams with at least 10 eligible corners, while the complete team distribution is retained in the corresponding CSV file.
+The primary dataset contains 55 team-tournament combinations; 22 with at least 10 eligible corners are displayed. All combinations are retained in the CSV.
 
 ## 9. Corner Outcome Analysis
+
+The continuous PC1 regression below is the primary spatial outcome analysis. The original cluster comparisons are retained as secondary descriptive analyses.
 
 Spatial cluster assignments were merged with delivery characteristics and reconstructed corner sequence outcomes using `corner_id`.
 
@@ -218,7 +232,7 @@ Required upstream files include:
 Install the required Python dependencies:
 
 ```bash
-pip install numpy pandas matplotlib shapely scikit-learn scipy statsmodels
+python -m pip install -r requirements.txt
 ```
 
 Run the Phase 3 scripts in the following order:
@@ -230,10 +244,14 @@ python cluster_setups.py
 python cluster_stability.py
 python visualize_clusters.py
 python cluster_outcomes.py
+python analyze_setup_continuum.py
 python full_box_outcomes.py
+python analyze_360_selection.py
+python analyze_corner_routines.py
+python interpret_cluster_effect.py
 ```
 
-Run all commands from the repository root.
+Run all commands from the repository root. Alternatively, run `python main.py --phase 3` after the upstream outputs and data are available.
 
 ## 13. Output Structure
 
@@ -252,6 +270,8 @@ outputs/phase3/
 │   ├── full_box_centroids.csv
 │   ├── experiment_summary.csv
 │   └── stability/
+├── continuum/
+├── selection_bias/
 ├── visualizations/
 ├── outcomes/
 │   ├── cluster_outcome_dataset.csv
@@ -317,7 +337,7 @@ Predictive modelling should:
 - Fit preprocessing transformations using training data only.
 - Fit K-means using training data only if cluster membership is included as a predictive feature.
 - Exclude outcome-derived variables from predictive inputs.
-- Clearly define whether prediction occurs before or after observing the corner delivery.
+- Use only information available at the moment of delivery; exclude recorded destination and subsequent events from the primary predictive model.
 
 Existing cluster assignments were generated for descriptive analysis using the complete eligible dataset. They should not be directly reused as independently trained predictive features.
 
@@ -328,7 +348,7 @@ Existing cluster assignments were generated for descriptive analysis using the c
 - Player counts represent observed players rather than guaranteed complete player counts.
 - Freeze frames capture static player positions rather than complete movement trajectories.
 - The clustering analysis is restricted to two international tournaments.
-- Moderate silhouette scores indicate overlap between spatial patterns.
+- Silhouette and stability do not establish natural clusters; the broadly single-peaked PC1 distribution supports a continuum interpretation.
 - The full-box sample contains only 90 corners and one goal-producing corner.
 - Fisher's exact tests, Wilson intervals and chi-square tests do not account for within-match dependence.
 - Sparse categorical counts limit the reliability of some full-box chi-square tests.
@@ -337,9 +357,9 @@ Existing cluster assignments were generated for descriptive analysis using the c
 
 ## 16. Conclusion
 
-Phase 3 identified two reproducible and interpretable spatial corner setups using StatsBomb 360 freeze-frame data.
+Phase 3 identified a main positioning continuum from goal-side to deep central positioning. The original K-means groups approximate a median split (95.71% agreement) and are retained for descriptive comparisons.
 
-Deep central and goal-side central setups exhibit consistent differences in delivery technique and target location. However, neither setup demonstrates a statistically significant advantage in shot production within the analyzed dataset.
+The descriptive groups differ in delivery technique and recorded target location. Continuous PC1 regression found no detectable association with shot production (OR per SD 1.0053, 95% CI 0.8119–1.2448). Meaningful associations are not ruled out.
 
 The findings provide a structured spatial representation of corner setups and a foundation for evaluating the incremental predictive value of spatial features in Phase 4.
 
@@ -362,10 +382,27 @@ Short and straight deliveries collectively accounted for 21.84% of all pass-type
 
 An exploratory chi-square test of independence indicated a statistically significant association between delivery type and inclusion in the clustering sample (p = 1.204 × 10⁻¹³, Cramér's V = 0.248). This test does not account for within-match dependence.
 
-These findings indicate that the primary spatial clustering sample is more representative of conventional inswinging and outswinging deliveries than short-corner routines. Consequently, the identified spatial setups and their associated outcomes should not be generalized to all corner deliveries without acknowledging this limitation. The analysis does not establish the specific cause of the lower retention rate for short corners.
+These findings indicate that the primary spatial clustering sample is more representative of conventional inswinging and outswinging deliveries than short-corner routines. Consequently, the identified spatial setups and their associated outcomes should not be generalized to all corner deliveries without acknowledging this limitation. The stage-specific analysis below identifies missing freeze frames as the primary source of short-corner exclusions; the reason for missing frames is not established.
+
+### Stage-specific retention
+
+| Metric | Short | Other deliveries |
+|---|---:|---:|
+| All pass corners | 192 | 838 |
+| Freeze frames available | 52 (27.08%) | 506 (60.38%) |
+| Overall visibility eligible | 48 | 486 |
+| Final spatially eligible | 46 | 467 |
+| Final eligibility given frame | 88.46% | 92.29% |
+
+Of 146 excluded short corners, 140 (95.89%) lacked a freeze frame, four failed overall visibility and two failed the final visibility requirement. Missing frames, rather than visibility filtering, are the primary source of underrepresentation. Broadcast close-ups of the taker are a possible explanation, but footage was not examined. Spatial findings are conditional on availability and eligibility.
+
+![Stage retention](outputs/phase3/selection_bias/stage_retention_rates.png)
 
 ### Generated Outputs
 
+- `outputs/phase3/selection_bias/stage_retention_rates.csv`
+- `outputs/phase3/selection_bias/short_vs_other_retention.csv`
+- `outputs/phase3/selection_bias/stage_retention_rates.png`
 - `outputs/phase3/selection_bias/sample_flow.csv`
 - `outputs/phase3/selection_bias/delivery_counts_by_stage.csv`
 - `outputs/phase3/selection_bias/delivery_percentages_by_stage.csv`
@@ -382,7 +419,7 @@ python3 analyze_360_selection.py
 
 ## Combined Spatial Setup and Delivery Analysis
 
-To investigate whether combining spatial setups with delivery characteristics reveals additional tactical patterns, we examined four corner routines formed by combining the two identified spatial clusters (Deep central and Goal-side central) with inswinging and outswinging deliveries.
+To investigate whether combining spatial setups with delivery characteristics reveals additional tactical patterns, we examined four corner routines formed by combining the two descriptive spatial groups (Deep central and Goal-side central) with inswinging and outswinging deliveries.
 
 The analysis included 449 of the 513 clustered corners (87.52%). Short and straight deliveries were excluded from this comparison.
 
@@ -399,7 +436,7 @@ The Goal-side central outswinging routine produced the highest observed shot rat
 
 These findings suggest that combining spatial positioning and delivery characteristics provides a more detailed description of corner routines. Nevertheless, the wide confidence intervals and relatively small subgroup sample sizes prevent strong conclusions about the superiority of individual routines. The analysis is exploratory and does not formally test an interaction between spatial setup and delivery type. Furthermore, the Wilson confidence intervals do not account for within-match dependence.
 
-The results provide additional descriptive information that can support the team-specific scouting dossiers.
+The results provide additional descriptive information that can support the team-specific tournament profiles.
 
 ### Generated Outputs
 

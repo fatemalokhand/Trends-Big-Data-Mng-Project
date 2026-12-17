@@ -1,0 +1,30 @@
+Corners: 513
+PC1 explained variance: 35.64%
+Median split agreement: 491/513 (95.71%)
+Median ties: 1
+Adjusted OR per SD: 1.0053 (95% CI 0.8119–1.2448), p=0.9610
+Matches: 111
+
+                 Generalized Linear Model Regression Results                  
+==============================================================================
+Dep. Variable:                   shot   No. Observations:                  513
+Model:                            GLM   Df Residuals:                      505
+Model Family:                Binomial   Df Model:                            7
+Link Function:                  Logit   Scale:                          1.0000
+Method:                          IRLS   Log-Likelihood:                -315.99
+Date:                Wed, 16 Dec 2026   Deviance:                       631.98
+Time:                        18:57:24   Pearson chi2:                     513.
+No. Iterations:                     4   Pseudo R-squ. (CS):           0.009245
+Covariance Type:              cluster                                         
+====================================================================================================
+                                       coef    std err          z      P>|z|      [0.025      0.975]
+----------------------------------------------------------------------------------------------------
+Intercept                           -1.0029      0.280     -3.579      0.000      -1.552      -0.454
+C(competition)[T.World Cup 2022]    -0.1489      0.208     -0.716      0.474      -0.557       0.259
+C(delivery_type)[T.outswinging]      0.3269      0.225      1.452      0.146      -0.114       0.768
+C(delivery_type)[T.short]            0.0139      0.359      0.039      0.969      -0.690       0.718
+C(delivery_type)[T.straight]        -0.2983      0.662     -0.451      0.652      -1.595       0.998
+C(score_state)[T.level]              0.2272      0.267      0.851      0.395      -0.296       0.751
+C(score_state)[T.trailing]           0.1530      0.302      0.507      0.612      -0.439       0.745
+pc1_sd                               0.0053      0.109      0.049      0.961      -0.208       0.219
+====================================================================================================

@@ -1,0 +1,514 @@
+corner_id,competition,match_id,cluster,cluster_name,pc1_sd,median_group,agrees_with_kmeans,shot
+World Cup 2022_3857254_520755b6-bb38-4271-932d-826ea2a910f6,World Cup 2022,3857254,1,Goal-side central,0.04031428876239499,Deep central,False,1
+World Cup 2022_3857254_5124ed2b-b7e5-4e48-9535-a3571d84cd9c,World Cup 2022,3857254,0,Deep central,0.9310652310041486,Deep central,True,1
+World Cup 2022_3857254_1f4652a6-4d34-4f51-835d-3cb7432273ba,World Cup 2022,3857254,0,Deep central,0.8485366901773086,Deep central,True,1
+World Cup 2022_3857254_b79a8b90-150f-414b-a779-d779658d0c23,World Cup 2022,3857254,0,Deep central,0.7503613105186155,Deep central,True,1
+World Cup 2022_3857254_963dabe7-3a7d-479d-8e8c-4cb14b6a9431,World Cup 2022,3857254,0,Deep central,0.5206848621933431,Deep central,True,0
+World Cup 2022_3857254_b3de20a5-cd2f-4e46-aef5-0aaeb79b00ab,World Cup 2022,3857254,0,Deep central,0.9525251194886671,Deep central,True,1
+World Cup 2022_3857254_89c41538-c281-4aa2-b63c-ed835917cff5,World Cup 2022,3857254,1,Goal-side central,-0.49983938544046635,Goal-side central,True,0
+World Cup 2022_3857256_7e540ecb-50dd-4c63-91da-039187890aad,World Cup 2022,3857256,1,Goal-side central,-0.21597698535089124,Goal-side central,True,1
+World Cup 2022_3857256_06afd73c-8db5-4252-b997-a31b675948d9,World Cup 2022,3857256,0,Deep central,0.5457748854974521,Deep central,True,0
+World Cup 2022_3857257_d998ef81-7440-4a5c-9a22-679ed3bfe958,World Cup 2022,3857257,1,Goal-side central,-0.7249895174663885,Goal-side central,True,0
+World Cup 2022_3857257_8aa2a77c-d40d-4e72-8aaa-16f976f8562c,World Cup 2022,3857257,0,Deep central,1.110790682815872,Deep central,True,0
+World Cup 2022_3857257_482f4abd-2dea-42f1-a7c7-aa296df55b77,World Cup 2022,3857257,1,Goal-side central,-0.1275543287285046,Goal-side central,True,1
+World Cup 2022_3857257_21369a54-eb5f-4125-85a7-a15e9d2926cf,World Cup 2022,3857257,1,Goal-side central,-0.34794289807677575,Goal-side central,True,0
+World Cup 2022_3857257_a1b3e765-711a-4d06-9532-07cf6058e72c,World Cup 2022,3857257,0,Deep central,0.44067411163272413,Deep central,True,0
+World Cup 2022_3857257_00c74d1d-5860-4013-ac8d-a40f29c3aef4,World Cup 2022,3857257,1,Goal-side central,-0.6419518068647799,Goal-side central,True,0
+World Cup 2022_3857257_676ccaf8-9bc0-4203-b079-22b8456cce08,World Cup 2022,3857257,1,Goal-side central,-0.1275543287285046,Goal-side central,True,1
+World Cup 2022_3857258_2a6fc6b8-c80a-4ee4-9088-c3f2a2e1ae1b,World Cup 2022,3857258,1,Goal-side central,-0.6420930042878065,Goal-side central,True,1
+World Cup 2022_3857258_1830c9d0-4f6a-4197-8933-4ccca87a1feb,World Cup 2022,3857258,1,Goal-side central,-0.3315471756804872,Goal-side central,True,0
+World Cup 2022_3857260_b5104e25-196e-49f6-a737-d93907d57e21,World Cup 2022,3857260,1,Goal-side central,-1.3050900268135148,Goal-side central,True,1
+World Cup 2022_3857260_457c3c64-e6d2-42ad-97b3-5450fd9ddb00,World Cup 2022,3857260,0,Deep central,0.45749342629809203,Deep central,True,1
+World Cup 2022_3857260_39aa82cc-ac9a-4601-b29c-753d35affbff,World Cup 2022,3857260,1,Goal-side central,-0.2218424211323268,Goal-side central,True,1
+World Cup 2022_3857261_58b3a6ed-dddb-47dd-8c6a-ea22a8ddc316,World Cup 2022,3857261,1,Goal-side central,-0.7217768744235797,Goal-side central,True,0
+World Cup 2022_3857262_45c564f6-9e96-4d72-988a-34f2a12c3b17,World Cup 2022,3857262,1,Goal-side central,-0.5428576662045138,Goal-side central,True,1
+World Cup 2022_3857262_416c9430-448a-479a-a098-bd14ed9698ae,World Cup 2022,3857262,1,Goal-side central,-0.4365067521221889,Goal-side central,True,0
+World Cup 2022_3857262_eb0cbf9c-21ff-426c-8eb8-65c1cbd39ce2,World Cup 2022,3857262,0,Deep central,0.37814884849995,Deep central,True,1
+World Cup 2022_3857262_336f0532-2597-4441-8378-c53e3aa87ace,World Cup 2022,3857262,0,Deep central,0.10350572465764594,Deep central,True,0
+World Cup 2022_3857262_a7b5111f-96a3-441c-bffd-c71ad0e4b4b9,World Cup 2022,3857262,1,Goal-side central,-0.03959805246153673,Goal-side central,True,0
+World Cup 2022_3857262_fa70ca3a-7d9e-46e6-a19c-c5b657e3c6a4,World Cup 2022,3857262,1,Goal-side central,-0.5789015683925555,Goal-side central,True,0
+World Cup 2022_3857263_51d5ec95-c8c4-4cd9-930d-6aa9b3266cbb,World Cup 2022,3857263,1,Goal-side central,-0.40046284993414727,Goal-side central,True,0
+World Cup 2022_3857263_16cc037e-fe79-4ab1-883f-e52ee5ee9fa6,World Cup 2022,3857263,1,Goal-side central,-0.03753826689248311,Deep central,False,1
+World Cup 2022_3857263_cd38abcd-6ead-4d19-95bd-f43e4d494322,World Cup 2022,3857263,1,Goal-side central,-0.6117733404581739,Goal-side central,True,0
+World Cup 2022_3857263_c65c1cf1-608e-482f-9a00-4383bc013889,World Cup 2022,3857263,0,Deep central,1.0106281122814214,Deep central,True,0
+World Cup 2022_3857263_ea69a48c-22be-455f-baf4-57a42b56e3e8,World Cup 2022,3857263,1,Goal-side central,-0.652711531297308,Goal-side central,True,0
+World Cup 2022_3857263_6f226392-2e6a-4d1a-b8f8-1e40ce6eeed1,World Cup 2022,3857263,1,Goal-side central,-0.6117733404581739,Goal-side central,True,0
+World Cup 2022_3857264_32354b3c-2b05-4da3-b36b-e9fca73bba15,World Cup 2022,3857264,1,Goal-side central,-1.0606168979282318,Goal-side central,True,0
+World Cup 2022_3857264_7d3c6d2e-8543-429b-9454-f26bc69f8091,World Cup 2022,3857264,1,Goal-side central,-1.3104749728342928,Goal-side central,True,0
+World Cup 2022_3857264_a35137cb-7f0e-43a4-81d5-fbd6c0354540,World Cup 2022,3857264,0,Deep central,0.44653954741415974,Deep central,True,0
+World Cup 2022_3857264_03d40678-9298-45bd-8af1-df721e653ed0,World Cup 2022,3857264,0,Deep central,0.7934521859759592,Deep central,True,0
+World Cup 2022_3857265_d716e3c3-ac55-400a-a132-98e04f13015f,World Cup 2022,3857265,1,Goal-side central,-1.1646053272395904,Goal-side central,True,1
+World Cup 2022_3857265_11adb2da-3d2a-4d21-98a7-0073fd991186,World Cup 2022,3857265,1,Goal-side central,-1.4924656266731409,Goal-side central,True,0
+World Cup 2022_3857265_2231d2df-f7c1-49dd-bff6-70f99e46b723,World Cup 2022,3857265,1,Goal-side central,-1.4565629219081262,Goal-side central,True,0
+World Cup 2022_3857265_9721ede2-0949-4dc7-b456-924a138be6f3,World Cup 2022,3857265,1,Goal-side central,-0.9059234466692045,Goal-side central,True,0
+World Cup 2022_3857265_5f30b052-52ca-42ed-8ac6-a3ce5f0dfe5a,World Cup 2022,3857265,1,Goal-side central,-0.46058284020961576,Goal-side central,True,0
+World Cup 2022_3857265_84cff41b-bb2e-4f76-a39e-fe020b19fc87,World Cup 2022,3857265,1,Goal-side central,-0.6119145378812003,Goal-side central,True,0
+World Cup 2022_3857265_6cfe81a9-64c7-4f7f-aeee-44845ff65d91,World Cup 2022,3857265,1,Goal-side central,-1.7669590816428336,Goal-side central,True,0
+World Cup 2022_3857265_ea329eda-e44a-4826-8ea3-96a6c90ee2a7,World Cup 2022,3857265,1,Goal-side central,-0.5488642994089759,Goal-side central,True,0
+World Cup 2022_3857265_9ec92f86-6f23-4f83-bd23-b9dd431dce4e,World Cup 2022,3857265,1,Goal-side central,-1.1871409671417603,Goal-side central,True,0
+World Cup 2022_3857266_ada43ca3-043a-4fd4-9a9a-677af1cccbf8,World Cup 2022,3857266,1,Goal-side central,0.083756161795522,Deep central,False,0
+World Cup 2022_3857266_361dc7f2-d444-4d05-9607-6431df50e029,World Cup 2022,3857266,0,Deep central,1.0899726900795634,Deep central,True,1
+World Cup 2022_3857267_523f7ed6-150d-47f1-90cb-2ddd449e80d7,World Cup 2022,3857267,0,Deep central,0.1560256765150175,Deep central,True,1
+World Cup 2022_3857267_bf8f6809-5856-413c-8482-def613e045d6,World Cup 2022,3857267,1,Goal-side central,-0.05849745705181808,Goal-side central,True,0
+World Cup 2022_3857268_f6784991-24b1-40f9-9145-588486ded31c,World Cup 2022,3857268,1,Goal-side central,-0.1966112004051911,Goal-side central,True,1
+World Cup 2022_3857268_be1613bf-a501-41c3-bcc0-bd5d645ce1a6,World Cup 2022,3857268,1,Goal-side central,-0.14180909104989467,Goal-side central,True,0
+World Cup 2022_3857268_74754f06-21c2-4f71-95c4-5f5fe5566c4b,World Cup 2022,3857268,0,Deep central,0.4557588236614307,Deep central,True,0
+World Cup 2022_3857268_9d2abcb7-8f71-4cd0-bdeb-d16e932f1987,World Cup 2022,3857268,0,Deep central,1.030135094650148,Deep central,True,0
+World Cup 2022_3857268_93f57935-cbda-44e4-a25c-c57b684efc07,World Cup 2022,3857268,1,Goal-side central,-0.4363655546991624,Goal-side central,True,0
+World Cup 2022_3857268_c747f510-26df-455c-bafa-95a698e272bd,World Cup 2022,3857268,0,Deep central,0.5921470067273353,Deep central,True,1
+World Cup 2022_3857269_7900ae2a-8d59-48b0-b8cb-f1b174eea581,World Cup 2022,3857269,1,Goal-side central,-1.6572464139730658,Goal-side central,True,1
+World Cup 2022_3857269_1198b1e5-8223-4723-bad6-940913ce6d45,World Cup 2022,3857269,0,Deep central,0.2213894153882374,Deep central,True,1
+World Cup 2022_3857269_90de6992-0f7f-4af5-bc6b-85faa2e10c33,World Cup 2022,3857269,0,Deep central,-0.009419586054930738,Deep central,True,0
+World Cup 2022_3857269_01eab1a2-ca7d-44d0-a701-81e870f4b6e9,World Cup 2022,3857269,0,Deep central,0.1037881195036989,Deep central,True,0
+World Cup 2022_3857269_3cbbe29a-fdb6-42dd-b5fa-cb5e8ce5c69f,World Cup 2022,3857269,1,Goal-side central,-1.3376225065415024,Goal-side central,True,0
+World Cup 2022_3857269_6d787c5f-c6e5-4a97-a3ad-aaef41273863,World Cup 2022,3857269,1,Goal-side central,-0.9057822492461781,Goal-side central,True,1
+World Cup 2022_3857269_3404cae0-0c29-489b-abce-4d5071f29d61,World Cup 2022,3857269,1,Goal-side central,-0.6527200027468931,Goal-side central,True,1
+World Cup 2022_3857269_7205faa6-af45-408f-a3ca-bd47316c866e,World Cup 2022,3857269,1,Goal-side central,-0.08280144532779568,Goal-side central,True,0
+World Cup 2022_3857270_c90ff546-0af2-457b-9c6b-ff5f75c524e5,World Cup 2022,3857270,1,Goal-side central,-0.6944717587221515,Goal-side central,True,1
+World Cup 2022_3857270_95b0ed68-e7fd-4a88-a307-e9a843fcb752,World Cup 2022,3857270,0,Deep central,0.697106583169037,Deep central,True,0
+World Cup 2022_3857270_745ed5bb-6a1b-412d-aaac-e1da39c96108,World Cup 2022,3857270,0,Deep central,0.9176363499403345,Deep central,True,0
+World Cup 2022_3857270_c1444c9b-f50d-485b-b177-639ebff679d9,World Cup 2022,3857270,1,Goal-side central,-0.30150990669690775,Goal-side central,True,0
+World Cup 2022_3857271_844b78ed-6fca-4c89-9351-8fe542e0ef8e,World Cup 2022,3857271,1,Goal-side central,-0.1275543287285046,Goal-side central,True,0
+World Cup 2022_3857271_f93dcd67-3308-45cc-8321-5be030624d58,World Cup 2022,3857271,0,Deep central,0.38670195198474433,Deep central,True,1
+World Cup 2022_3857271_2898bf75-5af5-43e3-bf56-4126f5ccefa4,World Cup 2022,3857271,0,Deep central,0.818683406703095,Deep central,True,0
+World Cup 2022_3857271_9b75afb2-328c-4481-a2d0-17b4ad30758f,World Cup 2022,3857271,1,Goal-side central,-0.18007428058587613,Goal-side central,True,0
+World Cup 2022_3857271_16b024ed-4cd8-4753-922f-e84779b61213,World Cup 2022,3857271,1,Goal-side central,0.023777368943080055,Deep central,False,0
+World Cup 2022_3857272_a6d1a7fd-f12c-41ca-9c5b-3f1d0f6b3725,World Cup 2022,3857272,0,Deep central,3.203119125137087,Deep central,True,0
+World Cup 2022_3857272_311746e3-8809-463f-8cd8-3117c900bfc4,World Cup 2022,3857272,1,Goal-side central,-0.6778015546014172,Goal-side central,True,0
+World Cup 2022_3857272_1d3d380e-7c90-4476-bc73-8b4732deeeb7,World Cup 2022,3857272,0,Deep central,0.7496265350264084,Deep central,True,0
+World Cup 2022_3857272_3fbd8b63-d88e-490c-83e4-d1c3051762c4,World Cup 2022,3857272,0,Deep central,0.16617218521344665,Deep central,True,0
+World Cup 2022_3857272_7fe0b3db-1e8e-4cce-bb19-5b8157e67e2b,World Cup 2022,3857272,0,Deep central,1.3929184802687857,Deep central,True,0
+World Cup 2022_3857272_be51da35-c2e3-4c79-a73a-496c00dc86a8,World Cup 2022,3857272,0,Deep central,-0.045322290819945835,Goal-side central,False,1
+World Cup 2022_3857273_16e6f1df-32b6-4ac9-8207-fd6beccd297c,World Cup 2022,3857273,1,Goal-side central,-0.24898995483953618,Goal-side central,True,0
+World Cup 2022_3857273_f7903978-7638-4ff1-9dcb-761774a81b04,World Cup 2022,3857273,1,Goal-side central,-0.9913760407421796,Goal-side central,True,0
+World Cup 2022_3857273_e0a093ea-1cce-4471-9808-71660dfa2292,World Cup 2022,3857273,0,Deep central,1.3929184802687857,Deep central,True,0
+World Cup 2022_3857273_c89381ec-e3c8-4235-b4fc-2e510ca8db4f,World Cup 2022,3857273,0,Deep central,1.9671535538344769,Deep central,True,0
+World Cup 2022_3857273_9585e42d-04c7-4e63-a7fb-8bec71077b27,World Cup 2022,3857273,0,Deep central,0.18699017794975514,Deep central,True,0
+World Cup 2022_3857273_70f76104-40eb-4f9d-ba05-50087127cfba,World Cup 2022,3857273,0,Deep central,1.198144909564074,Deep central,True,0
+World Cup 2022_3857274_8ea4cd7e-3075-41ea-b00d-e68d6fe9e37b,World Cup 2022,3857274,1,Goal-side central,-0.7017894022941954,Goal-side central,True,1
+World Cup 2022_3857274_ef275e6f-2bff-4431-a3c7-fb4ebd47660b,World Cup 2022,3857274,0,Deep central,1.8938156092407965,Deep central,True,1
+World Cup 2022_3857275_7709f59f-d092-4cf3-b3fc-d3c1bb2ea8c5,World Cup 2022,3857275,0,Deep central,1.5251667878407231,Deep central,True,0
+World Cup 2022_3857275_88efae93-b660-4b65-bdc8-6951851eb384,World Cup 2022,3857275,0,Deep central,1.2798435006835973,Deep central,True,0
+World Cup 2022_3857275_cc0477d8-f477-46f3-9d56-2573394dd2d9,World Cup 2022,3857275,1,Goal-side central,-0.42728747587491783,Goal-side central,True,0
+World Cup 2022_3857275_a031be7e-a312-4636-9360-a74764eb1a32,World Cup 2022,3857275,1,Goal-side central,-0.3582306041982313,Goal-side central,True,1
+World Cup 2022_3857275_d329f136-a86c-4b9c-83dc-68dab9e895ed,World Cup 2022,3857275,0,Deep central,0.6837474314277987,Deep central,True,0
+World Cup 2022_3857276_d89366d1-154f-45f6-89c2-6e4bd007fdbb,World Cup 2022,3857276,1,Goal-side central,-1.5524359480759982,Goal-side central,True,1
+World Cup 2022_3857276_3e12c6b6-6dff-4201-acaf-7368245dc35f,World Cup 2022,3857276,1,Goal-side central,-1.3842849357390457,Goal-side central,True,0
+World Cup 2022_3857276_e7de7604-d0aa-470e-9c66-934051d58ec0,World Cup 2022,3857276,0,Deep central,1.6151828496767449,Deep central,True,1
+World Cup 2022_3857276_ee6a0215-7900-4500-b528-c0a5aa1b90e3,World Cup 2022,3857276,0,Deep central,2.267552873743367,Deep central,True,0
+World Cup 2022_3857276_1091c1d1-80dd-4a8f-adab-ea903c8d94fb,World Cup 2022,3857276,0,Deep central,2.6304774567850306,Deep central,True,0
+World Cup 2022_3857276_3dca6069-de5d-4251-a566-ff80b35d590d,World Cup 2022,3857276,0,Deep central,0.4365342361387571,Deep central,True,0
+World Cup 2022_3857277_d7405e0a-0829-43c5-a17f-bbdb896ced24,World Cup 2022,3857277,0,Deep central,0.9009154446116538,Deep central,True,0
+World Cup 2022_3857277_9da8dbf8-2322-4b6c-8448-77eb8af3004b,World Cup 2022,3857277,0,Deep central,1.292142694000236,Deep central,True,1
+World Cup 2022_3857277_9dff8982-eed9-463f-b704-a7d73c4c3233,World Cup 2022,3857277,1,Goal-side central,-0.2899281456786703,Goal-side central,True,0
+World Cup 2022_3857278_4774da15-2555-4d0e-81a1-4bb9b3d835d2,World Cup 2022,3857278,1,Goal-side central,-0.21597698535089124,Goal-side central,True,1
+World Cup 2022_3857278_5c14ce46-badc-40ec-8f1d-108a9861c1a6,World Cup 2022,3857278,1,Goal-side central,-0.33900601667555763,Goal-side central,True,0
+World Cup 2022_3857278_93bccbec-b019-4122-bf71-7c621403bf85,World Cup 2022,3857278,1,Goal-side central,-0.8534034948118331,Goal-side central,True,0
+World Cup 2022_3857279_b7dec82e-2ec4-41c4-8169-71e98e3f1dcb,World Cup 2022,3857279,1,Goal-side central,-1.5056323214554284,Goal-side central,True,1
+World Cup 2022_3857279_2e0c70d4-62f6-4cd1-991e-f097e3b8859e,World Cup 2022,3857279,0,Deep central,1.6593050035445764,Deep central,True,1
+World Cup 2022_3857279_78817c44-69a6-49eb-ba1b-955e0327d410,World Cup 2022,3857279,0,Deep central,0.23522905689013313,Deep central,True,0
+World Cup 2022_3857280_ebcda4cf-6ebd-48ab-94c0-6cad0de31795,World Cup 2022,3857280,0,Deep central,0.960937025550435,Deep central,True,0
+World Cup 2022_3857280_108819a6-d20e-40a1-8248-796283ce2555,World Cup 2022,3857280,1,Goal-side central,-0.33900601667555763,Goal-side central,True,1
+World Cup 2022_3857280_dfaef8aa-4741-4f12-9136-785acf4208c9,World Cup 2022,3857280,0,Deep central,0.2708065787227559,Deep central,True,0
+World Cup 2022_3857280_e29cf8b8-4a95-4ce4-a4f5-0f68bd73c483,World Cup 2022,3857280,1,Goal-side central,-0.34505543796635907,Goal-side central,True,1
+World Cup 2022_3857280_8f200c4f-f0fc-4ce4-ba6a-1d2b972489e2,World Cup 2022,3857280,1,Goal-side central,-1.3876387762048812,Goal-side central,True,1
+World Cup 2022_3857280_230f6220-fcf0-4d37-bdb9-0e7e0ee00586,World Cup 2022,3857280,1,Goal-side central,-0.1966112004051911,Goal-side central,True,0
+World Cup 2022_3857280_b6a5b6f0-b920-4dff-b392-c4dd52f8fb5c,World Cup 2022,3857280,0,Deep central,1.0299938972271214,Deep central,True,0
+World Cup 2022_3857281_720b873a-d028-48e1-b14e-a61e18749301,World Cup 2022,3857281,1,Goal-side central,-1.7580222002416155,Goal-side central,True,0
+World Cup 2022_3857281_300a4c04-1c2f-473e-a4e5-76ed4bcfd3c1,World Cup 2022,3857281,0,Deep central,1.3927772828457592,Deep central,True,0
+World Cup 2022_3857282_bf796a39-67f1-42ef-bd0b-9a80bc890574,World Cup 2022,3857282,0,Deep central,1.0299938972271214,Deep central,True,0
+World Cup 2022_3857282_63ece371-0be6-4733-9ab7-b96105807d82,World Cup 2022,3857282,0,Deep central,1.1922794737826385,Deep central,True,0
+World Cup 2022_3857282_9feb913a-da75-45b8-846c-60b32ff05def,World Cup 2022,3857282,1,Goal-side central,-0.004525297403838154,Deep central,False,1
+World Cup 2022_3857282_f1407f36-d99c-46a1-80c0-a4bb9f29669f,World Cup 2022,3857282,0,Deep central,0.5264091005517522,Deep central,True,0
+World Cup 2022_3857282_3993c46d-bc51-46cd-842a-0f518137497c,World Cup 2022,3857282,1,Goal-side central,-2.3888198184148037,Goal-side central,True,1
+World Cup 2022_3857282_bb16f080-8f88-41d5-8969-b7b578a4050c,World Cup 2022,3857282,0,Deep central,0.7512199402400433,Deep central,True,0
+World Cup 2022_3857282_6c875d8c-f0a6-4794-b4f8-56e459a5e75d,World Cup 2022,3857282,1,Goal-side central,-0.12769552615153107,Goal-side central,True,1
+World Cup 2022_3857283_244e5da5-e5e7-4080-a634-72d41631ad82,World Cup 2022,3857283,1,Goal-side central,-0.49634434755160434,Goal-side central,True,0
+World Cup 2022_3857283_4b4a345c-96eb-4431-994c-d4ec63ff04a7,World Cup 2022,3857283,1,Goal-side central,-1.442582082983204,Goal-side central,True,1
+World Cup 2022_3857283_f6fbe114-74dd-4c2c-aeb4-373d962de4ef,World Cup 2022,3857283,1,Goal-side central,-2.1382527826599262,Goal-side central,True,0
+World Cup 2022_3857283_497267ac-82df-4ec2-933d-6088fc1da517,World Cup 2022,3857283,0,Deep central,-0.009419586054930738,Deep central,True,1
+World Cup 2022_3857283_03e1f1f4-ab1b-4187-b1c4-45a36519defc,World Cup 2022,3857283,0,Deep central,0.3884365546214056,Deep central,True,1
+World Cup 2022_3857283_ab1b09fc-59c3-4e2c-a947-99b492107ec8,World Cup 2022,3857283,0,Deep central,-0.22701910462947233,Goal-side central,False,0
+World Cup 2022_3857284_69d2199a-086c-4106-884a-2db0617892dc,World Cup 2022,3857284,1,Goal-side central,-0.2683557397852363,Goal-side central,True,1
+World Cup 2022_3857284_df49fd97-a03e-49f8-afa5-ba7e7374a0cd,World Cup 2022,3857284,0,Deep central,0.5097309833094107,Deep central,True,0
+World Cup 2022_3857284_797a2a6c-cbe5-49d9-963d-91d550c5b814,World Cup 2022,3857284,0,Deep central,0.5097309833094107,Deep central,True,0
+World Cup 2022_3857284_1d72bdc6-a4e2-4fed-83c6-f23ae142a5eb,World Cup 2022,3857284,1,Goal-side central,-0.21597698535089124,Goal-side central,True,1
+World Cup 2022_3857284_0d55347f-0d4d-4f74-92dd-30d05ebab85b,World Cup 2022,3857284,0,Deep central,0.9474366763861706,Deep central,True,0
+World Cup 2022_3857284_29bc372b-97d5-4ec6-947f-bc2f8b192045,World Cup 2022,3857284,1,Goal-side central,-0.6370045611853096,Goal-side central,True,0
+World Cup 2022_3857284_4cf029ce-961d-4e1c-85db-d8da69bd1228,World Cup 2022,3857284,0,Deep central,0.5206848621933431,Deep central,True,0
+World Cup 2022_3857284_964ab3f9-9025-4af4-bd1c-bc3a37f9de50,World Cup 2022,3857284,0,Deep central,0.5789290524091236,Deep central,True,0
+World Cup 2022_3857284_7d51a635-9995-4920-b7ee-e0eca505dfbd,World Cup 2022,3857284,1,Goal-side central,-0.21583578792786473,Goal-side central,True,0
+World Cup 2022_3857285_717d6800-ceb8-460e-abb0-9f0907a9f249,World Cup 2022,3857285,0,Deep central,2.1876833206057746,Deep central,True,0
+World Cup 2022_3857285_3b61c202-b667-46eb-8265-0a8972727ea1,World Cup 2022,3857285,0,Deep central,0.39430199040284114,Deep central,True,0
+World Cup 2022_3857285_518d0f83-a51b-4587-a249-c3a52f9ef2ae,World Cup 2022,3857285,0,Deep central,0.31495741260469906,Deep central,True,0
+World Cup 2022_3857285_0970c149-1872-4869-9f1d-aea897314098,World Cup 2022,3857285,0,Deep central,0.31495741260469906,Deep central,True,0
+World Cup 2022_3857285_de64aa86-560b-495e-a088-865dbde2bf77,World Cup 2022,3857285,0,Deep central,0.6778819956463633,Deep central,True,1
+World Cup 2022_3857285_985d0bb9-2128-4a9f-b039-e0323e1df2a2,World Cup 2022,3857285,0,Deep central,0.31495741260469906,Deep central,True,0
+World Cup 2022_3857285_ce07ba68-2b17-4a13-84de-250085405404,World Cup 2022,3857285,0,Deep central,0.29031356109148254,Deep central,True,0
+World Cup 2022_3857286_5e58f444-b57d-4135-a17b-83b97e94ac6b,World Cup 2022,3857286,1,Goal-side central,-0.982297961917935,Goal-side central,True,0
+World Cup 2022_3857286_caed5e8f-182c-4b97-aa09-9eab618524b7,World Cup 2022,3857286,0,Deep central,0.7302607500807083,Deep central,True,1
+World Cup 2022_3857287_d66878bc-2197-4d68-b4ab-9cb479373300,World Cup 2022,3857287,0,Deep central,0.9865520241939946,Deep central,True,0
+World Cup 2022_3857287_76c46084-9b1d-46a1-8388-98fba35c3834,World Cup 2022,3857287,1,Goal-side central,-0.21597698535089124,Goal-side central,True,0
+World Cup 2022_3857287_d183b7b5-0a0b-4a79-b0e5-aeda205aef4c,World Cup 2022,3857287,0,Deep central,0.4903651983637106,Deep central,True,1
+World Cup 2022_3857287_6d932de5-f38f-4cfd-83dd-6899ef9139a0,World Cup 2022,3857287,0,Deep central,1.4688125057568586,Deep central,True,1
+World Cup 2022_3857287_08561bec-352b-4fc1-ab4c-c6d415a07be0,World Cup 2022,3857287,1,Goal-side central,-1.8354909779800699,Goal-side central,True,0
+World Cup 2022_3857288_5102517d-7f06-4533-bc40-33c1c713874b,World Cup 2022,3857288,1,Goal-side central,-1.2028277286892324,Goal-side central,True,1
+World Cup 2022_3857288_db80a95c-a737-4d6e-8817-e5e6aa255bd5,World Cup 2022,3857288,0,Deep central,1.4186746763353715,Deep central,True,0
+World Cup 2022_3857288_ffe801a8-eb76-4c4b-8330-aff6b03ef8f9,World Cup 2022,3857288,0,Deep central,0.30428592856681963,Deep central,True,0
+World Cup 2022_3857289_af630737-cf64-4a1f-bd81-1fe2caf0aae5,World Cup 2022,3857289,1,Goal-side central,-1.0053568796671017,Goal-side central,True,0
+World Cup 2022_3857289_c9fd2c40-0f6c-4902-bf3c-9def1659f492,World Cup 2022,3857289,1,Goal-side central,-1.0247141931632167,Goal-side central,True,0
+World Cup 2022_3857289_ed98c06c-6847-44d4-bb60-107a8064b671,World Cup 2022,3857289,1,Goal-side central,-0.5239582616142325,Goal-side central,True,0
+World Cup 2022_3857289_cf7ff330-bbda-4266-8294-0996fe0b8137,World Cup 2022,3857289,1,Goal-side central,-0.7797831553721,Goal-side central,True,0
+World Cup 2022_3857290_d7ea4634-5caa-48ec-9f01-709d1c034238,World Cup 2022,3857290,0,Deep central,0.2984204927853841,Deep central,True,0
+World Cup 2022_3857290_11d1ff5f-edf1-43fc-8b60-f453a49c76ad,World Cup 2022,3857290,1,Goal-side central,-0.3413764145681313,Goal-side central,True,0
+World Cup 2022_3857290_94bf4e86-7e93-4cf4-9c35-736a82b747be,World Cup 2022,3857290,1,Goal-side central,-1.0797986973645661,Goal-side central,True,0
+World Cup 2022_3857290_91a18acd-92b5-48b9-9bca-cd3323c30ff9,World Cup 2022,3857290,1,Goal-side central,-0.43664794954521535,Goal-side central,True,0
+World Cup 2022_3857290_29ca5116-9c28-4bc0-900c-8ef28e498435,World Cup 2022,3857290,1,Goal-side central,-0.5595357834468553,Goal-side central,True,1
+World Cup 2022_3857290_9c4f92a2-633e-4a6b-a53b-7a9087e2994d,World Cup 2022,3857290,1,Goal-side central,-1.4065381807951625,Goal-side central,True,0
+World Cup 2022_3857290_95dda708-64ce-4c30-97c5-cc03b4996b51,World Cup 2022,3857290,1,Goal-side central,-0.5595357834468553,Goal-side central,True,1
+World Cup 2022_3857290_071c904a-99d0-4b3e-8027-f77f982fd246,World Cup 2022,3857290,1,Goal-side central,-0.11101740890918967,Goal-side central,True,0
+World Cup 2022_3857290_4dc37b0a-075a-4092-b6a0-b85f53145cd1,World Cup 2022,3857290,1,Goal-side central,-0.19675239782821757,Goal-side central,True,0
+World Cup 2022_3857290_eda9e3dc-d5fa-4dad-88ea-9cefdb023f2d,World Cup 2022,3857290,1,Goal-side central,-0.9034197644752117,Goal-side central,True,0
+World Cup 2022_3857290_4bdeadc7-7895-4cff-95d4-9506f3871855,World Cup 2022,3857290,0,Deep central,-0.1127429691966581,Goal-side central,False,0
+World Cup 2022_3857291_864288d8-6f4e-4cd9-8166-c9a720475776,World Cup 2022,3857291,0,Deep central,2.1186264489290876,Deep central,True,0
+World Cup 2022_3857291_a6a650c6-f203-4d6c-96af-bdcccf138956,World Cup 2022,3857291,0,Deep central,1.9071747609820346,Deep central,True,0
+World Cup 2022_3857292_6356fa9f-cdd4-48db-bef7-08b67eaf45d6,World Cup 2022,3857292,1,Goal-side central,-0.25658999325763304,Goal-side central,True,0
+World Cup 2022_3857292_9e2e009d-76f2-4675-98bf-96fcd63891e3,World Cup 2022,3857292,0,Deep central,1.3329396874163437,Deep central,True,0
+World Cup 2022_3857292_9a1c0409-3e94-4a3d-9947-9379b7f448e6,World Cup 2022,3857292,0,Deep central,-0.1743579553490743,Goal-side central,False,0
+World Cup 2022_3857292_b422695f-89a5-41d2-a440-63ade16c9794,World Cup 2022,3857292,1,Goal-side central,0.023777368943080055,Deep central,False,1
+World Cup 2022_3857292_a587685e-3934-4095-8f98-4f5f7695b412,World Cup 2022,3857292,1,Goal-side central,0.023777368943080055,Deep central,False,0
+World Cup 2022_3857292_1e8a797e-9d30-4a99-812f-0db2e2f35ddc,World Cup 2022,3857292,1,Goal-side central,-1.1396362927939816,Goal-side central,True,0
+World Cup 2022_3857292_a2ea3c9e-deff-43e4-b130-00df50430e84,World Cup 2022,3857292,1,Goal-side central,-1.1339120544355727,Goal-side central,True,0
+World Cup 2022_3857293_bb87cbc7-4f25-4c07-a5ba-f772337a3b9e,World Cup 2022,3857293,1,Goal-side central,-0.8323031072294715,Goal-side central,True,0
+World Cup 2022_3857293_7f064a37-3943-41f8-8128-6a4fc502769d,World Cup 2022,3857293,1,Goal-side central,-1.563876511671209,Goal-side central,True,0
+World Cup 2022_3857295_62f81219-11c3-4a6b-8d0f-8582807ecdb8,World Cup 2022,3857295,0,Deep central,0.44989338787999517,Deep central,True,0
+World Cup 2022_3857295_d102523e-8ca4-4582-bfe5-2a675e84e6e1,World Cup 2022,3857295,0,Deep central,1.5442501779403706,Deep central,True,0
+World Cup 2022_3857295_c0af80d1-efb1-4575-a0ba-2df9df8e87ef,World Cup 2022,3857295,0,Deep central,1.1508078361544691,Deep central,True,0
+World Cup 2022_3857296_aec1170e-d899-42f7-b5c5-8eedb6176b87,World Cup 2022,3857296,0,Deep central,0.14694759769077295,Deep central,True,0
+World Cup 2022_3857296_28e674f3-dfce-4afc-9b86-d1965ee635e2,World Cup 2022,3857296,1,Goal-side central,-0.3315471756804872,Goal-side central,True,1
+World Cup 2022_3857296_3ebcb65f-ef56-4edd-bced-04675c5903df,World Cup 2022,3857296,1,Goal-side central,-1.8358832273460786,Goal-side central,True,0
+World Cup 2022_3857297_fb7f40ab-d18e-4ce6-bd6e-e7aa03df3c7d,World Cup 2022,3857297,1,Goal-side central,-0.2906455779770715,Goal-side central,True,0
+World Cup 2022_3857297_71dd7c30-c9bb-4faa-be2d-e12be14e223f,World Cup 2022,3857297,1,Goal-side central,-0.49955699059441333,Goal-side central,True,0
+World Cup 2022_3857297_078d0511-88b9-4888-a911-c34609023c3a,World Cup 2022,3857297,1,Goal-side central,-1.3493820581184846,Goal-side central,True,0
+World Cup 2022_3857297_a00fcd12-ae39-4063-a5af-b40e380e1e60,World Cup 2022,3857297,0,Deep central,-0.177045623052433,Goal-side central,False,0
+World Cup 2022_3857297_f87c0013-41c3-4ee6-b68f-904de33c89b7,World Cup 2022,3857297,0,Deep central,0.4556176262384043,Deep central,True,0
+World Cup 2022_3857297_7a80afdd-7100-464b-9d89-8e4da7a0b30f,World Cup 2022,3857297,0,Deep central,0.960937025550435,Deep central,True,0
+World Cup 2022_3857298_af958908-0a63-4108-a32e-489f45da30b8,World Cup 2022,3857298,0,Deep central,0.9776151427927764,Deep central,True,1
+World Cup 2022_3857298_97c65b5c-8c13-44a5-999c-4d1a1833c4a8,World Cup 2022,3857298,1,Goal-side central,-1.2943218309314017,Goal-side central,True,0
+World Cup 2022_3857298_4965a376-f519-470f-8dad-5f72b66971eb,World Cup 2022,3857298,1,Goal-side central,-0.13677360497577562,Goal-side central,True,0
+World Cup 2022_3857298_6499c970-80c7-468c-aa49-d37d94e9b18c,World Cup 2022,3857298,0,Deep central,0.3674773644620705,Deep central,True,1
+World Cup 2022_3857299_9ae935a1-f36d-4981-894d-bb6cdd6da52f,World Cup 2022,3857299,0,Deep central,1.136546878882458,Deep central,True,1
+World Cup 2022_3857299_e15e8594-b21a-486f-93e3-3f396f8677fb,World Cup 2022,3857299,1,Goal-side central,-0.12596092351486976,Goal-side central,True,0
+World Cup 2022_3857299_bfb3c304-6a18-461d-ab66-a77a57a983c3,World Cup 2022,3857299,0,Deep central,0.20189090446909588,Deep central,True,0
+World Cup 2022_3857299_58577da7-5883-4bfe-84d9-44c1b69a856c,World Cup 2022,3857299,1,Goal-side central,-0.2683557397852363,Goal-side central,True,1
+World Cup 2022_3857299_b1208ad3-4673-44c4-9af7-3d751fe5e8ab,World Cup 2022,3857299,0,Deep central,-0.0627694876196188,Goal-side central,False,0
+World Cup 2022_3857299_0437402b-f1f9-4748-9edb-5ff41011f6c4,World Cup 2022,3857299,1,Goal-side central,-1.6629706523314751,Goal-side central,True,0
+World Cup 2022_3857299_ac579c28-e426-42fd-9c4d-2ab9ce5a4d92,World Cup 2022,3857299,1,Goal-side central,-1.4924571552235562,Goal-side central,True,0
+World Cup 2022_3857299_8c7650b1-bed5-490a-834b-062ac9fc7589,World Cup 2022,3857299,1,Goal-side central,-0.18007428058587613,Goal-side central,True,1
+World Cup 2022_3857299_791471b4-f2c9-4c4a-a2ed-09272dae8fc5,World Cup 2022,3857299,0,Deep central,1.7423427141461856,Deep central,True,0
+World Cup 2022_3857299_e6bb508b-d180-4ddc-9abc-19e27b2192e6,World Cup 2022,3857299,1,Goal-side central,-0.5593945860238289,Goal-side central,True,0
+World Cup 2022_3857300_55e879b1-9c8d-494c-a082-5d0a5bed2679,World Cup 2022,3857300,0,Deep central,0.3426923155258275,Deep central,True,0
+World Cup 2022_3857300_b19969ca-97c1-45e0-8718-2587884245bd,World Cup 2022,3857300,0,Deep central,1.3430349365788485,Deep central,True,0
+World Cup 2022_3857301_418cd105-bac7-4034-b77e-1646acf91e8b,World Cup 2022,3857301,0,Deep central,0.7570853760214789,Deep central,True,1
+World Cup 2022_3857301_1d0e0bf1-65fd-4f18-8b1a-d8eccfcb3dda,World Cup 2022,3857301,0,Deep central,0.1884254302695635,Deep central,True,0
+World Cup 2022_3857301_5f9b57ad-5a52-4c69-b7f2-bde629264802,World Cup 2022,3857301,0,Deep central,0.5262679031287257,Deep central,True,1
+World Cup 2022_3857301_ed5735aa-559e-4010-8df5-d04ef575e306,World Cup 2022,3857301,1,Goal-side central,-0.08280144532779568,Goal-side central,True,0
+World Cup 2022_3857301_97bf8798-0750-404a-9539-9fc3f1c44ff1,World Cup 2022,3857301,1,Goal-side central,-0.5429988636275404,Goal-side central,True,0
+World Cup 2022_3857301_d8dcf119-4191-40a1-81ad-684c264e08cc,World Cup 2022,3857301,1,Goal-side central,-0.8233662258282535,Goal-side central,True,0
+World Cup 2022_3869117_4363c469-114b-44f6-a9cf-322f7e0b6bd9,World Cup 2022,3869117,0,Deep central,0.246041738351039,Deep central,True,0
+World Cup 2022_3869117_675967eb-d7e5-42f9-a375-1e35eb009c40,World Cup 2022,3869117,0,Deep central,0.5738935663350047,Deep central,True,0
+World Cup 2022_3869117_0ba29580-e824-42f4-a639-17c02486facb,World Cup 2022,3869117,0,Deep central,1.2162143644470391,Deep central,True,1
+World Cup 2022_3869117_01160c93-450a-4715-b0b7-0ec753c30e67,World Cup 2022,3869117,0,Deep central,2.045288504335408,Deep central,True,1
+World Cup 2022_3869117_1d868cd5-059c-4c4d-9f67-6a63e09aa8a7,World Cup 2022,3869117,0,Deep central,1.6043701682158387,Deep central,True,0
+World Cup 2022_3869117_27bad6aa-4bef-445c-ac38-b320f7be50fd,World Cup 2022,3869117,0,Deep central,-0.06939837890737269,Goal-side central,False,1
+World Cup 2022_3869118_610164af-2cda-49e9-9556-47da23d19b2a,World Cup 2022,3869118,0,Deep central,0.5264091005517522,Deep central,True,0
+World Cup 2022_3869118_64c756f8-737b-4430-986d-3aff0c79d1b8,World Cup 2022,3869118,0,Deep central,1.1814667923217326,Deep central,True,0
+World Cup 2022_3869118_cd9e2c63-9b95-41ad-876e-243fa85a1e63,World Cup 2022,3869118,1,Goal-side central,-0.1966112004051911,Goal-side central,True,0
+World Cup 2022_3869151_a63531c7-9c85-441a-aad3-84f447bbf5b8,World Cup 2022,3869151,1,Goal-side central,0.031377407361176925,Deep central,False,0
+World Cup 2022_3869151_6a1043ea-3e5b-455b-8756-383fd7c690ff,World Cup 2022,3869151,0,Deep central,1.0408065786880274,Deep central,True,1
+World Cup 2022_3869152_f39afed7-32eb-4384-a8f9-d29bb3b64e99,World Cup 2022,3869152,0,Deep central,0.5621706078937407,Deep central,True,0
+World Cup 2022_3869152_615cd23a-63d9-4c6d-8f34-c795a2060392,World Cup 2022,3869152,0,Deep central,0.7959637812915594,Deep central,True,1
+World Cup 2022_3869152_9bc25dba-c010-4898-af31-32383fb8d366,World Cup 2022,3869152,1,Goal-side central,-0.5986066456758868,Goal-side central,True,0
+World Cup 2022_3869152_eee1d5cc-932d-4f3a-a11f-75e2c424e8db,World Cup 2022,3869152,1,Goal-side central,-0.6312803228269005,Goal-side central,True,0
+World Cup 2022_3869219_f340d2f3-fc2f-4f0a-823a-02555dd29b47,World Cup 2022,3869219,1,Goal-side central,-1.3468417827887733,Goal-side central,True,0
+World Cup 2022_3869219_ffb6f22a-afcd-49a3-a8e6-296e955f87fc,World Cup 2022,3869219,1,Goal-side central,-1.926801094712873,Goal-side central,True,0
+World Cup 2022_3869219_cc6f871e-b2fd-45df-b94e-ed7ff7d4a6f4,World Cup 2022,3869219,1,Goal-side central,-1.4949608374175487,Goal-side central,True,0
+World Cup 2022_3869219_6090514b-4f4e-4c5d-b62a-3aab4c5a90be,World Cup 2022,3869219,0,Deep central,1.4943666342504331,Deep central,True,0
+World Cup 2022_3869219_4ec1923e-b623-4d2b-bfbd-3762cf15e255,World Cup 2022,3869219,1,Goal-side central,-0.9748391209228646,Goal-side central,True,0
+World Cup 2022_3869219_9d5c65f2-64b3-4422-bbbb-f5c0bd970e39,World Cup 2022,3869219,0,Deep central,0.23522905689013313,Deep central,True,0
+World Cup 2022_3869219_08c594ef-d0b2-454a-b54b-b8e63519673f,World Cup 2022,3869219,1,Goal-side central,-1.2836503468935223,Goal-side central,True,1
+World Cup 2022_3869219_56ffdf03-bae3-4764-bf62-4d647c4b8715,World Cup 2022,3869219,0,Deep central,0.45749342629809203,Deep central,True,0
+World Cup 2022_3869220_ce71ec34-0aa4-4155-9d9f-885f1f83c96b,World Cup 2022,3869220,0,Deep central,0.18256790760973507,Deep central,True,0
+World Cup 2022_3869220_12ec4f13-1469-47c8-bcc3-bf5620a274bd,World Cup 2022,3869220,1,Goal-side central,-0.4304043738030097,Goal-side central,True,0
+World Cup 2022_3869253_6c15be4d-df9e-4c11-ad20-5e9cd88d0175,World Cup 2022,3869253,0,Deep central,0.25162477928642163,Deep central,True,1
+World Cup 2022_3869253_4e87c206-feb0-4672-bc47-19a2e85f74a4,World Cup 2022,3869253,1,Goal-side central,-1.3433467448999112,Goal-side central,True,0
+World Cup 2022_3869253_be758b5c-4886-4046-9a45-3c529a4748bc,World Cup 2022,3869253,1,Goal-side central,-0.35851299904428424,Goal-side central,True,0
+World Cup 2022_3869253_7dce716d-9d09-4b56-834d-6357fc6d9ce2,World Cup 2022,3869253,1,Goal-side central,-0.5487231019859494,Goal-side central,True,0
+World Cup 2022_3869253_9902c40b-e9d7-4071-8985-e02d9bd7441b,World Cup 2022,3869253,1,Goal-side central,-0.9115064876045871,Goal-side central,True,1
+World Cup 2022_3869254_38acf27c-74fc-4a78-9969-6e42be89811f,World Cup 2022,3869254,1,Goal-side central,-1.505773518878455,Goal-side central,True,0
+World Cup 2022_3869254_1b97f3ce-c6d7-4d54-9f2d-1491a6555071,World Cup 2022,3869254,1,Goal-side central,-0.18007428058587613,Goal-side central,True,1
+World Cup 2022_3869254_9ac1505e-50a3-4959-94b3-d16adb330772,World Cup 2022,3869254,1,Goal-side central,-0.7693940661802735,Goal-side central,True,0
+World Cup 2022_3869254_c953c4aa-70fb-4ce3-b0b3-bd3ef7b85411,World Cup 2022,3869254,1,Goal-side central,-0.3372714140388963,Goal-side central,True,1
+World Cup 2022_3869254_5ca9d28e-5002-46f6-a13a-2fe8ee120a7a,World Cup 2022,3869254,1,Goal-side central,-1.2219111187888798,Goal-side central,True,1
+World Cup 2022_3869254_ca303b42-4668-453f-aae4-89121f1e44c4,World Cup 2022,3869254,1,Goal-side central,-1.6594756144426135,Goal-side central,True,0
+World Cup 2022_3869254_0fdd1313-edc0-42cd-8a91-2ebbdac86135,World Cup 2022,3869254,1,Goal-side central,-0.3639548425566404,Goal-side central,True,0
+World Cup 2022_3869321_f069cf38-3a81-45d6-80d8-56cf96eac05f,World Cup 2022,3869321,0,Deep central,0.8478620459652467,Deep central,True,0
+World Cup 2022_3869321_d355adb4-14da-4ed1-8dbb-971f86e32cf8,World Cup 2022,3869321,1,Goal-side central,-1.1037335880289665,Goal-side central,True,0
+World Cup 2022_3869321_f7a8e5c0-7df2-49ec-814d-80813c89bbaf,World Cup 2022,3869321,0,Deep central,0.941571240604735,Deep central,True,0
+World Cup 2022_3869321_6fc7b2ce-ce6c-40b0-ac2f-b99dc40b0a1a,World Cup 2022,3869321,1,Goal-side central,-0.4274286732979443,Goal-side central,True,0
+World Cup 2022_3869321_098ffe8c-f711-4834-a6b8-ce8e42c2e7a8,World Cup 2022,3869321,1,Goal-side central,-0.28489265960455123,Goal-side central,True,1
+World Cup 2022_3869354_f50a6b1e-3c3a-4001-860b-b8ae1c0173e1,World Cup 2022,3869354,0,Deep central,0.2827135226733857,Deep central,True,0
+World Cup 2022_3869354_6d181696-0259-41b4-81d5-68e3b3390932,World Cup 2022,3869354,1,Goal-side central,-0.1966112004051911,Goal-side central,True,0
+World Cup 2022_3869354_e4847b26-1049-4939-9c88-681f39d4318f,World Cup 2022,3869354,0,Deep central,1.1373159584397894,Deep central,True,0
+World Cup 2022_3869354_ef7f49bc-c22e-4525-ad8d-290778b51125,World Cup 2022,3869354,1,Goal-side central,-0.13341976450994017,Goal-side central,True,1
+World Cup 2022_3869354_60bee122-0eaf-4bd1-8df3-76cc71d471e3,World Cup 2022,3869354,0,Deep central,0.29856169020841056,Deep central,True,0
+World Cup 2022_3869420_530c0ee3-b5d1-408c-9809-34daa3193825,World Cup 2022,3869420,1,Goal-side central,-1.442582082983204,Goal-side central,True,0
+World Cup 2022_3869420_f6d5a755-85a9-4596-8bad-5fbb81250ea6,World Cup 2022,3869420,1,Goal-side central,-1.3401543104216282,Goal-side central,True,0
+World Cup 2022_3869420_bbb6f8bd-5429-49b6-89d6-0faaa5308336,World Cup 2022,3869420,1,Goal-side central,-0.5429988636275404,Goal-side central,True,1
+World Cup 2022_3869420_dc6488ce-ce14-4878-8103-bdaeacd6d275,World Cup 2022,3869420,1,Goal-side central,-2.120664388437227,Goal-side central,True,1
+World Cup 2022_3869420_4556075d-f1b6-4f65-b80c-1e84e7ff6085,World Cup 2022,3869420,1,Goal-side central,-1.7578810028185892,Goal-side central,True,0
+World Cup 2022_3869420_e45cb86d-259c-431f-9259-12e81186857c,World Cup 2022,3869420,1,Goal-side central,-1.7694627638368263,Goal-side central,True,0
+World Cup 2022_3869420_1c6bd271-ff36-4adf-af32-8705891ac2ac,World Cup 2022,3869420,0,Deep central,0.3150986100277255,Deep central,True,1
+World Cup 2022_3869486_9bdfe5f7-cbb9-4caa-9410-03215be255e1,World Cup 2022,3869486,1,Goal-side central,-0.4855316660906984,Goal-side central,True,0
+World Cup 2022_3869486_8709a54e-44b2-4bca-912c-0eb0725a37fc,World Cup 2022,3869486,1,Goal-side central,-1.0247141931632167,Goal-side central,True,1
+World Cup 2022_3869486_b4763cf3-afbb-431f-a915-6bfaafe0e82c,World Cup 2022,3869486,1,Goal-side central,-0.5953776180618855,Goal-side central,True,0
+World Cup 2022_3869486_9b27e143-0968-44a5-bc14-517289ccbe88,World Cup 2022,3869486,0,Deep central,0.5646742900877336,Deep central,True,0
+World Cup 2022_3869519_bc70b10a-3a5b-4178-ac26-71e4af7b4978,World Cup 2022,3869519,0,Deep central,1.0491756966634558,Deep central,True,1
+World Cup 2022_3869519_06f43f7a-a271-4e62-8b39-60b2dae0fab5,World Cup 2022,3869519,0,Deep central,0.5997470451454322,Deep central,True,0
+World Cup 2022_3869519_616bb2ef-95c6-4953-9393-9ed2a43453d0,World Cup 2022,3869519,0,Deep central,0.09456884325642788,Deep central,True,1
+World Cup 2022_3869552_a1fdcc5e-b892-4a54-ac8d-fa50bd5709db,World Cup 2022,3869552,0,Deep central,1.1813255948987063,Deep central,True,1
+World Cup 2022_3869684_8014aa86-0780-463d-8897-165e2ce2e384,World Cup 2022,3869684,0,Deep central,0.46893398989330304,Deep central,True,0
+World Cup 2022_3869684_8be9e3f9-8361-4f58-9efc-0033f4cfa953,World Cup 2022,3869684,1,Goal-side central,-0.46030044536356274,Goal-side central,True,1
+World Cup 2022_3869684_78c557d0-8fda-43d5-a162-a30f213dcd61,World Cup 2022,3869684,0,Deep central,0.39751463344565013,Deep central,True,1
+World Cup 2022_3869684_2c367ce1-d027-4e13-96d0-df21671d92a8,World Cup 2022,3869684,1,Goal-side central,-0.18007428058587613,Goal-side central,True,0
+World Cup 2022_3869684_b7dcf384-1e7a-405a-b31a-a84afdeff21a,World Cup 2022,3869684,0,Deep central,0.353363799563707,Deep central,True,0
+World Cup 2022_3869685_8ac52e2b-edb8-4a74-9b37-77199b6273f3,World Cup 2022,3869685,1,Goal-side central,-0.39725020689133833,Goal-side central,True,0
+World Cup 2022_3869685_23ed67c0-9e72-433c-8ce4-f97e004a074c,World Cup 2022,3869685,1,Goal-side central,-1.2911091878885927,Goal-side central,True,0
+World Cup 2022_3869685_c9b65458-c8c6-48b0-a94d-0b6ca28cfc1b,World Cup 2022,3869685,0,Deep central,1.893956806663823,Deep central,True,1
+World Cup 2022_3869685_3507b909-35f8-46c6-b01a-0b5b578fa5e5,World Cup 2022,3869685,0,Deep central,0.4466807448371862,Deep central,True,0
+World Cup 2022_3869685_226c666c-06d5-436b-992f-b4ba9e81d399,World Cup 2022,3869685,0,Deep central,0.5189502595566817,Deep central,True,0
+Euro 2020_3788741_1358f0bd-80c5-4b41-90cc-268e08c07ddb,Euro 2020,3788741,0,Deep central,0.2652663258737126,Deep central,True,0
+Euro 2020_3788741_07fe4cc0-a5ae-4fe7-aa6c-74daaa445214,Euro 2020,3788741,1,Goal-side central,-0.03767946431550959,Deep central,False,1
+Euro 2020_3788741_595cf99c-2244-43b5-a4ef-a8a705a2d888,Euro 2020,3788741,0,Deep central,0.38656075456171773,Deep central,True,0
+Euro 2020_3788741_3833e165-a584-468f-a086-5980eec69685,Euro 2020,3788741,0,Deep central,0.37748267573747324,Deep central,True,0
+Euro 2020_3788741_b1818e56-21c4-4bf9-9f45-53d9b5f42cd1,Euro 2020,3788741,1,Goal-side central,0.10278829235924472,Deep central,False,1
+Euro 2020_3788742_6a5062fc-c355-412e-ad7e-c07ec565a3f6,Euro 2020,3788742,1,Goal-side central,-1.4533418074157323,Goal-side central,True,0
+Euro 2020_3788742_f39e2e88-2933-4dd6-b4ee-258013330e48,Euro 2020,3788742,1,Goal-side central,-1.4009630529813872,Goal-side central,True,1
+Euro 2020_3788742_2b7b549a-fb3b-4af2-b469-3841bd135a55,Euro 2020,3788742,1,Goal-side central,-2.085732830802555,Goal-side central,True,0
+Euro 2020_3788742_733e6737-1f96-41cb-8dd2-dc7d12cbc1e6,Euro 2020,3788742,1,Goal-side central,-1.5907011376119795,Goal-side central,True,0
+Euro 2020_3788742_86c02f3b-f024-4162-9193-68d85588ceea,Euro 2020,3788742,1,Goal-side central,-0.7708462739708819,Goal-side central,True,0
+Euro 2020_3788742_7a249ab9-dac9-4dba-b105-763c45aeb986,Euro 2020,3788742,1,Goal-side central,-0.3913847711099028,Goal-side central,True,0
+Euro 2020_3788743_447c9ef4-3ff9-41cc-88e4-f2a8b9d408c3,Euro 2020,3788743,1,Goal-side central,-1.3543006237838435,Goal-side central,True,0
+Euro 2020_3788743_ffbef25e-78ce-4ea0-8e14-fe91c1a559b0,Euro 2020,3788743,0,Deep central,1.046672014469463,Deep central,True,0
+Euro 2020_3788743_90c85a2e-8a3d-418d-b49a-a203791b326b,Euro 2020,3788743,1,Goal-side central,-0.8742124451989487,Goal-side central,True,0
+Euro 2020_3788744_76cacd82-1696-45a9-8dcc-71f5d99ee163,Euro 2020,3788744,0,Deep central,1.271482854157754,Deep central,True,1
+Euro 2020_3788744_b35bd028-a8ea-4a78-8ca1-ec4c6c5d973e,Euro 2020,3788744,0,Deep central,0.7585634164276265,Deep central,True,1
+Euro 2020_3788744_be0ca2d4-7614-445d-a34e-22396fce3103,Euro 2020,3788744,0,Deep central,0.9009582326979932,Deep central,True,1
+Euro 2020_3788744_a59d7dbe-3336-4ca7-8e08-12aca3dbc66c,Euro 2020,3788744,0,Deep central,0.5471117284805734,Deep central,True,0
+Euro 2020_3788744_2e238224-470e-4073-8405-cef57dc87542,Euro 2020,3788744,0,Deep central,0.8817336451753195,Deep central,True,0
+Euro 2020_3788744_7b790d13-329a-471a-8440-fed7bfddf9ea,Euro 2020,3788744,0,Deep central,0.7686586655901312,Deep central,True,1
+Euro 2020_3788744_30ce4b82-1b1a-4a82-ab6a-c57d56396449,Euro 2020,3788744,1,Goal-side central,-1.4757362498948756,Goal-side central,True,0
+Euro 2020_3788744_f76c8489-ad13-4a15-a67e-b884349eec1d,Euro 2020,3788744,1,Goal-side central,-0.28406270989723476,Goal-side central,True,0
+Euro 2020_3788746_bf6c9261-840b-4d8f-b7bd-9daa23b5b457,Euro 2020,3788746,1,Goal-side central,-1.4916272055162396,Goal-side central,True,1
+Euro 2020_3788746_7545d8df-3938-4662-b1e0-cf45bb49b338,Euro 2020,3788746,1,Goal-side central,-1.926801094712873,Goal-side central,True,0
+Euro 2020_3788746_39755e7b-b68e-46f4-9fd9-07ac6b41ef2c,Euro 2020,3788746,1,Goal-side central,-0.2659504669279305,Goal-side central,True,0
+Euro 2020_3788747_9af7e2ea-2f31-46b2-b4d3-5a6684b7f9fd,Euro 2020,3788747,1,Goal-side central,-0.39391657499002897,Goal-side central,True,0
+Euro 2020_3788747_c89014ac-fa43-4386-92e2-9b26cd9473ff,Euro 2020,3788747,1,Goal-side central,-1.3950976171999512,Goal-side central,True,1
+Euro 2020_3788747_a292d3a7-a435-437f-b9ca-3c38d1936f9b,Euro 2020,3788747,0,Deep central,0.43592102040465813,Deep central,True,0
+Euro 2020_3788748_9ea92b3f-4adb-41bc-821d-1167fdf9d1ba,Euro 2020,3788748,0,Deep central,1.749836430105988,Deep central,True,0
+Euro 2020_3788748_d8c12aa2-67da-46bd-949c-e1b225b97f38,Euro 2020,3788748,0,Deep central,0.7777452158639607,Deep central,True,0
+Euro 2020_3788748_26e4b754-458b-49dc-8425-207c9096ed25,Euro 2020,3788748,0,Deep central,1.1405286014825986,Deep central,True,0
+Euro 2020_3788748_8dd2bf84-4518-40d2-91ba-a388f610e36c,Euro 2020,3788748,1,Goal-side central,-1.8385196355135132,Goal-side central,True,0
+Euro 2020_3788748_007507c5-7b58-4f06-8f5e-0b2719254385,Euro 2020,3788748,1,Goal-side central,-0.0783437317581759,Goal-side central,True,0
+Euro 2020_3788749_89aa2e1c-c6ef-49b5-add5-eee686ae3722,Euro 2020,3788749,0,Deep central,0.9334643089108333,Deep central,True,0
+Euro 2020_3788749_22e8617b-c948-444b-b234-23b1e3aa5795,Euro 2020,3788749,0,Deep central,0.20189090446909588,Deep central,True,1
+Euro 2020_3788749_28e8ccca-0e55-4264-a59b-37382fb45dae,Euro 2020,3788749,1,Goal-side central,-0.5314171026093029,Goal-side central,True,0
+Euro 2020_3788750_7309b88b-f2a1-40b9-948c-54cf0ab7f167,Euro 2020,3788750,1,Goal-side central,-1.1920150472283269,Goal-side central,True,0
+Euro 2020_3788750_4605b999-91c8-4d56-a5f9-0e938f17b314,Euro 2020,3788750,1,Goal-side central,-0.8617805259088686,Goal-side central,True,1
+Euro 2020_3788750_c78d9842-773c-4b6c-afaa-602885db39bc,Euro 2020,3788750,0,Deep central,1.1563767690176234,Deep central,True,0
+Euro 2020_3788750_381dcc9c-59cc-4a92-be4b-02a4bdfa4280,Euro 2020,3788750,0,Deep central,1.249901976814735,Deep central,True,1
+Euro 2020_3788750_3562ba75-bafc-4b17-a5b6-84500bca45e8,Euro 2020,3788750,1,Goal-side central,-0.49377979520762655,Goal-side central,True,1
+Euro 2020_3788750_e7ff8868-19c2-4d84-9e4e-d6c3ea46bcd5,Euro 2020,3788750,0,Deep central,0.8785210021325104,Deep central,True,1
+Euro 2020_3788751_21d2565c-8f25-4aa6-9754-89076ec1f20a,Euro 2020,3788751,0,Deep central,0.7570853760214789,Deep central,True,1
+Euro 2020_3788751_612abe29-bfca-4c84-baaa-fc490a357d64,Euro 2020,3788751,0,Deep central,1.7364772783647497,Deep central,True,0
+Euro 2020_3788751_655f72d1-fcf8-4ab8-897b-cd6d8d787d95,Euro 2020,3788751,0,Deep central,1.1816079897447591,Deep central,True,0
+Euro 2020_3788751_5084eb67-ca4d-49c8-965b-68c24315a577,Euro 2020,3788751,0,Deep central,1.0931853331223724,Deep central,True,0
+Euro 2020_3788751_f569c190-c4c4-4ec7-908b-808722e708ce,Euro 2020,3788751,0,Deep central,1.1290880378873875,Deep central,True,1
+Euro 2020_3788751_8823e61a-7485-4bf4-b216-fa3b72accac5,Euro 2020,3788751,0,Deep central,0.955901539476316,Deep central,True,0
+Euro 2020_3788751_877acd24-9f0b-441b-bc1a-833f33ad149a,Euro 2020,3788751,1,Goal-side central,-0.9441965493267933,Goal-side central,True,0
+Euro 2020_3788752_f507d81e-ccfe-4dea-874a-f8b6f7819fe6,Euro 2020,3788752,0,Deep central,0.6013662829746064,Deep central,True,0
+Euro 2020_3788752_e0e9a056-62b4-4a6d-89c7-26764003a0ec,Euro 2020,3788752,0,Deep central,0.8128179709216594,Deep central,True,0
+Euro 2020_3788752_eb2bb669-6619-4e04-a052-7cce414d2ace,Euro 2020,3788752,0,Deep central,0.4857960926450103,Deep central,True,0
+Euro 2020_3788753_cb118979-b508-4b13-96d0-81b5d4dc14c6,Euro 2020,3788753,0,Deep central,1.2522582666350806,Deep central,True,0
+Euro 2020_3788753_15f8d998-f9fc-4cc7-8da2-9ad3132263d2,Euro 2020,3788753,0,Deep central,1.024128461445686,Deep central,True,1
+Euro 2020_3788753_0d1e15a7-a719-4491-a091-92447454c6bf,Euro 2020,3788753,0,Deep central,0.3252451187261545,Deep central,True,0
+Euro 2020_3788754_0d652732-f6c6-46b9-ba7f-ba895a4527cc,Euro 2020,3788754,0,Deep central,1.2805609329819987,Deep central,True,0
+Euro 2020_3788754_f208f8fc-576b-47c9-a609-8c6d90590683,Euro 2020,3788754,1,Goal-side central,0.2849201436211195,Deep central,False,0
+Euro 2020_3788754_21d328a2-244f-4b14-ba31-1582d15568d9,Euro 2020,3788754,0,Deep central,0.6447278287346917,Deep central,True,0
+Euro 2020_3788754_669397be-1e73-4d3f-b95b-92c917bc90a2,Euro 2020,3788754,1,Goal-side central,-2.1023500778949114,Goal-side central,True,0
+Euro 2020_3788754_9ace18e3-495b-4f32-ab42-fed1bb40d6d3,Euro 2020,3788754,1,Goal-side central,-1.3950976171999512,Goal-side central,True,1
+Euro 2020_3788755_9a3b00ef-66ac-4d2c-ac67-dd27b08e41ba,Euro 2020,3788755,1,Goal-side central,-0.9748391209228646,Goal-side central,True,1
+Euro 2020_3788755_913c6f38-a56f-4f16-8333-979ac017b549,Euro 2020,3788755,0,Deep central,0.9776151427927764,Deep central,True,1
+Euro 2020_3788755_6bf2688c-852c-487b-8db9-138ab36a74e6,Euro 2020,3788755,0,Deep central,1.4094554000881008,Deep central,True,0
+Euro 2020_3788755_fe56afc8-9bef-4333-8a85-701cc97d5518,Euro 2020,3788755,0,Deep central,0.086968804838331,Deep central,True,0
+Euro 2020_3788755_36bcb92f-3f7d-4742-a486-c19358c7864b,Euro 2020,3788755,1,Goal-side central,-1.1861496114468912,Goal-side central,True,1
+Euro 2020_3788755_fadc0426-f542-4894-b573-fb513c96e612,Euro 2020,3788755,0,Deep central,0.5547117668986703,Deep central,True,0
+Euro 2020_3788755_e7bea4ee-aab8-4ecf-9cc7-f7c6ac4055a3,Euro 2020,3788755,0,Deep central,0.6581324327842393,Deep central,True,0
+Euro 2020_3788756_4002618b-9586-4e8c-b827-23d199bd2ffe,Euro 2020,3788756,1,Goal-side central,-0.735268752138259,Goal-side central,True,0
+Euro 2020_3788757_ac0c816c-6627-4450-97ca-53e46abeadff,Euro 2020,3788757,1,Goal-side central,-0.11688284469062517,Goal-side central,True,0
+Euro 2020_3788757_e33105b7-06ed-406b-ac9c-eb1b8fa5c7d2,Euro 2020,3788757,1,Goal-side central,-0.7633874329758115,Goal-side central,True,0
+Euro 2020_3788757_aea489cd-38aa-48fa-b6d6-1d5d006e2eec,Euro 2020,3788757,1,Goal-side central,-1.0437547951765247,Goal-side central,True,0
+Euro 2020_3788757_804d8d43-324f-463e-b065-6789dfaaeabb,Euro 2020,3788757,0,Deep central,0.9469561866255127,Deep central,True,0
+Euro 2020_3788758_4e34a465-db3b-4c26-8fad-7b3971d9a0b8,Euro 2020,3788758,1,Goal-side central,-0.6636654101812404,Goal-side central,True,0
+Euro 2020_3788758_406547dc-db9c-4902-a9d0-1f26a3bef0d9,Euro 2020,3788758,1,Goal-side central,-0.13327856708691374,Goal-side central,True,0
+Euro 2020_3788759_79a05091-f3b0-49b9-ac9b-1557a835dd7b,Euro 2020,3788759,0,Deep central,1.4210371611063382,Deep central,True,1
+Euro 2020_3788759_58ce3d6a-9c75-4ffc-a88c-09a9981fab29,Euro 2020,3788759,0,Deep central,0.7777452158639607,Deep central,True,0
+Euro 2020_3788759_180e701e-c314-495d-a3e5-c40a250c4c40,Euro 2020,3788759,1,Goal-side central,-1.2718846003659192,Goal-side central,True,0
+Euro 2020_3788759_9ab79462-11c1-4403-a4bc-e08132f05652,Euro 2020,3788759,0,Deep central,0.21668530853014234,Deep central,True,0
+Euro 2020_3788759_9d307ee7-2c8d-45ca-af7e-0e50a599ab3e,Euro 2020,3788759,0,Deep central,1.052388339706265,Deep central,True,1
+Euro 2020_3788759_bf63641e-115c-4a0a-8e85-c73a62c9ca6b,Euro 2020,3788759,1,Goal-side central,-0.23740819382129877,Goal-side central,True,0
+Euro 2020_3788759_642c623b-5454-4e5f-bac3-3f0500dcba8d,Euro 2020,3788759,1,Goal-side central,-1.4066793782181888,Goal-side central,True,1
+Euro 2020_3788759_40c37454-d741-4ea7-a0bd-ee9923d1c881,Euro 2020,3788759,1,Goal-side central,-1.4831950908899456,Goal-side central,True,0
+Euro 2020_3788759_fd6ea143-0abc-49ca-a5bc-a8d368ecf1ee,Euro 2020,3788759,0,Deep central,0.07620060895621779,Deep central,True,0
+Euro 2020_3788760_1d9c864c-d91d-457c-9111-7efd281ca543,Euro 2020,3788760,1,Goal-side central,-0.91178888245064,Goal-side central,True,0
+Euro 2020_3788761_8398eba0-c22d-4522-8ec9-16d49c40b5bc,Euro 2020,3788761,1,Goal-side central,-0.2683557397852363,Goal-side central,True,0
+Euro 2020_3788761_810551df-c7e0-4e38-ad78-3e7173e054bb,Euro 2020,3788761,0,Deep central,0.6370850022302554,Deep central,True,1
+Euro 2020_3788761_83960cfd-3c06-489d-a2b4-5cc6bed69f8f,Euro 2020,3788761,1,Goal-side central,-0.6944717587221515,Goal-side central,True,1
+Euro 2020_3788761_35e9ed29-0236-4408-b4cd-232a4f4c7155,Euro 2020,3788761,0,Deep central,0.6146905597511122,Deep central,True,0
+Euro 2020_3788761_554be3e7-fb5f-4033-81cb-e3e5a21a632f,Euro 2020,3788761,0,Deep central,0.8185422092800686,Deep central,True,1
+Euro 2020_3788761_610e0940-3b47-4694-8f48-507a11ff1a16,Euro 2020,3788761,1,Goal-side central,-0.7001959970805606,Goal-side central,True,1
+Euro 2020_3788762_3b1a7037-aadb-40ed-a1b8-760f1613e0c4,Euro 2020,3788762,1,Goal-side central,-0.30896874769197813,Goal-side central,True,0
+Euro 2020_3788762_fd3f12df-fafe-4423-af1c-c5d41fdc50c4,Euro 2020,3788762,0,Deep central,0.4325587084892375,Deep central,True,0
+Euro 2020_3788762_174ff68a-670e-4f7c-927e-73a7de68597a,Euro 2020,3788762,1,Goal-side central,-1.3376225065415024,Goal-side central,True,0
+Euro 2020_3788762_10932413-823f-42db-98b6-7119a34548bd,Euro 2020,3788762,0,Deep central,0.5155964190908463,Deep central,True,0
+Euro 2020_3788763_5e41cd79-0501-4ee6-989c-1ccd2e1de061,Euro 2020,3788763,0,Deep central,0.38670195198474433,Deep central,True,0
+Euro 2020_3788763_861e650a-ae80-4cd6-8249-8cb2291c577e,Euro 2020,3788763,1,Goal-side central,-0.7678176164374387,Goal-side central,True,0
+Euro 2020_3788764_5591d1b5-d67c-4847-99bd-6c8e37ee9456,Euro 2020,3788764,0,Deep central,0.3673361670390441,Deep central,True,0
+Euro 2020_3788764_4b6b52a7-297f-4ce4-afb0-7ac23aea0292,Euro 2020,3788764,1,Goal-side central,-0.23009055024925482,Goal-side central,True,0
+Euro 2020_3788764_7f47d9ab-e9c8-46ec-b018-48923b1a11a7,Euro 2020,3788764,0,Deep central,0.09442764583340142,Deep central,True,0
+Euro 2020_3788764_33df5748-c9c2-41ec-84cc-54ec5c01a04c,Euro 2020,3788764,0,Deep central,0.39430199040284114,Deep central,True,0
+Euro 2020_3788765_5436ee35-6cdd-45af-b800-5b1e42374ac0,Euro 2020,3788765,1,Goal-side central,-0.8922819000819134,Goal-side central,True,0
+Euro 2020_3788765_129613cf-7806-40ab-b0d6-9f868694524f,Euro 2020,3788765,0,Deep central,0.5981536399317974,Deep central,True,0
+Euro 2020_3788765_9f9eb3f3-7b65-4a02-a407-0041d7f20a30,Euro 2020,3788765,1,Goal-side central,-0.7325810844349004,Goal-side central,True,0
+Euro 2020_3788765_38a468e0-2f26-43de-bbc0-d96bb27605fb,Euro 2020,3788765,1,Goal-side central,0.014699290118835487,Deep central,False,1
+Euro 2020_3788765_1ab672b9-0dd3-4265-a84d-75d956d0cbba,Euro 2020,3788765,1,Goal-side central,-1.1428489358367906,Goal-side central,True,0
+Euro 2020_3788765_6d9e09c3-0d31-45b9-9416-ca068c268b30,Euro 2020,3788765,1,Goal-side central,-0.6176387762396094,Goal-side central,True,1
+Euro 2020_3788766_aa6b0c43-07dc-4062-b072-92644f609afd,Euro 2020,3788766,0,Deep central,1.1682033856952116,Deep central,True,0
+Euro 2020_3788766_71e00054-5219-4e9e-99fb-199d517144cc,Euro 2020,3788766,0,Deep central,1.3961311233115947,Deep central,True,0
+Euro 2020_3788766_9f3f7571-c270-4d2f-8050-40712a2c4315,Euro 2020,3788766,0,Deep central,0.1884254302695635,Deep central,True,1
+Euro 2020_3788766_0fc1eb5d-4494-4c65-88cb-c84bfecec68d,Euro 2020,3788766,0,Deep central,0.4058837514210786,Deep central,True,0
+Euro 2020_3788766_76c16a47-b1c4-4059-b9a5-394b1e70f705,Euro 2020,3788766,0,Deep central,0.5432346101677409,Deep central,True,1
+Euro 2020_3788767_3ac3a5d7-3263-4344-9791-fd64290e8df3,Euro 2020,3788767,0,Deep central,1.085078401428471,Deep central,True,1
+Euro 2020_3788767_891de009-da2c-48e5-8bc6-86fc2cdeee99,Euro 2020,3788767,1,Goal-side central,-0.39152596853292926,Goal-side central,True,0
+Euro 2020_3788767_316e3ff2-4cc0-4d54-ace3-e7ea8ebfed78,Euro 2020,3788767,1,Goal-side central,-1.172974445215019,Goal-side central,True,0
+Euro 2020_3788767_a138bf90-e21c-45ad-8045-8a8fabb206e6,Euro 2020,3788767,1,Goal-side central,-1.0156361143389723,Goal-side central,True,0
+Euro 2020_3788767_18f4e48d-c36e-4a1c-9c43-7ecdb08cd8f5,Euro 2020,3788767,0,Deep central,0.8918373657874091,Deep central,True,0
+Euro 2020_3788768_9ab1b59a-3cc9-4996-b127-64c92a6d5a1f,Euro 2020,3788768,0,Deep central,0.7245365117222993,Deep central,True,0
+Euro 2020_3788768_33228d39-e4a7-49ba-a6ae-62aa4f8a4d35,Euro 2020,3788768,0,Deep central,0.19601699723807522,Deep central,True,1
+Euro 2020_3788769_ec9bb361-ccf6-4867-ad85-0111f8f337bc,Euro 2020,3788769,1,Goal-side central,-0.45062878847013754,Goal-side central,True,0
+Euro 2020_3788769_a78da40b-79cf-4352-8a0f-fa3fab81ef4f,Euro 2020,3788769,0,Deep central,0.5098721807324371,Deep central,True,1
+Euro 2020_3788769_7b0f4e3b-8636-499a-bbda-7ed10345740d,Euro 2020,3788769,1,Goal-side central,-1.7878225266874515,Goal-side central,True,1
+Euro 2020_3788769_24b2d4ea-f1df-4e1d-85e5-a744b922ad6c,Euro 2020,3788769,1,Goal-side central,-0.21597698535089124,Goal-side central,True,1
+Euro 2020_3788769_87c610bb-a205-40be-87d3-a9df3da6c0b1,Euro 2020,3788769,1,Goal-side central,-1.3094689507392177,Goal-side central,True,0
+Euro 2020_3788770_a6ed33dc-b596-4959-ad39-ca3985a1f80b,Euro 2020,3788770,0,Deep central,1.9346655596852822,Deep central,True,0
+Euro 2020_3788770_6ca61fd5-d2a7-48d4-9902-a58708c3b3f9,Euro 2020,3788770,1,Goal-side central,-0.5879796472168,Goal-side central,True,1
+Euro 2020_3788770_1fe1c51a-5d51-459d-a622-4e6dcbd939c0,Euro 2020,3788770,1,Goal-side central,-1.6465749299351866,Goal-side central,True,1
+Euro 2020_3788770_79fc3814-4e20-4425-b80a-7e5b2f66646d,Euro 2020,3788770,0,Deep central,1.3046370210694256,Deep central,True,0
+Euro 2020_3788770_864c84f1-ece7-4b37-8a51-c99e16fc7cd6,Euro 2020,3788770,0,Deep central,1.1290880378873875,Deep central,True,0
+Euro 2020_3788770_636605cb-ea2c-4039-a143-cc7d343a3f0e,Euro 2020,3788770,1,Goal-side central,-0.318372009448615,Goal-side central,True,1
+Euro 2020_3788770_770497a9-82c0-43df-b7cc-5ec669932b4e,Euro 2020,3788770,0,Deep central,2.1876833206057746,Deep central,True,0
+Euro 2020_3788771_662980d7-0095-4995-90c3-808ec636f606,Euro 2020,3788771,1,Goal-side central,-1.1320362543758846,Goal-side central,True,0
+Euro 2020_3788771_a4d80b5e-59ee-46ed-99e3-7c9d131ebbf6,Euro 2020,3788771,1,Goal-side central,-0.23991187601529163,Goal-side central,True,0
+Euro 2020_3788771_a873727b-c2ff-44ef-8e99-2b22ed8cd616,Euro 2020,3788771,1,Goal-side central,-0.9057822492461781,Goal-side central,True,0
+Euro 2020_3788771_c1f46e0b-5f18-4f08-8732-4e02e012e271,Euro 2020,3788771,0,Deep central,-0.034466821272700614,Deep central,True,0
+Euro 2020_3788771_11a5c801-17a7-4e4e-93bb-5bddb8cd69bf,Euro 2020,3788771,1,Goal-side central,-1.2943218309314017,Goal-side central,True,1
+Euro 2020_3788772_0ca868b9-3075-43d6-83ae-a7a9c20ca33e,Euro 2020,3788772,0,Deep central,1.983831671076818,Deep central,True,0
+Euro 2020_3788772_5d07b1fa-1dec-4040-a3d7-b92b9c46ffd1,Euro 2020,3788772,0,Deep central,1.128946840464361,Deep central,True,0
+Euro 2020_3788772_dd359231-481c-4e6d-986e-81dfb8e7f8fb,Euro 2020,3788772,0,Deep central,1.3927772828457592,Deep central,True,1
+Euro 2020_3788772_0b9ee261-a905-4d44-ad07-1afd280c7f72,Euro 2020,3788772,0,Deep central,1.4561099161640367,Deep central,True,0
+Euro 2020_3788772_d97c8064-e328-4ace-95d3-7bb026a547c0,Euro 2020,3788772,0,Deep central,1.9238528782243758,Deep central,True,0
+Euro 2020_3788772_2cd5674a-9ff5-406a-acd3-847adc95eb8e,Euro 2020,3788772,0,Deep central,1.4037311617296915,Deep central,True,0
+Euro 2020_3788772_1fa02f2b-0c1a-4123-948e-09f079aca90e,Euro 2020,3788772,0,Deep central,1.131450522658354,Deep central,True,0
+Euro 2020_3788772_dabe098e-27aa-482a-bf47-3afe2e18e9c2,Euro 2020,3788772,0,Deep central,1.983831671076818,Deep central,True,0
+Euro 2020_3788772_f529db12-bd33-4749-887e-eff965f9d850,Euro 2020,3788772,0,Deep central,2.0362104255111633,Deep central,True,0
+Euro 2020_3788773_3030f329-94e7-4a75-9ae7-3fe61f7566b1,Euro 2020,3788773,0,Deep central,0.5678869331305427,Deep central,True,0
+Euro 2020_3788774_f4213380-16af-4bb2-a9e0-5c38cca8de86,Euro 2020,3788774,1,Goal-side central,-0.03767946431550959,Deep central,False,0
+Euro 2020_3788774_b4307125-2c4c-4f35-83dc-8931657c76a1,Euro 2020,3788774,0,Deep central,0.9117709141588989,Deep central,True,1
+Euro 2020_3788774_b22616b9-c7f9-4067-97a6-e25a4ea415a9,Euro 2020,3788774,0,Deep central,1.0150503826214414,Deep central,True,0
+Euro 2020_3788775_e80fbd74-b8a3-429d-b3ec-4c53398001ad,Euro 2020,3788775,1,Goal-side central,-0.8592689305932686,Goal-side central,True,1
+Euro 2020_3788775_8b2f0280-d129-4d56-a883-ac09d024b85f,Euro 2020,3788775,1,Goal-side central,-0.4906201091931953,Goal-side central,True,0
+Euro 2020_3788776_b55907a4-7716-4843-b632-8bb59b063b86,Euro 2020,3788776,1,Goal-side central,-1.3401543104216282,Goal-side central,True,0
+Euro 2020_3788776_49583452-4f9a-4da5-b8fe-733b52c52140,Euro 2020,3788776,1,Goal-side central,-1.0655196580289095,Goal-side central,True,0
+Euro 2020_3788776_5b705088-967c-4e6b-a67a-888deff4506a,Euro 2020,3788776,1,Goal-side central,-0.8425908133509271,Goal-side central,True,1
+Euro 2020_3788776_bc17c60b-7cad-4d49-9170-32aee550f026,Euro 2020,3788776,1,Goal-side central,-2.286371837288702,Goal-side central,True,0
+Euro 2020_3788776_05baab1c-66e9-41a0-a7d0-0fe90138a68c,Euro 2020,3788776,1,Goal-side central,-0.3347762032944886,Goal-side central,True,0
+Euro 2020_3788776_b2947d78-d1df-42e0-bf24-bce6e566bc56,Euro 2020,3788776,1,Goal-side central,-1.857885420459213,Goal-side central,True,0
+Euro 2020_3788776_7af553a3-29a2-4f37-a813-85674c8d06fb,Euro 2020,3788776,1,Goal-side central,-2.1980903780893417,Goal-side central,True,0
+Euro 2020_3788776_ce6e8178-7608-4e86-9cd1-909d37e32fcf,Euro 2020,3788776,1,Goal-side central,-1.426045163163889,Goal-side central,True,0
+Euro 2020_3788776_d8948d05-ef09-4028-a411-2db541f3c740,Euro 2020,3788776,0,Deep central,0.7302607500807083,Deep central,True,1
+Euro 2020_3788776_8910ef35-1e09-4857-97f1-c1753f3cd537,Euro 2020,3788776,1,Goal-side central,-1.5547984328469644,Goal-side central,True,0
+Euro 2020_3788776_00b359bb-e245-4230-87bc-b708871f7db3,Euro 2020,3788776,1,Goal-side central,-0.2882465000703867,Goal-side central,True,1
+Euro 2020_3788776_078e8220-ddc0-4340-9d71-cf90d76b1465,Euro 2020,3788776,0,Deep central,0.4539983884092302,Deep central,True,1
+Euro 2020_3788776_bb0cfe19-3746-4d00-9a22-217b1d0165fb,Euro 2020,3788776,1,Goal-side central,-0.7844878205581729,Goal-side central,True,1
+Euro 2020_3794685_252585c5-61f5-4d51-be23-e174e310de75,Euro 2020,3794685,0,Deep central,1.7033231114530782,Deep central,True,1
+Euro 2020_3794685_f8f82f82-f762-4a99-a233-b30f79117757,Euro 2020,3794685,0,Deep central,2.1084799402306587,Deep central,True,1
+Euro 2020_3794685_e80baff3-dd6e-435c-a909-65d3332dd1fc,Euro 2020,3794685,1,Goal-side central,-0.9917012236745718,Goal-side central,True,1
+Euro 2020_3794685_40f27de4-83b6-4085-84b5-c162905368ae,Euro 2020,3794685,0,Deep central,1.1513412829435044,Deep central,True,1
+Euro 2020_3794686_b71f47a1-172a-48de-8f8d-651e7c5540fe,Euro 2020,3794686,0,Deep central,0.04204889139905631,Deep central,True,1
+Euro 2020_3794686_5843d875-8217-42da-b307-923a7f969f32,Euro 2020,3794686,0,Deep central,1.8355714190250159,Deep central,True,0
+Euro 2020_3794687_338115e3-8d54-4063-864d-9a1eef142ef9,Euro 2020,3794687,1,Goal-side central,-0.30882755026895164,Goal-side central,True,1
+Euro 2020_3794688_3457f88d-ccea-4611-afe4-c0162bb208a1,Euro 2020,3794688,0,Deep central,0.2441659382913512,Deep central,True,1
+Euro 2020_3794688_df219f01-b9df-42b4-9a85-7262d57ac90f,Euro 2020,3794688,0,Deep central,0.7661634548457233,Deep central,True,1
+Euro 2020_3794689_b6bf3a43-0de8-4681-b38c-9480bebb3abf,Euro 2020,3794689,1,Goal-side central,-1.5656111143078704,Goal-side central,True,0
+Euro 2020_3794689_5bb561ac-4df4-490e-a99d-08e2e565b754,Euro 2020,3794689,1,Goal-side central,-1.3827444875537884,Goal-side central,True,0
+Euro 2020_3794689_80979f98-e99f-4463-82e7-f45f60c35495,Euro 2020,3794689,0,Deep central,1.4619753519454721,Deep central,True,0
+Euro 2020_3794690_d9dd0c9a-a909-4416-b08a-556dbc8f73f2,Euro 2020,3794690,0,Deep central,0.6613450758270483,Deep central,True,0
+Euro 2020_3794690_48babd07-f125-43de-8a6e-3b56aa13c7f2,Euro 2020,3794690,1,Goal-side central,-0.12596092351486976,Goal-side central,True,0
+Euro 2020_3794690_fd64abcf-ba19-4b7e-b3be-f0c67bf76ca1,Euro 2020,3794690,0,Deep central,0.716279911155786,Deep central,True,1
+Euro 2020_3794690_76a70272-f188-43e1-ab61-a77d08551c29,Euro 2020,3794690,1,Goal-side central,-0.8641632192443611,Goal-side central,True,1
+Euro 2020_3794691_c6151c5d-eff2-471e-bdfa-50eed2fb7225,Euro 2020,3794691,0,Deep central,0.8096053278788503,Deep central,True,1
+Euro 2020_3794691_b9d6ce38-dc80-4154-9f8f-f3ba15645e44,Euro 2020,3794691,0,Deep central,0.598012442508771,Deep central,True,0
+Euro 2020_3794691_e03d4382-a926-4df2-8c46-2f280329196c,Euro 2020,3794691,0,Deep central,0.9086994685391163,Deep central,True,0
+Euro 2020_3794692_acd7ddb5-c24d-4e9c-b2f7-e45dce523cc7,Euro 2020,3794692,0,Deep central,0.7270481070378993,Deep central,True,0
+Euro 2020_3795107_c7894937-36c4-47e7-8cc7-2a40166833fb,Euro 2020,3795107,1,Goal-side central,-1.6631118497545017,Goal-side central,True,1
+Euro 2020_3795107_86e49b4d-c00a-4127-a8aa-a79d77480706,Euro 2020,3795107,1,Goal-side central,-0.6978335123095941,Goal-side central,True,0
+Euro 2020_3795107_86a415db-c74d-4ae8-910d-a6b27a7576a5,Euro 2020,3795107,1,Goal-side central,-1.1129528642762376,Goal-side central,True,0
+Euro 2020_3795107_0fb9f319-15df-4197-ba80-3870c193d826,Euro 2020,3795107,1,Goal-side central,-0.997425462032981,Goal-side central,True,0
+Euro 2020_3795107_425a5e54-36be-44f8-9dcb-1213a8ce6738,Euro 2020,3795107,1,Goal-side central,-0.754309354151567,Goal-side central,True,1
+Euro 2020_3795107_b0d7e029-6d8a-4866-bd72-1f8f3216beea,Euro 2020,3795107,0,Deep central,0.46081858674981635,Deep central,True,0
+Euro 2020_3795107_b61585dc-7878-4697-9b35-eb20a9e69095,Euro 2020,3795107,0,Deep central,1.252117069212054,Deep central,True,0
+Euro 2020_3795107_ffc71a3b-88d0-4607-9a54-b0894dbea98e,Euro 2020,3795107,0,Deep central,0.9036555110154123,Deep central,True,0
+Euro 2020_3795107_64d56708-01d0-486c-9bff-ac3c72238d4c,Euro 2020,3795107,1,Goal-side central,-1.289515782674958,Goal-side central,True,0
+Euro 2020_3795107_fc7ae74a-df6d-4e07-9135-3ad22ed675ba,Euro 2020,3795107,1,Goal-side central,-0.12420048826266916,Goal-side central,True,0
+Euro 2020_3795108_2296fe57-994b-4383-b8b8-524a626e2185,Euro 2020,3795108,1,Goal-side central,-1.442582082983204,Goal-side central,True,1
+Euro 2020_3795108_9daf8ba1-68ba-443a-ae17-9f3968321199,Euro 2020,3795108,1,Goal-side central,-1.3841009502296797,Goal-side central,True,0
+Euro 2020_3795108_001195c3-6110-4651-a4e2-28b5008c85d3,Euro 2020,3795108,0,Deep central,0.5456336880744258,Deep central,True,1
+Euro 2020_3795108_021dd410-381e-48cd-b27a-8bd5d65a26e9,Euro 2020,3795108,1,Goal-side central,-0.422184924700193,Goal-side central,True,1
+Euro 2020_3795108_328f325f-683e-4ce7-86bb-5a8e0ddfd836,Euro 2020,3795108,0,Deep central,1.82475873756411,Deep central,True,1
+Euro 2020_3795108_2812d409-59a2-4d52-acae-9cc30e341b94,Euro 2020,3795108,0,Deep central,1.82475873756411,Deep central,True,0
+Euro 2020_3795108_c7cc26ca-854d-4b34-80eb-068e9a595451,Euro 2020,3795108,1,Goal-side central,-1.1694568278043438,Goal-side central,True,0
+Euro 2020_3795108_a5c9d984-ba22-4631-b0a6-10c58d6048d8,Euro 2020,3795108,0,Deep central,0.17539146146071768,Deep central,True,1
+Euro 2020_3795108_2eb7ac0c-4cfe-4793-8a9c-0dae18777f28,Euro 2020,3795108,0,Deep central,0.5982948373548237,Deep central,True,1
+Euro 2020_3795108_0f88109b-f10d-4c38-a2cb-14d1ee9ad22b,Euro 2020,3795108,0,Deep central,0.9169273890915183,Deep central,True,0
+Euro 2020_3795108_262f6434-4172-467b-94c2-260d9486fd1a,Euro 2020,3795108,1,Goal-side central,-1.4474763716342964,Goal-side central,True,1
+Euro 2020_3795109_52df9be8-e598-4d3a-b5b4-b97b41f0b15f,Euro 2020,3795109,1,Goal-side central,-0.8232250284052269,Goal-side central,True,0
+Euro 2020_3795109_83275f32-17b4-4ed8-bee4-14ac7c1652ad,Euro 2020,3795109,0,Deep central,1.6299851668593983,Deep central,True,0
+Euro 2020_3795187_390a56a9-c922-4da2-8eb6-e337d4a03225,Euro 2020,3795187,0,Deep central,-0.13845525058405922,Goal-side central,False,0
+Euro 2020_3795187_2e7d7f93-8835-4d88-83cc-bcac4a5271b7,Euro 2020,3795187,0,Deep central,-0.07861765515464371,Goal-side central,False,0
+Euro 2020_3795187_6a5914d2-feaa-4e25-a26d-c7b3d92e993a,Euro 2020,3795187,0,Deep central,0.8893336835934164,Deep central,True,1
+Euro 2020_3795187_1df2c230-908a-4c9f-839a-c3eb3e0fa80c,Euro 2020,3795187,0,Deep central,0.8185422092800686,Deep central,True,1
+Euro 2020_3795187_8159ed7b-8f62-4e21-84a8-ac673c3af08e,Euro 2020,3795187,1,Goal-side central,-0.23740819382129877,Goal-side central,True,0
+Euro 2020_3795220_d53ea9b5-4357-4ade-b34b-46a69e1a004e,Euro 2020,3795220,1,Goal-side central,-0.6279264823610651,Goal-side central,True,0
+Euro 2020_3795220_1ea39ec0-4251-4443-9c0a-57566334a9c6,Euro 2020,3795220,0,Deep central,0.5956218360516712,Deep central,True,0
+Euro 2020_3795220_601a63d9-0dfc-4a6d-beec-8beb9d75ada6,Euro 2020,3795220,1,Goal-side central,-0.7601747899330025,Goal-side central,True,0
+Euro 2020_3795220_2862f18c-336e-4ad5-b94d-15ebec125a4c,Euro 2020,3795220,1,Goal-side central,-0.6161607358334618,Goal-side central,True,0
+Euro 2020_3795220_d2af1e23-a32d-4a8b-bb2c-301dd4e4bb41,Euro 2020,3795220,0,Deep central,0.5754340145202618,Deep central,True,0
+Euro 2020_3795220_ecac4e08-0fe7-481e-b448-fc5c8275e7d1,Euro 2020,3795220,0,Deep central,0.421590721533077,Deep central,True,1
+Euro 2020_3795220_1987e210-422b-4977-b5ea-1a8a574095a2,Euro 2020,3795220,0,Deep central,0.15776027915167887,Deep central,True,0
+Euro 2020_3795221_75a6c11b-8f3c-48a9-bb98-f0c17b959b4f,Euro 2020,3795221,0,Deep central,1.2963888919524975,Deep central,True,0
+Euro 2020_3795221_f777b163-6114-4a0c-bd6b-2c6fed64cefc,Euro 2020,3795221,1,Goal-side central,-1.8984984283659552,Goal-side central,True,0
+Euro 2020_3795221_c8e45f69-0385-4912-830f-11bdae7cf4d4,Euro 2020,3795221,1,Goal-side central,-0.06436289283325367,Goal-side central,True,0
+Euro 2020_3795221_f159b9e1-121c-4b37-ab6f-18d7868205ac,Euro 2020,3795221,0,Deep central,0.9998683878488933,Deep central,True,0
+Euro 2020_3795221_931c8ba2-0d72-4ec7-a781-702e7f3e4ec2,Euro 2020,3795221,0,Deep central,1.1814667923217326,Deep central,True,0
+Euro 2020_3795506_81372419-3d1a-408e-91e5-9717f9437d93,Euro 2020,3795506,0,Deep central,1.3735526953230857,Deep central,True,1
+Euro 2020_3795506_ed0b2177-e0e3-4319-95a8-3da7e1ff47ec,Euro 2020,3795506,1,Goal-side central,-1.060432912418866,Goal-side central,True,1

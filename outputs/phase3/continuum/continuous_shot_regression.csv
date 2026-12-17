@@ -1,0 +1,2 @@
+n,matches,formula,odds_ratio,ci_lower,ci_upper,p_value
+513,111,shot ~ pc1_sd + C(competition) + C(delivery_type) + C(score_state),1.0053422653516821,0.8119387969848363,1.244814355781213,0.9610180691171982
