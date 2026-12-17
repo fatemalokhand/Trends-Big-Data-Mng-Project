@@ -149,7 +149,7 @@ def assign_match_folds(frame, seed):
 
 
 # Repeated match-grouped cross-validation
-# NEW: label (to record the chosen C) and fold_predictions (to compute ROC-AUC within folds)
+# label (to record the chosen C) and fold_predictions (to compute ROC-AUC within folds)
 def repeated_cv(frame, model_names, label):
     frame = frame.reset_index(drop=True)
 
@@ -202,7 +202,7 @@ def repeated_cv(frame, model_names, label):
     return frame, predictions, fold_predictions
 
 
-# NEW: ROC-AUC, optionally with bootstrap weights (how often each corner was resampled).
+
 # With fold predictions (cross-validation) it is computed within each fold and averaged.
 def weighted_auc(actual, probabilities, weights):
     # same result as roc_auc_score(..., sample_weight=weights), but fast enough for 2,000 bootstraps
@@ -533,5 +533,50 @@ save_calibration_plot(
     "360 subset (repeated grouped CV)",
     "calibration_360_subset.png",
 )
+
+
+
+# Figure # - improvement in log loss over the base rate, with 95% intervals
+FIGURE_ROWS = [
+    ("Premier League -> tournaments", "Delivery - Base rate", "Premier League → tournaments"),
+    ("All corners", "Delivery - Base rate", "All tournament corners (CV)"),
+    ("Group stage -> knockouts", "Delivery - Base rate", "Group stage → knockouts"),
+    ("Euro 2020 -> World Cup 2022", "Delivery - Base rate", "Euro 2020 → World Cup 2022"),
+    ("360 subset", "Delivery - Base rate", "360 subset (CV): delivery"),
+    ("360 subset", "Delivery + spatial - Base rate", "360 subset (CV): delivery + spatial"),
+]
+
+fig, axis = plt.subplots(figsize=(7.0, 3.2))
+
+for position, (data_name, comparison, label) in enumerate(FIGURE_ROWS):
+    row = summary[(summary["data"] == data_name) & (summary["comparison"] == comparison)].iloc[0]
+    y = len(FIGURE_ROWS) - 1 - position
+    # improvement = base rate - model, so the difference and its interval change sign
+    axis.plot([-row["log_loss_high"], -row["log_loss_low"]], [y, y], color="#257de0", lw=2)
+    axis.plot(
+        -row["log_loss_diff"], y, "o", ms=8, mec="#257de0", mew=2,
+        mfc="#257de0" if row["clear"] == "better" else "white", zorder=3,
+    )
+
+axis.axvline(0, color="#666666", lw=1, ls="--")
+axis.set_yticks(range(len(FIGURE_ROWS)))
+axis.set_yticklabels(
+    [f"{label}  (n = {summary[(summary['data'] == d) & (summary['comparison'] == c)].iloc[0]['n']:,})"
+     for d, c, label in FIGURE_ROWS][::-1]
+)
+axis.set_xlabel("Log-loss improvement over the base rate (95% CI)")
+axis.set_title("Delivery models vs base rate", loc="left", fontsize=11, fontweight="bold", pad=24)
+axis.xaxis.grid(True, color="#d9d9d9", lw=0.6)
+axis.set_axisbelow(True)
+for side in ["top", "right", "left"]:
+    axis.spines[side].set_visible(False)
+axis.tick_params(axis="y", length=0)
+axis.plot([], [], "o", ms=7, mec="#257de0", mew=2, mfc="#257de0", label="Clear improvement")
+axis.plot([], [], "o", ms=7, mec="#257de0", mew=2, mfc="white", label="Not clear (interval crosses zero)")
+axis.legend(loc="lower right", bbox_to_anchor=(1.0, 1.0), ncol=2, frameon=False, fontsize=8)
+fig.tight_layout()
+fig.savefig(os.path.join(OUTPUT_DIR, "improvement_over_base_rate.png"), dpi=300)
+plt.close(fig)
+print("Saved improvement_over_base_rate.png")
 
 print("Saved to", OUTPUT_DIR)
