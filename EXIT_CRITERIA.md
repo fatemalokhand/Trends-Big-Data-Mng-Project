@@ -19,6 +19,9 @@ Updated after applying the professor's feedback (Nov 30), the manual-audit corre
 | 13 | Context features: score state, minute, competition, home/away | Met | `outputs/corners.csv` |
 | 14 | Dataset counts documented and outputs regenerate from commands | Met | README.md, METHODOLOGY.md |
 | 15 | Fresh-sample audit: 50 random corners not used in any fix, with a second reviewer on 25 | Met | Reviewer 1 vs extractor: 50/50 on every check (95% CI 92.9% to 100%). Reviewer 2 vs extractor: 25/25 on last event, shot and goal, 24/25 on first contact. Inter-reviewer agreement 96% to 100%, kappa 0.93 to 1.00 (`outputs/audit_fresh_report.md`) |
+| 16 | Premier League 2015/16 extracted with the same rules: 380 matches, 4,108 corners (4,107 eligible, 1 direct corner shot), all integrity checks PASS | Met | `outputs/premier_league_2015_2016/validation_report.md` |
+| 17 | Blind audit on a second competition: 25 random Premier League corners (seed 2027), one reviewer (an AI assistant) blind to the extractor's labels | Met | 25/25 on last event, shot, goal, first contact and all checks (95% CI 86.7% to 100%), 0 disagreements ('outputs/premier_league_2015_2016/audit_pl_report.md') | 
+| 18 | 	Limits of the audits stated: they show the extractor follows the written rule, not that the rule matches the pitch (no video watched). The time cap is covered by the 10 / 20 / 60 s sensitivity analysis | Met | METHODOLOGY.md, "What the audits can and cannot show" |
 
 ## Short-corner definition used in Phase 1
 

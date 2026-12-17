@@ -86,7 +86,7 @@ First contact (eligible corners):
 |---|---:|---:|---:|---|
 | attack | 597 | 275 | 46.1% | 42.1% - 50.1% |
 | defence | 397 | 61 | 15.4% | 12.2% - 19.2% |
-| unknown | 671 | 0 | 0.0% | 0.0% - 9.6% |
+| None | 36 | 0 | 0.0% | 0.0% - 9.6% |
 
 The most common first actions are Ball Receipt* (463), Clearance (303), Duel (133) and Goal Keeper (76). none is 3.5% of eligible corners, and extract_corners.py fails its check if it exceeds 5%.
 
@@ -125,7 +125,7 @@ An own goal is a goal scored by a defending player into their own net during the
 
 Treatment in the outcome table:
 - `own_goal = 1`, `goal = 1`, and the outcome label is `own_goal` (unless a shot in the same sequence is itself a goal, in which case the label is `goal`).
-- `shot` is defined as "the attacking team has at least one `Shot` event in the sequence". An own goal does not create a `Shot` event, so `shot = 1` only if the attacking team also took a shot in the sequence. In the tournament data both own goals had one. In the Premier League data [N] of the 8 own goals had no `Shot` event and so have `shot = 0`.
+- `shot` is defined as "the attacking team has at least one `Shot` event in the sequence". An own goal does not create a `Shot` event, so `shot = 1` only if the attacking team also took a shot in the sequence. In the tournament data both own goals had one. In the Premier League data 2 of the 8 own goals had no `Shot` event and so have `shot = 0`.
 - `goal = 1` therefore does not always imply `shot = 1`. The validation check is "every goal sequence has `shot = 1` or `own_goal = 1`".
 - `shot_count`, `first_shot_xg` and `total_xg` come from `Shot` events only, as do the 10, 20 and 60 s shot labels.
 - An own goal by the attacking team puts the ball in its own net and credits the opponent, so it is not a goal for the corner.
