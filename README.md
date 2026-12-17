@@ -4,15 +4,15 @@ COMP 4900H, Project 6: Set-Piece Intelligence. Sub-project P6-a uses StatsBomb O
 
 > **Question.** Does a corner kick lead to a shot by the attacking team, and what can be known about it at the moment of delivery?
 
-All five phases are complete. Results at a glance:
+Results at a glance (final Phase 1 and Phase 2 feedback revisions are in progress):
 
 | Phase | What it does | Main result |
 |---|---|---|
 | 1. Extraction, audit, baseline | Extracts every corner and the sequence after it, labels shots, audits the labels by hand | 1,030 corners, 32.6% lead to a shot. Fresh audit: 50/50 correct. Baseline log loss 0.650, Brier 0.229 |
 | 2. Descriptive and team analysis | Shot rates by delivery and context, team delivery preferences | Outswingers beat inswingers (39.3% vs 29.8%; OR 1.52, p = 0.007). Teams differ clearly in delivery choice |
-| 3. 360 setups and clustering | Player counts per box zone from 360 freeze frames, clusters of setups | Two stable setup clusters with the same shot rate (31.3% vs 31.0%) |
+| 3. 360 spatial positioning | Zone counts, descriptive clustering and continuous PCA analysis | A main positioning continuum; 95.71% median-split agreement; no detectable shot association (OR 1.005 per SD, 95% CI 0.812–1.245) |
 | 4. Outcome prediction | Logistic regression at the moment of delivery vs a base-rate model | Trained on the Premier League season: clearly better than the base rate, but small (1.3% / 1.7% skill, ROC-AUC 0.590); no detectable gain from 360 counts |
-| 5. Scouting dossiers | One-page dossiers for three teams | Spain (Euro 2020), Argentina and France (World Cup 2022) |
+| 5. Tournament profiles | Retrospective one-page profiles | Spain (Euro 2020), Argentina and France (World Cup 2022, including the final) |
 
 ## Contents
 
@@ -22,12 +22,12 @@ All five phases are complete. Results at a glance:
 - [Phase 2: Descriptive and team analysis](#phase-2-descriptive-and-team-analysis)
 - [Phase 3: 360 setups, clustering and outcomes](#phase-3-360-setups-clustering-and-outcomes)
 - [Phase 4: Outcome prediction](#phase-4-outcome-prediction)
-- [Phase 5: Team scouting dossiers](#phase-5-team-scouting-dossiers)
+- [Phase 5: Team tournament profiles](#phase-5-team-tournament-profiles)
 - [Response to feedback](#response-to-feedback)
 - [Limitations](#limitations)
 - [Repository layout](#repository-layout)
 
-Detailed write-ups per phase: [PHASE1_README.md](PHASE1_README.md) and [METHODOLOGY.md](METHODOLOGY.md) (Phase 1), [README_fatema_work.md](README_fatema_work.md) (Phase 2), [PHASE3_README.md](PHASE3_README.md), [PHASE4_README.md](PHASE4_README.md), [PHASE5_README.md](PHASE5_README.md).
+Detailed write-ups per phase: [README_phase1.md](README_phase1.md) and [METHODOLOGY.md](METHODOLOGY.md) (Phase 1), [README_fatema_work.md](README_fatema_work.md) (Phase 2), [PHASE3_README.md](PHASE3_README.md), [phase4_readme.md](outputs/phase4/phase4_readme.md), [PHASE5_README.md](PHASE5_README.md).
 
 ## Data
 
@@ -37,7 +37,7 @@ Detailed write-ups per phase: [PHASE1_README.md](PHASE1_README.md) and [METHODOL
 |---|---:|---:|---|---|
 | Euro 2020 | 51 | 461 | Yes | Yes |
 | World Cup 2022 | 64 | 571 | Yes | Yes |
-| Premier League 2015/16 | 380 | 4,107 | Yes | No (used for full-season team analysis only) |
+| Premier League 2015/16 | 380 | 4,107 | Yes | No (used for full-season team analysis and external model training) |
 
 Open Data contains selected matches, so counts describe this dataset, not full competitions. 360 frames are static snapshots at the moment of the kick and show only players visible on the broadcast, so counts from them are lower bounds.
 
@@ -61,7 +61,7 @@ The StatsBomb data is already committed in `data/`, so no download is needed. To
 | `python main.py --from 3` | run Phase 3 and everything after it |
 | `python main.py --list` | list the steps without running them |
 
-`P6a_full_pipeline.ipynb` runs the same steps phase by phase and shows each phase's main tables and figures. Every script uses fixed seeds, so reruns give the same results (Phase 4 cross-validation can differ in the third or fourth decimal across scikit-learn versions).
+`P6a_full_pipeline.ipynb` provides a phase-by-phase walkthrough with tables and figures. Use `main.py` for the current execution sequence. Every script uses fixed seeds, so reruns give the same results (Phase 4 cross-validation can differ in the third or fourth decimal across scikit-learn versions).
 
 `main.py` never overwrites the completed audit files; it runs `audit_fresh.py score`, not `make`.
 
@@ -146,18 +146,24 @@ Outputs: `outputs/descriptive_tables.md`, `team_corner_counts.csv`, `outputs/int
 
 **Features.** From the 360 freeze frames, visible attackers and defenders are counted in six penalty-box zones: Z1 close near side, Z2 close central, Z3 close far side, Z4 deep near side, Z5 deep central, Z6 deep far side. Z3 and Z6 are often outside the camera view, so clustering uses Z1, Z2, Z4 and Z5 on the corners where each is at least 95% visible.
 
-**Sample flow:** 1,032 corners → 558 with 360 data → 534 with the zones visible → **513 clustered** (111 matches).
+**Sample flow:** 1,032 detected corners → 1,030 pass-type corners → 558 with available freeze frames → 534 with at least 80% overall penalty-area visibility → **513** with at least 95% visibility in each selected zone (111 matches).
 
-**Clusters** (k-means, k = 2, silhouette 0.35):
+**Spatial positioning continuum.** PCA on the eight standardized attacker and defender counts identifies a principal positioning axis explaining 35.64% of feature variance. Positive PC1 scores correspond to deeper central positioning (Z5), while negative scores correspond to positioning closer to goal (Z2). The histogram has a broad central peak without a clear gap. A median split agrees with the original K-means assignments for 491 of 513 corners (95.71%). The groups are therefore retained as descriptive partitions of a continuum, not distinct natural tactical configurations.
+
+![PC1 distribution](outputs/phase3/continuum/pc1_histogram.png)
+
+**Continuous outcome analysis.** Logistic regression controlling for competition, delivery type and score state, with match-clustered standard errors (513 corners, 111 matches), gives an adjusted odds ratio of **1.0053 per standard deviation of PC1** (95% CI 0.8119–1.2448, p = 0.9610). No association is detectable, but the interval does not exclude potentially meaningful associations.
+
+**Descriptive spatial groups** (K-means on raw counts, k = 2, silhouette 0.35):
 
 | Cluster | Corners | Attackers Z2 | Attackers Z5 | Defenders Z2 | Shot rate | 95% CI |
 |---|---:|---:|---:|---:|---:|---|
 | Deep central | 252 | 1.0 | 3.6 | 4.5 | 31.3% | 25.9% to 37.3% |
 | Goal-side central | 261 | 3.1 | 1.8 | 7.0 | 31.0% | 25.7% to 36.9% |
 
-**Stability.** Identical across seeds (ARI 1.00); mean ARI 0.99 across subsamples and on held-out corners.
+**Stability.** Identical across seeds (ARI 1.00); mean ARI 0.99 across match subsamples and on held-out corners. Stability establishes reproducibility of the partition, not natural separation.
 
-**Outcome effect.** Difference 0.3 percentage points (Fisher p = 1.0). Adjusted for competition, delivery type and score state, with match-clustered errors: odds ratio 1.02 (95% CI 0.68 to 1.55, p = 0.91). That interval corresponds to shot-rate differences of roughly −8 to +10 percentage points, so smaller effects cannot be excluded with 513 corners.
+**Binary group outcome sensitivity.** Difference 0.3 percentage points (Fisher p = 1.0). Adjusted for competition, delivery type and score state, with match-clustered errors: odds ratio 1.02 (95% CI 0.68 to 1.55, p = 0.91). Using the observed Deep central shot rate as a fixed reference, that interval corresponds to illustrative shot-rate differences of roughly −8 to +10 percentage points. These are not estimated marginal or causal effects; meaningful associations cannot be excluded.
 
 **Setup × delivery routines:**
 
@@ -168,15 +174,35 @@ Outputs: `outputs/descriptive_tables.md`, `team_corner_counts.csv`, `outputs/int
 | Goal-side central | Inswinging | 142 | 27.5% | 20.8% to 35.3% |
 | Goal-side central | Outswinging | 93 | 36.6% | 27.5% to 46.7% |
 
-**Selection bias.** The 360 subset under-represents short corners: 24% of short corners were kept, against about 55% of other types (χ² p < 0.001, Cramér's V 0.25). Results on the subset may not generalise to short corners.
+These routine comparisons are descriptive, not a formal interaction test. Wilson intervals and exploratory Fisher and chi-square tests do not account for within-match dependence.
+
+**Selection bias.** Short corners are underrepresented primarily because of missing freeze frames rather than subsequent visibility filtering.
+
+| Selection stage | Short corners | Other deliveries |
+|---|---:|---:|
+| All pass-type corners | 192 | 838 |
+| Freeze frames available | 52 | 506 |
+| Overall visibility eligible | 48 | 486 |
+| Final spatially eligible | 46 | 467 |
+| Freeze-frame availability | 27.08% | 60.38% |
+| Retention given an available frame | 88.46% | 92.29% |
+| Overall retention | 23.96% | 55.73% |
+
+Missing freeze frames account for 140 of 146 excluded short corners (95.89%). Delivery type is associated with inclusion (exploratory chi-square p < 0.001, Cramér's V = 0.248). The underlying reason for lower freeze-frame availability is unverified. Spatial findings are conditional on availability and visibility eligibility.
+
+![Stage-specific retention](outputs/phase3/selection_bias/stage_retention_rates.png)
 
 **Sensitivity.** Full-box clustering on the 90 corners with all six zones visible is less stable (mean subsample ARI 0.80) and also shows no clear outcome difference.
 
-Outputs: `outputs/phase3/` (`clustering/`, `outcomes/`, `outcome_sensitivity/`, `selection_bias/`, `visualizations/`).
+**Team-tournament analysis.** All 55 team-tournament combinations are retained in the tables; 22 with at least 10 eligible corners are visualized.
+
+Details: [PHASE3_README.md](PHASE3_README.md).
+
+Outputs: `outputs/phase3/` (`clustering/`, `continuum/`, `outcomes/`, `outcome_sensitivity/`, `selection_bias/`, `visualizations/`).
 
 ## Phase 4: Outcome prediction
 
-Prediction is made **at the moment of delivery**. Details: [PHASE4_README.md](PHASE4_README.md).
+Prediction is made **at the moment of delivery**. Details: [phase4_readme.md](outputs/phase4/phase4_readme.md).
 
 **Models.**
 - **Base rate:** the training shot rate for every corner (the benchmark).
@@ -213,15 +239,21 @@ First contact, target zone, end location, pass length and angle, pass outcome an
 
 Outputs: `outputs/phase4/summary.csv`, `chosen_c.csv`, five `calibration_*.png` plots, `outcome_by_split.csv`, `terminal_reason_by_split.csv`. The first version (single test split) is kept in `outputs/phase4_old/` for reference.
 
-## Phase 5: Team scouting dossiers
+## Phase 5: Team tournament profiles
 
-One-page dossiers for three team-tournaments with the most corners, each with delivery mix, target zones, setup-cluster distribution and outcomes, every figure with its sample size and 95% Wilson interval.
+Retrospective one-page profiles for three selected team-tournaments, each with delivery mix, recorded target zones, descriptive spatial groups and outcomes. Binary outcome rates include sample sizes and 95% Wilson confidence intervals.
 
-| Team | Competition | Corners | Most used delivery | Most common target | Main setup (360 corners) | Shot rate | Goals |
+| Team | Competition | Corners | Most used delivery | Most common target | Main spatial group (360 corners) | Shot rate | Goals |
 |---|---|---:|---|---|---|---:|---:|
 | Spain | Euro 2020 | 47 | Even: inswinging 16, outswinging 16, short 15 | Penalty spot area (36%) | Even split (13 / 13 of 26) | 29.8% | 3 |
 | Argentina | World Cup 2022 | 38 | Outswinging (45%) | Penalty spot / outside box (32% each) | Goal-side central (9 of 14) | 31.6% | 1 |
 | France | World Cup 2022 | 38 | Inswinging (47%) | Penalty spot area (53%) | Deep central (10 of 14) | 50.0% | 2 |
+
+Each profile covers the full tournament campaign. Argentina and France include the 2022 World Cup final; these are retrospective summaries, not pre-final scouting reports. Spatial groups approximate a median split of the positioning continuum and describe observed positioning, not distinct tactical configurations or evidence of effectiveness. Incomplete spatial coverage, missing freeze frames, small samples and within-match dependence limit inference.
+
+**Tournament profiles:** [Spain — Euro 2020](outputs/phase5/dossiers/spain_euro_2020.pdf), [Argentina — World Cup 2022](outputs/phase5/dossiers/argentina_world_cup_2022.pdf), [France — World Cup 2022](outputs/phase5/dossiers/france_world_cup_2022.pdf).
+
+Details: [PHASE5_README.md](PHASE5_README.md).
 
 Outputs: `outputs/phase5/dossiers/*.pdf`, `outputs/phase5/team_*.csv`, `outputs/phase5/visualizations/`.
 
@@ -234,26 +266,32 @@ Outputs: `outputs/phase5/dossiers/*.pdf`, `outputs/phase5/team_*.csv`, `outputs/
 | Keep the 75/100 audit finding | Kept (Phase 1 audit table) |
 | Independent accuracy estimate | Part B (37 hard cases, 0 errors); fresh random sample of 50, 50/50; second reviewer on 25, kappa 0.93 |
 | Merge delivery type and technique | One `delivery_type` variable |
-| Use team-tournament | Team counts, delivery tests and dossiers are per team per tournament |
+| Use team-tournament | Team counts, delivery tests and profiles are per team per tournament |
 | First contact as first on-ball action, descriptive only | Redefined; never a predictor; same for target zone |
 | Test outswinging vs inswinging | Match-clustered logistic regression: OR 1.52 (1.12 to 2.08) |
 | Test team delivery mix | Chi-square by team-tournament, teams with ≥ 20 corners |
 | Compare corners with and without 360 frames | `outputs/phase3/selection_bias/` |
-| State what the null cluster result rules out | −8 to +10 percentage points |
+| Quantify uncertainty in the group comparison | Illustrative −8 to +10 percentage points at a fixed reference probability; meaningful associations remain possible |
 | Setup × delivery routines | Four combinations with intervals |
 | Predict at the moment of delivery; exclude post-kick fields | Phase 4 models |
 | Repeated grouped CV with paired differences vs base rate | Phase 4 evaluation |
 | Euro 2024 (optional) | Not added; unseen-data tests via Euro 2020 → World Cup 2022 and Premier League → tournaments |
 | Use the Premier League corners for Phase 4; skill scores and AUC intervals | Premier League → tournaments holdout; added to `summary.csv` |
 | 360 result: report chosen C, "no detectable gain" | `chosen_c.csv`; wording changed |
-| Pre-match dossiers | Spain, Argentina, France |
+| Interpret spatial clustering as a continuum | Standardized PC1 explains 35.64% of variance; median split agrees with 95.71% of K-means assignments |
+| Test positioning continuously | Match-clustered regression: OR 1.0053 per SD (95% CI 0.8119–1.2448) |
+| Separate missing frames from visibility exclusions | Missing frames account for 95.89% of excluded short corners |
+| Interpret clustering stability cautiously | Reproducible descriptive partitions, not evidence of natural separation |
+| Rename scouting reports to tournament profiles | Retrospective profiles for Spain, Argentina and France |
+| Clarify inclusion of the final | Explicitly stated in Argentina and France profiles |
 
-Earlier feedback (Dec 1) is answered in [PHASE1_README.md](PHASE1_README.md).
+Earlier feedback (Dec 1) is answered in [README_phase1.md](README_phase1.md).
 
 ## Limitations
 
 - Open Data covers two tournaments (115 matches), so team samples are small (at most 47 corners) and results are associations, not causes.
-- About half of corners have usable 360 data, and that subset under-represents short corners.
+- About half of tournament corners have usable 360 data. Short corners are disproportionately excluded primarily because of missing freeze frames; spatial results are conditional on availability and visibility.
+- Reproducible spatial groups approximate a median split of a continuum, rather than demonstrating naturally distinct tactical configurations.
 - 360 frames are single snapshots: they show where players stand at the kick, not their runs.
 - The 15 s cap is a modelling choice; the shot rate moves from 30.5% at 10 s to 35.1% at 60 s.
 - A defensive foul in the box is labelled `shot = 0`; penalties are flagged in `penalty_awarded`.
@@ -278,7 +316,7 @@ visualizations.py, outswing_inswing_regression.py
 extract_360_positions.py, setup_features.py, cluster_setups.py,                     Phase 3
 cluster_stability.py, visualize_clusters.py, cluster_outcomes.py,
 full_box_outcomes.py, analyze_360_selection.py, analyze_corner_routines.py,
-interpret_cluster_effect.py
+interpret_cluster_effect.py, analyze_setup_continuum.py
 
 phase4_modelling.py                                                                 Phase 4
 
