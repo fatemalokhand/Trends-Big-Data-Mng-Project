@@ -332,7 +332,7 @@ def main():
         index=False
     )
 
-    print("PHASE 5: TEAM SCOUTING ANALYSIS")
+    print("PHASE 5: TEAM TOURNAMENT PROFILES")
     print("=" * 60)
 
     print(summary_df.round(4).to_string(index=False))

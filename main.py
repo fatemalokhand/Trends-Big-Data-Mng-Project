@@ -62,9 +62,10 @@ PHASES = {
     4: ('Phase 4: outcome prediction', [
         ('phase4_modelling.py', [], 'repeated grouped CV, 360 comparison, holdouts, calibration'),
     ]),
-    5: ('Phase 5: team scouting dossiers', [
+    
+    5: ('Phase 5: team tournament profiles', [
         ('generate_team_dossiers.py', [], 'team tables for Spain, Argentina and France'),
-        ('visualize_team_dossiers.py', [], 'dossier figures and PDFs'),
+        ('visualize_team_dossiers.py', [], 'tournament profile figures and PDFs'),
     ]),
 }
 
