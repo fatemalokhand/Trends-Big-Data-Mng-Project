@@ -41,8 +41,11 @@ PHASES = {
         ('team_analysis.py', [], 'team delivery and outcome rates with shrinkage'),
         ('international_team_tournament_analysis.py', [], 'delivery and target zone by team and tournament'),
         ('extract_premier_league_corners.py', [], 'extract Premier League 2015/16 corners'),
+        ('audit_pl.py', ['score'], 'score the blind Premier League audit'),
+        ('outswing_inswing_regression.py', [], 'outswinging vs inswinging logistic regression'),
         ('premier_league_team_analysis.py', [], 'Premier League team analysis (full season)'),
         ('visualizations.py', [], 'descriptive figures and end-location heatmap'),
+        
     ]),
 
     3: ('Phase 3: 360 setups, spatial continuum and outcomes', [

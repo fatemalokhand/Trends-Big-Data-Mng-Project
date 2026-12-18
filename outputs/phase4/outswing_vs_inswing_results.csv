@@ -1,0 +1,2 @@
+comparison,reference_category,odds_ratio,ci_95_lower,ci_95_upper,p_value,coefficient,clustered_standard_error,sample_size,number_of_matches,competition_control,score_state_control,standard_errors
+Outswinging vs Inswinging,inswinging,1.5249829496455247,1.1204264866927522,2.075614084752794,0.00729839177511697,0.4219832294365604,0.15728545389302054,805,115,True,True,Clustered by match_id
