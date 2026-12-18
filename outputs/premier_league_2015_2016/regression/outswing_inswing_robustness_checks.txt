@@ -1,0 +1,9 @@
+PREMIER LEAGUE OUTSWINGING VS INSWINGING: ROBUSTNESS CHECKS
+======================================================================
+Sample size: 3,034
+Unique matches: 379
+
+                        model  odds_ratio_outswinging_vs_inswinging  ci_95_lower  ci_95_upper      p_value  coefficient  clustered_standard_error  sample_size  number_of_matches                                                                                                         controls       standard_errors
+          Corner-side control                              1.490079     1.277626     1.737859 3.740986e-07     0.398829                  0.078484         3034                379                     shot ~ C(delivery_type, Treatment(reference="inswinging")) + C(score_state) + C(corner_side) Clustered by match_id
+ Attacking-team fixed effects                              1.465604     1.248564     1.720372 2.943683e-06     0.382267                  0.081773         3034                379                  shot ~ C(delivery_type, Treatment(reference="inswinging")) + C(score_state) + C(attacking_team) Clustered by match_id
+Corner-side and team controls                              1.453964     1.230167     1.718476 1.138515e-05     0.374294                  0.085279         3034                379 shot ~ C(delivery_type, Treatment(reference="inswinging")) + C(score_state) + C(corner_side) + C(attacking_team) Clustered by match_id

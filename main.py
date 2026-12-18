@@ -36,6 +36,7 @@ PHASES = {
         ('baseline.py', [], 'match split 70/15/15, leakage check, base-rate baselines'),
         ('three_sixty.py', [], '360 freeze-frame availability and visibility filter'),
     ]),
+
     2: ('Phase 2: descriptive and team analysis', [
         ('descriptives.py', [], 'shot rates with n and 95% CIs, team corner counts'),
         ('team_analysis.py', [], 'team delivery and outcome rates with shrinkage'),
@@ -43,9 +44,10 @@ PHASES = {
         ('extract_premier_league_corners.py', [], 'extract Premier League 2015/16 corners'),
         ('audit_pl.py', ['score'], 'score the blind Premier League audit'),
         ('outswing_inswing_regression.py', [], 'outswinging vs inswinging logistic regression'),
+        ('premier_league_outswing_regression.py', [], 'Premier League outswinging vs inswinging regression'),
+        ('premier_league_regression_robustness.py', [], 'Premier League regression robustness checks'),
         ('premier_league_team_analysis.py', [], 'Premier League team analysis (full season)'),
         ('visualizations.py', [], 'descriptive figures and end-location heatmap'),
-        
     ]),
 
     3: ('Phase 3: 360 setups, spatial continuum and outcomes', [
@@ -65,7 +67,7 @@ PHASES = {
     4: ('Phase 4: outcome prediction', [
         ('phase4_modelling.py', [], 'repeated grouped CV, 360 comparison, holdouts, calibration'),
     ]),
-    
+
     5: ('Phase 5: team tournament profiles', [
         ('generate_team_dossiers.py', [], 'team tables for Spain, Argentina and France'),
         ('visualize_team_dossiers.py', [], 'tournament profile figures and PDFs'),

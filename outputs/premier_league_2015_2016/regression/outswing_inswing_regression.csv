@@ -1,0 +1,2 @@
+comparison,reference_category,odds_ratio,ci_95_lower,ci_95_upper,p_value,coefficient,clustered_standard_error,sample_size,number_of_matches,score_state_control,standard_errors,formula
+Outswinging vs Inswinging,inswinging,1.486714984000161,1.2803828156025212,1.7262973360123304,1.9693679713593493e-07,0.3965689772842737,0.07623092595360127,3034,379,True,Clustered by match_id,"shot ~ C(delivery_type, Treatment(reference=""inswinging"")) + C(score_state)"
